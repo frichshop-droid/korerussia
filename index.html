@@ -1,2255 +1,296 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#030a06">
-<title>LIME RUSSIA — Green & Gold Edition 2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KORE RUSSIA — Форум закрыт</title>
 
 <style>
-:root{
- --lime:#22c55e;
- --lime-bright:#4ade80;
- --green:#15803d;
- --green-dark:#062312;
- --gold:#ffd028;
- --gold-dark:#141000;
- --red:#ff1744;
- --bg:#020604;
- --panel:#050d08f5;
- --line:rgba(34,197,94,0.22);
- --muted:#a7c4b2;
- --white:#ffffff;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-*{
- box-sizing:border-box;
- margin:0;
- padding:0;
+body {
+    background: #08090c;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
 }
 
-html{
- scroll-behavior:smooth;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.055), transparent 55%),
+        radial-gradient(circle at 10% 90%, rgba(100,100,255,.06), transparent 35%);
+    pointer-events: none;
 }
 
-body{
- min-height:100vh;
- color:var(--white);
- font-family:Inter,Arial,Helvetica,sans-serif;
- overflow-x:hidden;
- background:radial-gradient(circle at top,#071c10 0%,#020604 65%);
+.header {
+    position: absolute;
+    top: 35px;
+    left: 7%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideDown 1s ease forwards;
 }
 
-button,input,textarea,select{
- font:inherit;
+.logo {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 2px;
 }
 
-button{
- cursor:pointer;
- color:inherit;
+.logo span {
+    color: #999;
 }
 
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
- outline:2px solid var(--gold);
- outline-offset:3px;
+.logo-line {
+    width: 2px;
+    height: 23px;
+    background: #777;
 }
 
-/* Слой снега / искр на фоне */
-#snow-canvas{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- pointer-events:none;
- z-index:0;
+.logo-sub {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #777;
 }
-
-/* Основной контейнер приложения */
-.app{
- position:relative;
- z-index:1;
- max-width:1450px;
- margin:auto;
- padding:18px;
-}
-
-.panel{
- border:1px solid rgba(34,197,94,0.3);
- border-radius:22px;
- background:var(--panel);
- box-shadow:0 24px 80px rgba(0,0,0,0.92),0 0 40px rgba(34,197,94,0.08);
- overflow:hidden;
-}
-
-/* Шапка форума */
-.header{
- position:relative;
- text-align:center;
- padding:26px 16px 22px;
- border-bottom:1px solid var(--line);
- background:linear-gradient(180deg,#07180e,#040a06);
-}
-
-.header:after{
- content:"";
- position:absolute;
- bottom:0;
- left:12%;
- width:76%;
- height:1px;
- background:linear-gradient(90deg,transparent,rgba(34,197,94,0.75),transparent);
-}
-
-.logo{
- width:58px;
- height:58px;
- margin:0 auto 12px;
- display:grid;
- place-items:center;
- position:relative;
- isolation:isolate;
- border:1px solid rgba(34,197,94,0.5);
- border-radius:16px;
- background:linear-gradient(145deg,#0d2b19,#05110a);
- box-shadow:0 6px 0 #020804,0 0 24px rgba(34,197,94,0.28);
- animation:pulse 3.2s infinite;
-}
-
-.logo .sigil{
- width:38px;
- height:38px;
-}
-
-h1{
- font-size:clamp(26px,5.5vw,42px);
- font-weight:900;
- letter-spacing:1px;
- text-shadow:0 3px rgba(0,0,0,0.85);
-}
-
-h1 span,.accent{
- color:var(--lime-bright);
- text-shadow:0 0 18px rgba(34,197,94,0.35);
-}
-
-.subtitle{
- margin-top:8px;
- color:#b5d6c2;
- font-size:11px;
- letter-spacing:2.4px;
- text-transform:uppercase;
-}
-
-.season{
- display:inline-flex;
- margin-top:12px;
- padding:7px 15px;
- border:1px solid rgba(34,197,94,0.4);
- border-radius:30px;
- background:#081c10;
- color:#dcfce7;
- font-size:11px;
- font-weight:800;
- letter-spacing:1.4px;
-}
-
-/* Сетка навигации и контента */
-.layout{
- display:grid;
- grid-template-columns:265px minmax(0,1fr);
- min-height:650px;
-}
-
-.sidebar{
- padding:18px 13px;
- border-right:1px solid var(--line);
- background:#040b07;
-}
-
-.side-title{
- padding:10px 12px 14px;
- color:#73a888;
- font-size:11px;
- font-weight:800;
- letter-spacing:1.8px;
- text-transform:uppercase;
-}
-
-.nav-list{
- display:flex;
- flex-direction:column;
- gap:5px;
-}
-
-.nav-btn{
- display:flex;
- align-items:center;
- gap:12px;
- width:100%;
- padding:12px 14px;
- border:1px solid rgba(34,197,94,0.14);
- border-radius:12px;
- background:rgba(8,22,14,0.55);
- text-align:left;
- color:#dcfce7;
- font-size:12px;
- font-weight:700;
- transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s;
-}
-
-.nav-btn .ico{
- width:24px;
- text-align:center;
- font-size:17px;
-}
-
-.nav-btn:hover{
- border-color:rgba(34,197,94,0.55);
- background:#0b2617;
- color:#ffffff;
- transform:translateX(3px);
-}
-
-/* АКТИВНЫЙ ОТКРЫТЫЙ РАЗДЕЛ — ЯРКИЙ ЖЁЛТЫЙ ЦВЕТ */
-.nav-btn.active{
- background:linear-gradient(135deg,#ffd028,#f59e0b) !important;
- border-color:#ffe57f !important;
- color:#141000 !important;
- font-weight:900;
- transform:translateX(4px);
- box-shadow:0 6px 20px rgba(255,208,40,0.35);
-}
-
-.nav-btn.active .ico{
- filter:drop-shadow(0 1px 1px rgba(0,0,0,0.25));
-}
-
-.side-bottom{
- margin-top:18px;
- padding:14px;
- border:1px solid var(--line);
- border-radius:14px;
- background:#07160d;
-}
-
-.side-bottom p{
- font-size:11px;
- color:var(--muted);
- line-height:1.75;
-}
-
-.main{
- min-width:0;
- padding:24px;
- background:#030805;
-}
-
-.topbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- flex-wrap:wrap;
- padding:13px 18px;
- margin-bottom:22px;
- border:1px solid rgba(34,197,94,0.28);
- border-radius:14px;
- background:#07170e;
- font-size:12px;
-}
-
-.topbar-actions{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
-}
-
-.btn{
- padding:11px 17px;
- border:1px solid rgba(34,197,94,0.5);
- border-radius:12px;
- background:linear-gradient(135deg,#16a34a,#15803d);
- box-shadow:0 4px 0 #052e16,0 8px 20px rgba(0,0,0,0.65);
- color:#ffffff;
- font-size:12px;
- font-weight:800;
- transition:transform .16s,filter .16s,background .16s;
-}
-
-.btn:hover{
- filter:brightness(1.15);
- transform:translateY(-2px);
-}
-
-.btn.secondary{
- background:#0a2114;
- box-shadow:0 3px 0 #030e08;
- border-color:rgba(34,197,94,0.3);
- color:#dcfce7;
-}
-
-.btn.gold{
- background:linear-gradient(135deg,#ffd028,#f59e0b);
- border-color:#ffe57f;
- color:#141000;
- box-shadow:0 4px 0 #78350f,0 8px 20px rgba(255,208,40,0.25);
-}
-
-.btn.small{
- padding:7px 12px;
- font-size:11px;
- border-radius:9px;
-}
-
-.view{
- display:none;
- animation:appear .28s ease-out;
-}
-
-.view.active{
- display:block;
-}
-
-.title{
- font-size:clamp(24px,4vw,32px);
- font-weight:900;
- margin-bottom:12px;
-}
-
-.desc{
- font-size:13px;
- line-height:1.75;
- color:var(--muted);
- margin-bottom:20px;
-}
-
-.section-subhead{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- margin:28px 0 14px;
- padding-bottom:8px;
- border-bottom:1px solid var(--line);
- font-size:15px;
- font-weight:800;
- color:#dcfce7;
-}
-
-/* Сетка разделов на главной */
-.grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:14px;
-}
-
-.card{
- position:relative;
- min-width:0;
- min-height:126px;
- padding:18px;
- border:1px solid rgba(34,197,94,0.24);
- border-radius:16px;
- background:linear-gradient(155deg,#0a2013,#050e08);
- text-align:left;
- overflow:hidden;
- transition:transform .22s,border-color .22s,box-shadow .22s,background .22s;
- box-shadow:0 8px 24px rgba(0,0,0,0.75);
-}
-
-.card:hover{
- transform:translateY(-4px);
- border-color:#ffd028;
- box-shadow:0 14px 32px rgba(0,0,0,0.9),0 0 18px rgba(255,208,40,0.2);
-}
-
-/* Карточка выбранного раздела на главной тоже подсвечивается жёлтым */
-.card.active-card{
- background:linear-gradient(145deg,#ffd028,#f59e0b) !important;
- border-color:#fff099 !important;
- box-shadow:0 10px 28px rgba(255,208,40,0.35);
-}
-
-.card.active-card .card-title{
- color:#141000 !important;
-}
-
-.card.active-card .card-desc{
- color:#292000 !important;
-}
-
-.card.active-card .card-icon{
- background:rgba(20,16,0,0.14);
-}
-
-.card-icon{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- width:36px;
- height:36px;
- border-radius:10px;
- background:#10331e;
- font-size:19px;
- margin-bottom:12px;
-}
-
-.card-title{
- font-size:14px;
- font-weight:800;
- line-height:1.4;
- color:#fff;
-}
-
-.card-desc{
- font-size:12px;
- color:var(--muted);
- line-height:1.6;
- margin-top:6px;
-}
-
-.info-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
-}
-
-.news-item{
- padding:14px 16px;
- border-radius:12px;
- border:1px solid var(--line);
- background:#07170e;
- margin-bottom:10px;
-}
-
-.news-item:last-child{
- margin-bottom:0;
-}
-
-.news-tag{
- display:inline-block;
- font-size:10px;
- font-weight:800;
- text-transform:uppercase;
- letter-spacing:1px;
- padding:3px 8px;
- border-radius:6px;
- background:#14532d;
- color:#dcfce7;
- margin-bottom:6px;
-}
-
-.news-tag.alert{
- background:#422006;
- color:#ffd028;
-}
-
-.box{
- padding:20px;
- margin-bottom:15px;
- border:1px solid var(--line);
- border-radius:16px;
- background:#06120b;
- box-shadow:0 8px 26px rgba(0,0,0,0.65);
-}
-
-.box h3{
- font-size:15px;
- margin-bottom:10px;
- color:#ffffff;
-}
-
-.box p,.box li{
- font-size:13px;
- color:var(--muted);
- line-height:1.8;
-}
-
-.box ul,.box ol{
- padding-left:20px;
-}
-
-.back{
- margin-bottom:20px;
-}
-
-.rule{
- width:100%;
- text-align:left;
- padding:15px 16px;
- margin:8px 0;
- border:1px solid var(--line);
- border-radius:14px;
- background:#07160d;
- transition:.2s;
-}
-
-.rule:hover{
- border-color:#ffd028;
- background:#0c2416;
- transform:translateX(3px);
-}
-
-.rule b{
- display:block;
- margin-bottom:5px;
- color:#fff;
-}
-
-.rule span{
- color:var(--muted);
- font-size:12px;
- line-height:1.65;
-}
-
-.field{
- display:block;
- margin:13px 0;
-}
-
-.field span{
- display:block;
- font-size:12px;
- font-weight:700;
- margin-bottom:7px;
- color:#dcfce7;
-}
-
-.field input,.field select,.field textarea{
- display:block;
- width:100%;
- padding:12px;
- border:1px solid rgba(34,197,94,0.3);
- border-radius:11px;
- background:#030905;
- color:#fff;
- outline:none;
- font-size:13px;
-}
-
-.field textarea{
- min-height:92px;
- resize:vertical;
-}
-
-.field input:focus,.field textarea:focus,.field select:focus{
- border-color:#ffd028;
-}
-
-/* Авторизация */
-.auth-wrap{
- position:fixed;
- inset:0;
- z-index:1000;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:18px;
- background:rgba(2,6,4,0.95);
- overflow-y:auto;
-}
-
-.auth-wrap[hidden]{
- display:none;
-}
-
-.auth-card{
- width:min(450px,100%);
- padding:26px;
- border:1px solid rgba(34,197,94,0.4);
- border-radius:24px;
- background:linear-gradient(155deg,#091f13,#030805);
- box-shadow:0 24px 80px rgba(0,0,0,0.95);
-}
-
-.tabs{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:8px;
- padding:5px;
- background:#030905;
- border:1px solid var(--line);
- border-radius:12px;
- margin:16px 0;
-}
-
-.tab{
- padding:11px;
- border:0;
- border-radius:9px;
- background:transparent;
- color:var(--muted);
- font-weight:800;
-}
-
-.tab.active{
- background:#ffd028;
- color:#141000;
-}
-
-.error{
- min-height:18px;
- color:#ff8fa3;
- font-size:12px;
- line-height:1.5;
- margin-top:8px;
-}
-
-.note{
- font-size:11px;
- line-height:1.65;
- color:#8fb89f;
- margin-top:12px;
-}
-
-/* Загрузочная анимация */
-#loader{
- position:fixed;
- inset:0;
- z-index:900;
- display:none;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:14px;
- background:#020604;
- text-align:center;
- overflow:hidden;
- opacity:0;
- transition:opacity .35s ease;
-}
-
-#loader.show{
- display:flex;
- opacity:1;
-}
-
-#loader.fade-out{
- opacity:0;
-}
-
-.connect-ring{
- width:76px;
- height:76px;
- border-radius:50%;
- border:3px solid rgba(34,197,94,0.2);
- border-top-color:#22c55e;
- border-right-color:#ffd028;
- animation:ringSpin .85s linear infinite;
-}
-
-.connect-brand{
- font-size:clamp(28px,6vw,42px);
- font-weight:900;
- letter-spacing:2px;
- opacity:0;
- transform:scale(.96);
- transition:opacity .38s ease,transform .38s ease;
-}
-
-.connect-brand span{
- color:#22c55e;
-}
-
-.connect-brand.visible{
- opacity:1;
- transform:scale(1);
-}
-
-.connect-brand.vanish{
- opacity:0;
- transform:scale(1.03);
-}
-
-/* Карточки администрации и плашки должностей */
-.admin-card{
- overflow:hidden;
- margin-bottom:20px;
- border:1.5px solid rgba(34,197,94,0.45);
- border-radius:20px;
- background:linear-gradient(160deg,#091c11,#040b07);
- box-shadow:0 16px 46px rgba(0,0,0,0.85);
- transition:transform .22s,border-color .22s;
-}
-
-.admin-card:hover{
- border-color:#ffd028;
- transform:translateY(-3px);
-}
-
-.admin-banner{
- height:116px;
- background:linear-gradient(135deg,#0d331d,#06140c);
- background-size:cover;
- background-position:center;
- border-bottom:1.5px solid rgba(34,197,94,0.35);
- position:relative;
-}
-
-.admin-banner:after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(180deg,rgba(0,0,0,0.12),rgba(4,11,7,0.95));
-}
-
-.admin-profile{
- padding:0 20px 22px;
-}
-
-.admin-identity{
- display:flex;
- align-items:center;
- gap:15px;
- flex-wrap:wrap;
- margin-top:-42px;
- position:relative;
- z-index:2;
-}
-
-.admin-avatar{
- width:84px;
- height:84px;
- flex:0 0 84px;
- border-radius:50%;
- border:3px solid #22c55e;
- background:#06140c;
- background-size:cover;
- background-position:center;
- display:grid;
- place-items:center;
- font-size:30px;
- font-weight:900;
- cursor:pointer;
- box-shadow:0 0 0 4px #040b07,0 0 18px rgba(34,197,94,0.3);
-}
-
-.admin-nick{
- font-size:clamp(20px,3.6vw,28px);
- font-weight:900;
- overflow-wrap:anywhere;
- cursor:pointer;
-}
-
-.verified{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- width:20px;
- height:20px;
- border-radius:50%;
- background:#16a34a;
- color:#fff;
- font-size:12px;
- margin-left:7px;
- vertical-align:middle;
-}
-
-.admin-badges{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- margin-top:16px;
-}
-
-.role-pill{
- display:inline-flex;
- align-items:center;
- padding:6px 14px;
- border-radius:999px;
- font-size:12px;
- font-weight:800;
- letter-spacing:.2px;
- border:1px solid rgba(255,255,255,0.18);
- background:var(--role-bg,#15803d);
- color:var(--role-fg,#ffffff);
- box-shadow:0 4px 12px rgba(0,0,0,0.45);
- transition:transform .15s ease;
-}
-
-.role-pill:hover{
- transform:translateY(-1px);
-}
-
-.role-pill.top-tier{
- box-shadow:0 0 16px rgba(255,208,40,0.3);
-}
-
-.admin-hint{
- text-align:center;
- color:var(--muted);
- font-size:11px;
- margin-top:16px;
-}
-
-/* Панель управления списком администрации */
-.admin-panel-box{
- border:1px solid rgba(34,197,94,0.35);
- border-radius:18px;
- background:#06140c;
- padding:20px;
- margin-top:18px;
-}
-
-.panel-grid-2{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
-}
-
-.role-picker-box{
- max-height:240px;
- overflow-y:auto;
- padding:10px;
- border-radius:12px;
- border:1px solid var(--line);
- background:#030905;
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:6px;
-}
-
-.role-check{
- display:flex;
- align-items:center;
- gap:7px;
- font-size:11px;
- color:#dcfce7;
- padding:4px 6px;
- border-radius:6px;
- cursor:pointer;
-}
-
-.role-check:hover{
- background:#0b2617;
-}
-
-.roster-entry{
- display:flex;
- justify-content:space-between;
- align-items:flex-start;
- gap:12px;
- flex-wrap:wrap;
- padding:12px 14px;
- border-radius:12px;
- border:1px solid var(--line);
- background:#081c11;
- margin-top:10px;
-}
-
-.roster-actions{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
-}
-
-/* Модалка профиля */
-.profile-modal{
- position:fixed;
- inset:0;
- z-index:1600;
- background:rgba(2,6,4,0.92);
- display:none;
- align-items:center;
- justify-content:center;
- padding:18px;
-}
-
-.profile-modal.open{
- display:flex;
-}
-
-.profile-modal-card{
- width:min(720px,100%);
- max-height:90vh;
- overflow:auto;
- padding:16px;
- background:#07170e;
- border:1px solid rgba(34,197,94,0.45);
- border-radius:22px;
-}
-
-.profile-modal-banner{
- height:165px;
- border-radius:14px;
- background:linear-gradient(135deg,#0f3a21,#06150c);
- background-size:cover;
- background-position:center;
-}
-
-.profile-modal-avatar{
- width:94px;
- height:94px;
- border-radius:50%;
- border:3px solid #22c55e;
- background:#040d08;
- background-size:cover;
- background-position:center;
- margin:-42px 0 12px 20px;
- position:relative;
- display:grid;
- place-items:center;
- font-size:32px;
- font-weight:900;
-}
-
-.profile-modal-actions{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- padding:10px;
-}
-
-/* Промокод FARICH */
-#promo{
- position:fixed;
- z-index:800;
- right:-460px;
- bottom:24px;
- width:min(390px,92vw);
- display:flex;
- align-items:flex-end;
- gap:12px;
- pointer-events:none;
- opacity:0;
- transform:translate3d(40px,18px,0) scale(.92);
- transition:right .7s cubic-bezier(.22,1.25,.36,1),transform .7s cubic-bezier(.22,1.25,.36,1),opacity .45s ease;
-}
-
-#promo.show{
- right:16px;
- opacity:1;
- transform:translate3d(0,0,0) scale(1);
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.content {
+    max-width: 760px;
+    animation: appear 1.3s ease forwards;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid rgba(255,255,255,.13);
+    background: rgba(255,255,255,.035);
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+    margin-bottom: 35px;
 }
 
-.winter-mascot{
- font-size:clamp(54px,11vw,78px);
- line-height:1;
- filter:drop-shadow(0 0 16px rgba(34,197,94,0.5));
- animation:mascotFloat 2.2s ease-in-out infinite;
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #aaa;
+    animation: pulse 1.5s infinite;
 }
 
-.promo-sign{
- position:relative;
- flex:1;
- max-width:255px;
- margin-bottom:8px;
- padding:15px 17px;
- border:1.5px solid rgba(34,197,94,0.75);
- border-radius:16px;
- background:linear-gradient(150deg,#0c2617,#040d08);
- box-shadow:0 7px 0 #020804,0 0 26px rgba(34,197,94,0.28);
- pointer-events:auto;
- overflow:hidden;
+h1 {
+    font-size: clamp(38px, 8vw, 85px);
+    font-weight: 900;
+    letter-spacing: -4px;
+    line-height: 1.05;
+    margin-bottom: 25px;
+    animation: textGlow 3s ease-in-out infinite alternate;
 }
 
-.promo-sign small{
- display:block;
- color:#4ade80;
- font-size:9px;
- letter-spacing:1.4px;
- font-weight:800;
+h1 span {
+    display: inline-block;
+    animation: textIn 1s ease both;
 }
 
-.promo-code-btn{
- display:inline-flex;
- align-items:center;
- gap:8px;
- margin-top:6px;
- padding:4px 10px 4px 0;
- border:none;
- background:transparent;
- color:#ffd028;
- font-size:clamp(22px,5vw,28px);
- font-weight:900;
- letter-spacing:.5px;
+.description {
+    color: #92939b;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 570px;
+    margin: auto;
+    animation: appear 2s ease both;
 }
 
-.promo-copy-hint{
- font-size:10px;
- font-weight:700;
- letter-spacing:.6px;
- text-transform:uppercase;
- padding:3px 7px;
- border-radius:6px;
- background:rgba(34,197,94,0.2);
- color:#86efac;
+.description strong {
+    color: #fff;
+    font-weight: 600;
 }
 
-.promo-sign span.promo-sub{
- display:block;
- margin-top:4px;
- color:var(--muted);
- font-size:10px;
+.divider {
+    width: 65px;
+    height: 2px;
+    background: white;
+    margin: 35px auto;
+    opacity: .5;
+    animation: expand 1.5s ease both;
 }
 
-.promo-close{
- position:absolute;
- top:8px;
- right:8px;
- z-index:2;
- width:24px;
- height:24px;
- border:1px solid rgba(255,255,255,0.25);
- border-radius:50%;
- background:#07170e;
- color:#fff;
- font-weight:900;
+.bottom-text {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #55565e;
+    animation: appear 2.5s ease both;
 }
 
-/* Футер */
-.footer{
- text-align:center;
- color:#7ea38c;
- font-size:11px;
- line-height:1.8;
- padding:24px 12px;
- background:transparent;
+.footer {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: #45464d;
+    letter-spacing: 1px;
 }
 
-.footer-admin-wrap{
- margin-top:10px;
+.particle {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: .3;
+    animation: float 8s linear infinite;
 }
 
-.stealth-admin-btn{
- background:transparent;
- border:none;
- color:rgba(134,239,172,0.35);
- font-size:10px;
- letter-spacing:.6px;
- padding:3px 6px;
- transition:color .2s;
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.035);
+    filter: blur(100px);
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: glowMove 7s ease-in-out infinite alternate;
 }
 
-.stealth-admin-btn:hover{
- color:#ffd028;
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.toast{
- position:fixed;
- z-index:2000;
- bottom:20px;
- left:50%;
- transform:translateX(-50%);
- padding:12px 18px;
- border:1px solid #22c55e;
- border-radius:12px;
- background:#06170d;
- color:#dcfce7;
- box-shadow:0 10px 30px rgba(0,0,0,0.85);
- font-size:12px;
- max-width:90vw;
- text-align:center;
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes pulse{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-4px)}
+@keyframes pulse {
+    50% { opacity: .3; box-shadow: 0 0 12px white; }
 }
 
-@keyframes appear{
- from{opacity:0;transform:translateY(8px)}
- to{opacity:1;transform:none}
+@keyframes textGlow {
+    from { text-shadow: 0 0 0 transparent; }
+    to { text-shadow: 0 0 35px rgba(255,255,255,.13); }
 }
 
-@keyframes ringSpin{
- to{transform:rotate(360deg)}
+@keyframes expand {
+    from { width: 0; opacity: 0; }
+    to { width: 65px; opacity: .5; }
 }
 
-@keyframes mascotFloat{
- 0%,100%{transform:translateY(0) rotate(-4deg)}
- 50%{transform:translateY(-8px) rotate(6deg)}
+@keyframes float {
+    0% { transform: translateY(105vh); opacity: 0; }
+    15% { opacity: .3; }
+    85% { opacity: .3; }
+    100% { transform: translateY(-10vh); opacity: 0; }
 }
 
-@media(max-width:980px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .info-grid,.panel-grid-2,.role-picker-box{grid-template-columns:1fr}
+@keyframes glowMove {
+    from { transform: translateX(-60%) scale(.8); }
+    to { transform: translateX(-40%) scale(1.2); }
 }
 
-@media(max-width:850px){
- .app{padding:9px}
- .layout{grid-template-columns:1fr}
- .sidebar{border-right:0;border-bottom:1px solid var(--line);padding:10px}
- .side-title{padding:6px 8px 10px}
- .nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- .nav-btn{padding:10px;font-size:11px}
- .side-bottom{display:none}
- .main{padding:14px}
+@keyframes textIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-@media(max-width:480px){
- .grid{grid-template-columns:1fr}
- .card{min-height:110px}
- .nav-btn{font-size:10px;gap:6px}
- .nav-btn .ico{font-size:14px;width:18px}
- .main{padding:11px}
- .admin-profile{padding:0 13px 16px}
- .admin-avatar{width:76px;height:76px;flex-basis:76px}
- .admin-identity{margin-top:-36px}
+@media(max-width:600px) {
+    .header { top: 25px; left: 22px; }
+    h1 { letter-spacing: -2px; }
+    .description { font-size: 13px; }
+    .footer { bottom: 20px; }
 }
 </style>
 </head>
 
 <body>
-<canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-<!-- Экран авторизации -->
-<div class="auth-wrap" id="auth-screen" hidden>
- <form class="auth-card" id="auth-form">
-  <div class="logo">
-   <svg class="sigil" viewBox="0 0 100 100" aria-hidden="true">
-    <path d="M50 7 84 27 84 68 50 91 16 68 16 27Z" fill="none" stroke="#4ade80" stroke-width="3"/>
-    <path d="M50 18 70 31 64 59 50 75 36 59 30 31Z" fill="#05140b" stroke="#ffd028" stroke-width="2.5"/>
-    <path d="M35 50H65M50 35V65" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
-   </svg>
-  </div>
-  <h1 style="text-align:center">LIME <span>RUSSIA</span></h1>
-  <div class="season" style="display:flex;width:max-content;margin:12px auto">🍀 GREEN EDITION · 2027 🍀</div>
-  <p class="desc" style="text-align:center;margin-top:12px">Войди в аккаунт или создай новый, чтобы открыть портал.</p>
-  <div class="tabs">
-   <button class="tab active" type="button" id="login-tab">Вход</button>
-   <button class="tab" type="button" id="register-tab">Регистрация</button>
-  </div>
-  <label class="field"><span>Логин / Игровой ник</span><input id="auth-nick" autocomplete="username" minlength="1" maxlength="24" required placeholder="Например: 123 или Player_Name"></label>
-  <label class="field"><span>Пароль</span><input id="auth-pass" type="password" autocomplete="current-password" minlength="1" maxlength="100" required placeholder="Введите пароль (например: 123)"></label>
-  <label class="field" id="confirm-wrap" hidden><span>Повтори пароль</span><input id="auth-confirm" type="password" autocomplete="new-password" minlength="1" maxlength="100"></label>
-  <button class="btn gold" style="width:100%" id="auth-submit" type="submit">ВОЙТИ В АККАУНТ</button>
-  <div class="error" id="auth-error" role="status"></div>
-  <p class="note">Быстрый доступ к админке: логин <b>123</b>, пароль <b>123</b>.</p>
- </form>
-</div>
+<div class="glow"></div>
 
-<!-- Загрузочная анимация -->
-<div id="loader" aria-hidden="true">
- <div class="connect-ring" id="connect-ring"></div>
- <div class="connect-brand" id="connect-brand">LIME <span>RUSSIA</span></div>
-</div>
-
-<!-- Промокод FARICH -->
-<div id="promo" aria-label="Промокод FARICH">
- <div class="winter-mascot" aria-hidden="true">🍀</div>
- <div class="promo-sign">
-  <button class="promo-close" id="promo-close" type="button" aria-label="Закрыть">×</button>
-  <small>БОНУС ПОРТАЛА LIME RUSSIA</small>
-  <button class="promo-code-btn" id="promo-copy-btn" type="button" title="Нажми, чтобы скопировать промокод">
-   <span>#FARICH</span>
-   <span class="promo-copy-hint">КОПИЯ</span>
-  </button>
-  <span class="promo-sub">Нажми на промокод или активируй в игре</span>
- </div>
-</div>
-
-<!-- Модальное окно профиля -->
-<div class="profile-modal" id="profile-modal" aria-modal="true" role="dialog">
- <div class="profile-modal-card">
-  <div class="profile-modal-banner" id="modal-banner"></div>
-  <div class="profile-modal-avatar" id="modal-avatar"></div>
-  <div class="profile-modal-actions" id="modal-actions"></div>
-  <div style="text-align:right;padding:8px"><button class="btn secondary" id="close-profile" type="button">Закрыть</button></div>
- </div>
-</div>
-
-<main class="app panel">
 <header class="header">
- <div class="logo">
-  <svg class="sigil" viewBox="0 0 100 100" aria-hidden="true">
-   <path d="M50 7 84 27 84 68 50 91 16 68 16 27Z" fill="none" stroke="#4ade80" stroke-width="3"/>
-   <path d="M50 18 70 31 64 59 50 75 36 59 30 31Z" fill="#05140b" stroke="#ffd028" stroke-width="2.5"/>
-   <path d="M35 50H65M50 35V65" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
-  </svg>
- </div>
- <h1>LIME <span>RUSSIA</span></h1>
- <p class="subtitle">Официальный портал проекта</p>
- <div class="season">🍀 LIME EDITION · 2027 🍀</div>
+    <div class="logo">KORE <span>RUSSIA</span></div>
+    <div class="logo-line"></div>
+    <div class="logo-sub">OFFICIAL FORUM</div>
 </header>
 
-<div class="layout">
-<aside class="sidebar">
- <div class="side-title">Навигация по форуму</div>
- <nav class="nav-list" id="navigation">
-  <button type="button" class="nav-btn active" data-page="home-view"><span class="ico">⌂</span>Главная</button>
-  <button type="button" class="nav-btn" data-page="rules-view"><span class="ico">📜</span>Правила проекта</button>
-  <button type="button" class="nav-btn" data-page="admin-rules-view"><span class="ico">🛡️</span>Правила администрации</button>
-  <button type="button" class="nav-btn" data-page="rp-view"><span class="ico">🎮</span>RP-термины</button>
-  <button type="button" class="nav-btn" data-page="unban-view"><span class="ico">🔓</span>Разбан</button>
-  <button type="button" class="nav-btn" data-page="leader-view"><span class="ico">👑</span>Заявка на лидера</button>
-  <button type="button" class="nav-btn" data-page="leader-complaint-view"><span class="ico">⚖️</span>Жалоба на лидера</button>
-  <button type="button" class="nav-btn" data-page="support-view"><span class="ico">🛠️</span>Техподдержка</button>
-  <button type="button" class="nav-btn" data-page="bug-view"><span class="ico">🐞</span>Баг-трекер</button>
-  <button type="button" class="nav-btn" data-page="special-contact-view"><span class="ico">📨</span>Связь со спец. администратором</button>
-  <button type="button" class="nav-btn" data-page="goss-view"><span class="ico">🏛️</span>Госорганизации</button>
-  <button type="button" class="nav-btn" data-page="opg-view"><span class="ico">🌑</span>Криминальные организации</button>
-  <button type="button" class="nav-btn" data-page="admin-application-view"><span class="ico">🛡️</span>Заявка на администратора</button>
-  <button type="button" class="nav-btn" data-page="player-complaint-view"><span class="ico">📝</span>Жалоба на игрока</button>
-  <button type="button" class="nav-btn" data-page="admin-complaint-view"><span class="ico">🚨</span>Жалоба на администратора</button>
-  <button type="button" class="nav-btn" data-page="admin-list-view"><span class="ico">👥</span>Список администрации</button>
-  <button type="button" class="nav-btn" data-page="leaders-list-view"><span class="ico">🏆</span>Список лидеров</button>
- </nav>
- <div class="side-bottom"><p>🍀 <b>LIME RUSSIA</b><br>Открытый раздел подсвечивается жёлтым цветом.</p></div>
-</aside>
+<main class="container">
+    <div class="content">
 
-<div class="main">
- <div class="topbar">
-  <span>🍀 Единый портал проекта · <b id="current-user">123</b></span>
-  <div class="topbar-actions">
-   <button class="btn secondary small" id="switch-account-btn" type="button">Сменить аккаунт</button>
-   <button class="btn secondary small" id="logout-btn" type="button">Выйти</button>
-  </div>
- </div>
+        <div class="status">
+            <span class="dot"></span>
+            FORUM IN DEVELOPMENT
+        </div>
 
- <!-- ГЛАВНАЯ -->
- <section class="view active" id="home-view">
-  <h2 class="title">Добро пожаловать в <span class="accent">LIME RUSSIA</span></h2>
-  <p class="desc">Рады видеть тебя на проекте! Нажми на любой раздел ниже или в меню слева — активный раздел выделится жёлтым цветом.</p>
+        <h1><span>ФОРУМ</span><br><span>ЗАКРЫТ.</span></h1>
 
-  <div class="grid" id="home-cards-grid">
-   <button type="button" class="card" data-page="rules-view"><span class="card-icon">📜</span><div class="card-title">Правила проекта</div><div class="card-desc">Изучи правила, чтобы уверенно чувствовать себя на проекте и помогать сохранять порядок.</div></button>
-   <button type="button" class="card" data-page="admin-rules-view"><span class="card-icon">🛡️</span><div class="card-title">Правила администрации</div><div class="card-desc">Основные нормы, обязанности и требования для участников состава администрации.</div></button>
-   <button type="button" class="card" data-page="rp-view"><span class="card-icon">🎮</span><div class="card-title">RP-термины</div><div class="card-desc">Разберись в основных понятиях Role Play и улучшай свои игровые ситуации.</div></button>
-   <button type="button" class="card" data-page="unban-view"><span class="card-icon">🔓</span><div class="card-title">Разбан</div><div class="card-desc">Если считаешь наказание ошибочным, подготовь обращение и объясни ситуацию.</div></button>
-   <button type="button" class="card" data-page="leader-view"><span class="card-icon">👑</span><div class="card-title">Заявка на лидера</div><div class="card-desc">Попробуй себя в руководстве, прояви ответственность и помоги своей организации развиваться.</div></button>
-   <button type="button" class="card" data-page="leader-complaint-view"><span class="card-icon">⚖️</span><div class="card-title">Жалоба на лидера</div><div class="card-desc">Помоги поддерживать честную игру. Опиши ситуацию и приложи доказательства.</div></button>
-   <button type="button" class="card" data-page="support-view"><span class="card-icon">🛠️</span><div class="card-title">Техподдержка</div><div class="card-desc">Столкнулся с технической проблемой? Расскажи нам, и мы постараемся разобраться.</div></button>
-   <button type="button" class="card" data-page="bug-view"><span class="card-icon">🐞</span><div class="card-title">Баг-трекер</div><div class="card-desc">Нашёл ошибку? Твоё сообщение поможет сделать проект стабильнее.</div></button>
-   <button type="button" class="card" data-page="special-contact-view"><span class="card-icon">📨</span><div class="card-title">Связь со спец. администратором</div><div class="card-desc">Важный вопрос, который требует внимания специальной администрации? Напиши напрямую.</div></button>
-   <button type="button" class="card" data-page="goss-view"><span class="card-icon">🏛️</span><div class="card-title">Госорганизации</div><div class="card-desc">Узнай о государственных структурах и возможностях развития в них.</div></button>
-   <button type="button" class="card" data-page="opg-view"><span class="card-icon">🌑</span><div class="card-title">Криминальные организации</div><div class="card-desc">Информация о криминальных структурах проекта.</div></button>
-   <button type="button" class="card" data-page="admin-application-view"><span class="card-icon">🛡️</span><div class="card-title">Заявка на администратора</div><div class="card-desc">Хочешь помогать игрокам? Начни путь в команде и получи ценный опыт.</div></button>
-   <button type="button" class="card" data-page="player-complaint-view"><span class="card-icon">📝</span><div class="card-title">Жалоба на игрока</div><div class="card-desc">Сообщи о нарушении с доказательствами, чтобы команда могла его проверить.</div></button>
-   <button type="button" class="card" data-page="admin-complaint-view"><span class="card-icon">🚨</span><div class="card-title">Жалоба на администратора</div><div class="card-desc">Опиши ситуацию спокойно и подробно — обращение будет рассмотрено.</div></button>
-   <button type="button" class="card" data-page="admin-list-view"><span class="card-icon">👥</span><div class="card-title">Список администрации</div><div class="card-desc">Познакомься с командой, которая помогает поддерживать проект.</div></button>
-   <button type="button" class="card" data-page="leaders-list-view"><span class="card-icon">🏆</span><div class="card-title">Список лидеров</div><div class="card-desc">Посмотри состав руководителей организаций.</div></button>
-  </div>
+        <div class="divider"></div>
 
-  <div class="section-subhead"><span>📰 Новости проекта и важные объявления</span></div>
-  <div class="box">
-   <div class="news-item">
-    <span class="news-tag">Зелёное обновление</span>
-    <h3>Новый фирменный дизайн LIME RUSSIA (2027)</h3>
-    <p>Форум полностью переведён на зелёную схему оформления, все разделы работают мгновенно, а активная вкладка подсвечивается жёлтым.</p>
-   </div>
-   <div class="news-item">
-    <span class="news-tag alert">Бонус игрокам</span>
-    <h3>Актуальный промокод #FARICH</h3>
-    <p>Используй промокод <b>#FARICH</b> для получения стартовых бонусов на сервере.</p>
-   </div>
-  </div>
+        <p class="description">
+            Наш форум пока недоступен, поскольку находится
+            <strong>на стадии разработки.</strong>
+            <br><br>
+            Команда KORE RUSSIA активно работает над созданием
+            совершенно нового форума. Мы готовим для вас
+            современный дизайн, новые возможности и множество
+            интересных функций.
+            <br><br>
+            <strong>Мы хотим сделать нечто действительно крутое.</strong>
+            Совсем скоро вы сможете оценить результат нашей работы.
+        </p>
 
-  <div class="section-subhead"><span>📌 Дополнительная информация</span></div>
-  <div class="info-grid">
-   <div class="box">
-    <h3>Навигация по обращениям</h3>
-    <p>Все формы заявок, жалоб и технических обращений открываются с готовым шаблоном для быстрой отправки.</p>
-   </div>
-   <div class="box">
-    <h3>Честная игра и порядок</h3>
-    <p>Прикрепляйте точные доказательства с датой и временем — это ускоряет проверку со стороны администрации.</p>
-   </div>
-  </div>
- </section>
+        <div class="divider"></div>
 
- <section class="view" id="rules-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">📜 Правила проекта</h2>
-  <p class="desc">Знание правил помогает избегать нарушений и делает игру комфортнее для всех. Нажми на правило, чтобы прочитать описание.</p>
-  <button type="button" class="rule" data-rule="DM — убийство без причины|Запрещено наносить урон или убивать игрока без веской RP-причины."><b>1.1 DM — убийство без причины</b><span>Запрещено нападать на игроков без веской RP-причины.</span></button>
-  <button type="button" class="rule" data-rule="DB — убийство транспортом|Запрещено намеренно давить игроков транспортом или использовать его как оружие без RP-основания."><b>1.2 DB — убийство транспортом</b><span>Запрещено намеренно давить игроков транспортом.</span></button>
-  <button type="button" class="rule" data-rule="MG — Metagaming|Запрещено использовать внеигровую информацию в игровом процессе."><b>1.3 MG — Metagaming</b><span>Не смешивайте IC и OOC информацию.</span></button>
-  <button type="button" class="rule" data-rule="TK — Team Kill|Запрещено нападать на участников своей организации без предусмотренной RP-причины."><b>1.4 TK — Team Kill</b><span>Запрещено атаковать своих без RP-причины.</span></button>
-  <button type="button" class="rule" data-rule="SK — Spawn Kill|Запрещено атаковать игроков в местах появления, если это запрещено правилами сервера."><b>1.5 SK — Spawn Kill</b><span>Не мешайте игрокам в местах появления.</span></button>
-  <button type="button" class="rule" data-rule="NonRP Drive|Запрещено управлять транспортом способом, который явно противоречит реалистичному поведению в RP-ситуации."><b>1.6 NonRP Drive</b><span>Запрещено нереалистичное вождение.</span></button>
-  <div class="box"><h3>Общие правила</h3><ol><li>Соблюдайте правила игрового проекта и указания администрации.</li><li>Не используйте сторонние программы, эксплойты и уязвимости.</li><li>Не пытайтесь получить чужой аккаунт или обойти блокировку.</li><li>При обнаружении ошибки сообщите о ней в технический раздел.</li></ol></div>
- </section>
+        <div class="bottom-text">
+            SOMETHING NEW IS COMING
+        </div>
 
- <section class="view" id="admin-rules-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">🛡️ Правила администрации</h2>
-  <p class="desc">Обязательные требования и регламент поведения для всех членов административного состава LIME RUSSIA.</p>
-  <div class="box">
-   <h3>Основные обязанности</h3>
-   <ul>
-    <li>Администратор обязан быть вежливым и адекватным в общении с игроками и коллегами.</li>
-    <li>Своевременно реагировать на репорты и помогать игрокам в решении игровых проблем.</li>
-    <li>Соблюдать субординацию, ежедневную норму онлайна и норму ответов.</li>
-   </ul>
-  </div>
-  <div class="box">
-   <h3>Запреты для администрации</h3>
-   <ul>
-    <li>Запрещено использовать административные привилегии в личных целях или ради выгоды.</li>
-    <li>Запрещено разглашать конфиденциальную информацию проекта и коллег.</li>
-    <li>Запрещено вмешиваться в RP-процесс без веских оснований и репорта.</li>
-   </ul>
-  </div>
-  <div class="box">
-   <h3>Проверки и логи</h3>
-   <p>Все подозрительные действия, выдачи наказаний и переводы имущества строго контролируются техническими специалистами по логам.</p>
-  </div>
- </section>
-
- <section class="view" id="rp-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">🎮 RP-термины</h2>
-  <div class="box"><h3>Role Play (RP)</h3><p>Игра по ролям: действия персонажа должны соответствовать игровой ситуации.</p></div>
-  <div class="box"><h3>IC — In Character</h3><p>Информация и действия внутри игрового мира от лица персонажа.</p></div>
-  <div class="box"><h3>OOC — Out Of Character</h3><p>Общение вне роли персонажа.</p></div>
-  <div class="box"><h3>DM / DB / MG / PG</h3><p>DM — нападение без RP-причины; DB — использование транспорта для нанесения урона; MG — смешивание IC и OOC; PG — нереалистичное преувеличение возможностей персонажа.</p></div>
- </section>
-
- <section class="view" id="unban-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">🔓 Разбан</h2>
-  <p class="desc">Если ты считаешь, что наказание выдано ошибочно, расскажи о ситуации и приложи доказательства. Пожалуйста, указывай точные данные.</p>
-  <div class="box"><h3>Обращение на разбан</h3><p>Подготовь ник, сервер, причину и дату наказания, а также доказательства, если они есть.</p><button type="button" class="btn gold" data-send="unban">Подать обращение в Telegram</button></div>
- </section>
-
- <section class="view" id="leader-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">👑 Заявка на лидера</h2>
-  <p class="desc">Хочешь стать лидером? Это возможность проявить себя, научиться руководить составом и внести вклад в развитие организации. Ответственность, активность и уважение к игрокам станут твоими сильными сторонами.</p>
-  <div class="box"><h3>Готов попробовать себя?</h3><p>Подготовь информацию о своём игровом опыте, выбранной организации и причинах, по которым ты хочешь занять руководящую должность. Желаем удачи!</p><button type="button" class="btn gold" data-send="leader">Подать заявление в Telegram</button></div>
- </section>
-
- <section class="view" id="leader-complaint-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">⚖️ Жалоба на лидера</h2>
-  <p class="desc">Считаешь, что лидер нарушил правила? Помоги нам разобраться. Чёткое описание и достоверные доказательства ускорят рассмотрение обращения.</p>
-  <div class="box"><h3>Расскажи о ситуации</h3><p>Укажи свой ник, ник лидера, организацию, обстоятельства и приложи доказательства.</p><button type="button" class="btn gold" data-send="leader-complaint">Подать жалобу в Telegram</button></div>
- </section>
-
- <section class="view" id="support-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">🛠️ Техподдержка</h2>
-  <p class="desc">Возникли проблемы с сайтом или проектом? Не переживай — подробно опиши проблему, укажи устройство и приложи скриншоты, если они помогут.</p>
-  <div class="box"><h3>Мы готовы помочь</h3><p>Нажми кнопку, чтобы открыть Telegram и подготовить техническое обращение.</p><button type="button" class="btn gold" data-send="support">Обратиться в техподдержку</button></div>
- </section>
-
- <section class="view" id="bug-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">🐞 Баг-трекер</h2>
-  <p class="desc">Каждая найденная ошибка — возможность сделать LIME RUSSIA лучше. Спасибо, что помогаешь улучшать проект!</p>
-  <div class="box"><h3>Нашёл ошибку?</h3><p>Напиши, где она возникла, что ты делал перед этим и как её можно повторить. Если возможно, добавь скриншот или видео.</p><button type="button" class="btn gold" data-send="bug">Сообщить об ошибке в Telegram</button></div>
- </section>
-
- <section class="view" id="special-contact-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">📨 Связь со специальным администратором</h2>
-  <p class="desc">Есть важный вопрос по развитию проекта, работе администрации или ситуации, требующей дополнительного внимания? Напиши специальному администратору. Постарайся изложить всё спокойно, понятно и по существу.</p>
-  <div class="box"><h3>Прямая связь</h3><p>Нажми кнопку ниже, чтобы открыть Telegram-профиль для обращения.</p><button type="button" class="btn gold" data-send="special-admin">Связаться со спец. администратором</button></div>
- </section>
-
- <section class="view" id="goss-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">🏛️ Госорганизации</h2>
-  <div class="box"><h3>Государственные структуры</h3><ul><li>Правительство</li><li>Министерство внутренних дел (УМВД)</li><li>ГИБДД</li><li>Федеральная служба безопасности</li><li>Федеральная служба исполнения наказаний</li><li>Министерство здравоохранения</li></ul><p style="margin-top:10px">Информация о руководителях и условиях вступления появится после утверждения состава.</p></div>
- </section>
-
- <section class="view" id="opg-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">🌑 Криминальные организации</h2>
-  <div class="box"><h3>Список ОПГ</h3><p>Состав криминальных организаций будет опубликован после утверждения руководителей. Следи за обновлениями портала.</p></div>
- </section>
-
- <section class="view" id="admin-application-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">🛡️ Заявка на администратора</h2>
-  <p class="desc">Привет! Захотел на админку? Поздравляем с решением сделать следующий шаг. Здесь ты сможешь получить большой игровой опыт, научиться помогать игрокам и в дальнейшем развиваться до более высоких руководящих должностей.</p>
-  <div class="box"><h3>Мы ждём именно тебя!</h3><p>Если ты готов учиться, соблюдать правила и помогать сообществу — подготовь заявку. Расскажи о себе, своём опыте и мотивации. Удачи на отборе!</p><button type="button" class="btn gold" data-send="admin-application">Подать заявление в Telegram</button></div>
- </section>
-
- <section class="view" id="player-complaint-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">📝 Жалоба на игрока</h2>
-  <p class="desc">Столкнулся с нарушением? Помоги сохранить честную игру. Укажи ник игрока, время и обстоятельства, а также приложи доказательства.</p>
-  <div class="box"><h3>Сообщить о нарушении</h3><p>Пожалуйста, описывай ситуацию корректно и не отправляй личные данные, которые не нужны для рассмотрения.</p><button type="button" class="btn gold" data-send="player-complaint">Подать жалобу в Telegram</button></div>
- </section>
-
- <section class="view" id="admin-complaint-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">🚨 Жалоба на администратора</h2>
-  <p class="desc">Если у тебя возникли вопросы по действиям администратора, изложи ситуацию подробно. Объективное описание и доказательства помогут разобраться в обращении.</p>
-  <div class="box"><h3>Обращение будет рассмотрено</h3><p>Укажи свой ник, ник администратора, дату, время и суть ситуации.</p><button type="button" class="btn gold" data-send="admin-complaint">Подать жалобу в Telegram</button></div>
- </section>
-
- <!-- СПИСОК АДМИНИСТРАЦИИ + ПАНЕЛЬ УПРАВЛЕНИЯ -->
- <section class="view" id="admin-list-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">👥 Список администрации</h2>
-  <p class="desc">Действующий состав команды LIME RUSSIA и назначенные должности. Включает профиль <b>Test_Test</b> со всеми должностями для проверки цветовой сетки.</p>
-  <div id="roster-cards-area"></div>
-  <div id="admin-control-area"></div>
- </section>
-
- <section class="view" id="leaders-list-view">
-  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
-  <h2 class="title">🏆 Список лидеров</h2>
-  <div class="box"><h3>Лидеры организаций</h3><p>Список будет опубликован после утверждения руководителей организаций. Следи за обновлениями портала.</p></div>
- </section>
-</div>
-</div>
+    </div>
 </main>
 
 <footer class="footer">
- LIME RUSSIA © 2027<br>
- 🍀 GREEN & GOLD EDITION 🍀
- <div class="footer-admin-wrap">
-  <button class="stealth-admin-btn" id="footer-admin-panel-btn" type="button">Админ-панель</button>
- </div>
+    © 2026 KORE RUSSIA. ALL RIGHTS RESERVED.
 </footer>
 
 <script>
-'use strict';
+for (let i = 0; i < 35; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
 
-/* Безопасное хранилище с резервом в памяти, чтобы сайт никогда не падал в iframe / инкогнито */
-const MEM_STORE = {};
-const safeStore = {
- get(key) {
-  try {
-   const v = window.localStorage.getItem(key);
-   return v !== null ? v : (key in MEM_STORE ? MEM_STORE[key] : null);
-  } catch {
-   return key in MEM_STORE ? MEM_STORE[key] : null;
-  }
- },
- set(key, val) {
-  MEM_STORE[key] = String(val);
-  try {
-   window.localStorage.setItem(key, String(val));
-  } catch {}
-  return true;
- },
- remove(key) {
-  delete MEM_STORE[key];
-  try {
-   window.localStorage.removeItem(key);
-  } catch {}
- }
-};
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDuration = (5 + Math.random() * 10) + 's';
+    particle.style.animationDelay = Math.random() * 8 + 's';
+    particle.style.opacity = Math.random() * .4;
 
-const KEYS = {
- accounts: 'lime_green_2027_accounts_v4',
- session: 'lime_green_2027_session_v4',
- owner: 'lime_green_2027_owner_v4',
- roster: 'lime_green_2027_roster_v4',
- roleColors: 'lime_green_2027_role_colors_v4'
-};
-
-const ADMIN_LOGIN_123 = '123';
-const ADMIN_PASS_123 = '123';
-
-const ROLES_CATALOG = [
- { id: 'r01', name: 'Младший модератор', bg: '#15803d', fg: '#dcfce7', tier: 1 },
- { id: 'r02', name: 'Модератор', bg: '#1e4268', fg: '#e3f1ff', tier: 1 },
- { id: 'r03', name: 'Старший модератор', bg: '#165366', fg: '#dcf8ff', tier: 1 },
- { id: 'r04', name: 'Администратор', bg: '#233c8c', fg: '#e8efff', tier: 2 },
- { id: 'r05', name: 'Старший администратор', bg: '#2c4db8', fg: '#ffffff', tier: 2 },
- { id: 'r06', name: 'Куратор администрации', bg: '#19698c', fg: '#ffffff', tier: 2 },
- { id: 'r07', name: 'Заместитель главного администратора', bg: '#dc2626', fg: '#ffffff', tier: 3 },
- { id: 'r08', name: 'Основной заместитель главного администратора', bg: '#dc2626', fg: '#ffffff', tier: 3 },
- { id: 'r09', name: 'Главный администратор', bg: '#dc2626', fg: '#ffffff', tier: 4 },
- { id: 'r10', name: 'Заместитель специального администратора', bg: '#9e194b', fg: '#ffeef4', tier: 4 },
- { id: 'r11', name: 'Специальный администратор', bg: '#991b1b', fg: '#ffffff', tier: 4 },
- { id: 'r12', name: 'Руководитель проекта', bg: '#ffd028', fg: '#151000', tier: 5 },
- { id: 'r13', name: 'Заместитель владельца проекта', bg: '#ffd028', fg: '#151000', tier: 5 },
- { id: 'r14', name: 'Основной заместитель владельца проекта', bg: '#ffd028', fg: '#151000', tier: 5 },
- { id: 'r15', name: 'Владелец проекта', bg: '#ffd028', fg: '#151000', tier: 5 },
- { id: 'r16', name: 'Основатель игры', bg: '#ffd028', fg: '#151000', tier: 5 },
- { id: 'r33', name: 'Команда проекта', bg: '#ffd028', fg: '#151000', tier: 5 },
- { id: 'r17', name: 'Следящий за ФСБ', bg: '#0f4c5c', fg: '#dff7fc', tier: 2 },
- { id: 'r18', name: 'Следящий за Центральной больницей', bg: '#0d9488', fg: '#f0fdfa', tier: 2 },
- { id: 'r19', name: 'Следящий за Правительством', bg: '#1d4ed8', fg: '#eff6ff', tier: 2 },
- { id: 'r20', name: 'Следящий за СМИ', bg: '#0891b2', fg: '#ecfeff', tier: 2 },
- { id: 'r21', name: 'Следящий за ГИБДД', bg: '#2563eb', fg: '#ffffff', tier: 2 },
- { id: 'r22', name: 'Следящий за УМВД', bg: '#3730a3', fg: '#e0e7ff', tier: 2 },
- { id: 'r23', name: 'Следящий за Батыревским ОПГ', bg: '#7f1d1d', fg: '#fee2e2', tier: 2 },
- { id: 'r24', name: 'Следящий за Лыткаринским ОПГ', bg: '#831843', fg: '#fce7f3', tier: 2 },
- { id: 'r25', name: 'Следящий за Арзамасовским ОПГ', bg: '#6b21a8', fg: '#f3e8ff', tier: 2 },
- { id: 'r26', name: 'Следящий за младшими администраторами', bg: '#166534', fg: '#dcfce7', tier: 2 },
- { id: 'r27', name: 'Куратор младших администраторов', bg: '#14532d', fg: '#dcfce7', tier: 3 },
- { id: 'r28', name: 'Куратор организации', bg: '#115e59', fg: '#ccfbf1', tier: 3 },
- { id: 'r29', name: 'PR-менеджер', bg: '#be185d', fg: '#fdf2f8', tier: 2 },
- { id: 'r30', name: 'Заместитель PR-менеджера', bg: '#a21caf', fg: '#fdf4ff', tier: 2 },
- { id: 'r31', name: 'PR-ассистент', bg: '#86198f', fg: '#fae8ff', tier: 1 },
- { id: 'r32', name: 'Ассистент', bg: '#2d313d', fg: '#f1f5f9', tier: 1 },
- { id: 'r34', name: 'Команда форума', bg: '#383d49', fg: '#f8fafc', tier: 2 },
- { id: 'r35', name: 'Руководитель технического отдела', bg: '#6d28d9', fg: '#ffffff', tier: 4 },
- { id: 'r36', name: 'Заместитель руководителя технического отдела', bg: '#5b21b6', fg: '#ede9fe', tier: 3 }
-];
-
-const DEFAULT_ROSTER = [
- {
-  id: 'adm_test_test',
-  nick: 'Test_Test',
-  roles: ROLES_CATALOG.map(r => r.name),
-  avatar: '',
-  banner: ''
- },
- {
-  id: 'adm_farich_lagurov',
-  nick: 'Farich_Lagurov',
-  roles: ['Владелец проекта', 'Основатель игры', 'Команда проекта', 'Следящий за УМВД'],
-  avatar: '',
-  banner: ''
- },
- {
-  id: 'adm_agent_media',
-  nick: 'AGENT_MEDIA',
-  roles: ['PR-менеджер', 'Команда проекта'],
-  avatar: '',
-  banner: ''
- },
- {
-  id: 'adm_tex_texov',
-  nick: 'TEX_TEXOV',
-  roles: ['Руководитель технического отдела', 'Команда проекта'],
-  avatar: '',
-  banner: ''
- }
-];
-
-let authMode = 'login';
-let promoTimer = null;
-let editingRosterId = null;
-let currentPageId = 'home-view';
-
-function readAccounts() {
- try {
-  const v = JSON.parse(safeStore.get(KEYS.accounts) || '[]');
-  return Array.isArray(v) ? v : [];
- } catch {
-  return [];
- }
+    document.body.appendChild(particle);
 }
-
-function saveAccounts(a) {
- return safeStore.set(KEYS.accounts, JSON.stringify(a));
-}
-
-function sessionId() {
- try {
-  return JSON.parse(safeStore.get(KEYS.session) || 'null')?.id || null;
- } catch {
-  return null;
- }
-}
-
-function currentAccount() {
- const id = sessionId();
- return id ? readAccounts().find(a => a.id === id) || null : null;
-}
-
-function isOwner(a) {
- return !!a && safeStore.get(KEYS.owner) === a.id;
-}
-
-function canManageRoster(a) {
- if (!a) return false;
- if (a.nick === ADMIN_LOGIN_123) return true;
- if (isOwner(a)) return true;
- const rank = String(a.rank || '');
- return ['Руководитель проекта', 'Владелец проекта', 'Основатель игры', 'Специальный администратор', 'Главный администратор'].includes(rank);
-}
-
-function getRoleColors() {
- const map = {};
- ROLES_CATALOG.forEach(r => {
-  map[r.name] = { bg: r.bg, fg: r.fg, tier: r.tier };
- });
- try {
-  const custom = JSON.parse(safeStore.get(KEYS.roleColors) || '{}');
-  Object.keys(custom).forEach(roleName => {
-   if (map[roleName] && /^#[0-9a-fA-F]{6}$/.test(custom[roleName].bg)) {
-    map[roleName].bg = custom[roleName].bg;
-    if (/^#[0-9a-fA-F]{6}$/.test(custom[roleName].fg)) {
-     map[roleName].fg = custom[roleName].fg;
-    }
-   }
-  });
- } catch {}
- return map;
-}
-
-function saveRoleColors(colorsMap) {
- return safeStore.set(KEYS.roleColors, JSON.stringify(colorsMap));
-}
-
-function readRoster() {
- try {
-  const raw = JSON.parse(safeStore.get(KEYS.roster) || 'null');
-  if (Array.isArray(raw) && raw.length > 0) return raw;
- } catch {}
- safeStore.set(KEYS.roster, JSON.stringify(DEFAULT_ROSTER));
- return DEFAULT_ROSTER.map(item => ({ ...item, roles: [...item.roles] }));
-}
-
-function saveRoster(list) {
- return safeStore.set(KEYS.roster, JSON.stringify(list));
-}
-
-function escapeHTML(v) {
- return String(v ?? '').replace(/[&<>"']/g, c => ({
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;'
- }[c]));
-}
-
-function safeImage(v) {
- const s = String(v || '').trim();
- return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : '';
-}
-
-function passwordHash(p) {
- let h = 2166136261;
- for (let i = 0; i < p.length; i++) {
-  h ^= p.charCodeAt(i);
-  h = Math.imul(h, 16777619);
- }
- return (h >>> 0).toString(16);
-}
-
-function ensureAdmin123Account() {
- const accounts = readAccounts();
- let existing = accounts.find(a => a.nick === ADMIN_LOGIN_123);
- if (!existing) {
-  existing = {
-   id: 'admin_123',
-   nick: ADMIN_LOGIN_123,
-   passHash: passwordHash(ADMIN_PASS_123),
-   rank: 'Владелец проекта',
-   createdAt: new Date().toISOString()
-  };
-  accounts.push(existing);
- } else {
-  existing.passHash = passwordHash(ADMIN_PASS_123);
-  existing.rank = 'Владелец проекта';
- }
- saveAccounts(accounts);
- if (!safeStore.get(KEYS.owner)) {
-  safeStore.set(KEYS.owner, existing.id);
- }
- return existing;
-}
-
-function setAuthMode(mode) {
- authMode = mode;
- document.getElementById('login-tab').classList.toggle('active', mode === 'login');
- document.getElementById('register-tab').classList.toggle('active', mode === 'register');
- document.getElementById('confirm-wrap').hidden = mode !== 'register';
- document.getElementById('auth-confirm').required = mode === 'register';
- document.getElementById('auth-pass').autocomplete = mode === 'register' ? 'new-password' : 'current-password';
- document.getElementById('auth-submit').textContent = mode === 'register' ? 'СОЗДАТЬ АККАУНТ' : 'ВОЙТИ В АККАУНТ';
- document.getElementById('auth-error').textContent = '';
-}
-
-function showAuth() {
- document.getElementById('auth-screen').hidden = false;
-}
-
-function hideAuth() {
- document.getElementById('auth-screen').hidden = true;
-}
-
-function submitAuth(e) {
- e.preventDefault();
- const nick = document.getElementById('auth-nick').value.trim();
- const password = document.getElementById('auth-pass').value;
- const confirm = document.getElementById('auth-confirm').value;
- const error = document.getElementById('auth-error');
- error.textContent = '';
-
- if (!nick || !password) {
-  error.textContent = 'Введите логин и пароль.';
-  return;
- }
-
- if (nick === ADMIN_LOGIN_123 && password === ADMIN_PASS_123) {
-  const adminAcc = ensureAdmin123Account();
-  safeStore.set(KEYS.session, JSON.stringify({ id: adminAcc.id }));
-  finishAuth();
-  return;
- }
-
- if (nick.length < 3) {
-  error.textContent = 'Ник должен содержать минимум 3 символа (или используй 123 / 123).';
-  return;
- }
- if (!/^[\p{L}\p{N}_]+$/u.test(nick)) {
-  error.textContent = 'Используй буквы, цифры и нижнее подчёркивание.';
-  return;
- }
-
- const accounts = readAccounts();
- const existing = accounts.find(a => a.nick.toLowerCase() === nick.toLowerCase());
-
- if (authMode === 'register') {
-  if (existing) {
-   error.textContent = 'Этот ник уже зарегистрирован.';
-   return;
-  }
-  if (password !== confirm) {
-   error.textContent = 'Пароли не совпадают.';
-   return;
-  }
-  const account = {
-   id: 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8),
-   nick,
-   passHash: passwordHash(password),
-   rank: 'Пользователь',
-   createdAt: new Date().toISOString()
-  };
-  accounts.push(account);
-  saveAccounts(accounts);
-  safeStore.set(KEYS.session, JSON.stringify({ id: account.id }));
-  finishAuth();
-  return;
- }
-
- if (!existing || existing.passHash !== passwordHash(password)) {
-  error.textContent = 'Неверный логин или пароль. Для админки используй 123 и 123.';
-  return;
- }
- safeStore.set(KEYS.session, JSON.stringify({ id: existing.id }));
- finishAuth();
-}
-
-function finishAuth() {
- hideAuth();
- updateSession();
- renderRosterAndPanel();
- startConnectionLoader();
-}
-
-function updateSession() {
- const a = currentAccount();
- document.getElementById('current-user').textContent = a ? a.nick : '123';
-}
-
-function logout() {
- safeStore.remove(KEYS.session);
- showAuth();
-}
-
-function startConnectionLoader() {
- const loader = document.getElementById('loader');
- const brand = document.getElementById('connect-brand');
- loader.classList.remove('fade-out');
- brand.classList.remove('visible', 'vanish');
- loader.classList.add('show');
-
- setTimeout(() => brand.classList.add('visible'), 350);
- setTimeout(() => {
-  brand.classList.remove('visible');
-  brand.classList.add('vanish');
- }, 950);
- setTimeout(() => {
-  loader.classList.add('fade-out');
-  setTimeout(() => {
-   loader.classList.remove('show', 'fade-out');
-   showPromo();
-  }, 250);
- }, 1150);
-}
-
-function showPromo() {
- const promo = document.getElementById('promo');
- promo.classList.add('show');
- clearTimeout(promoTimer);
- promoTimer = setTimeout(() => promo.classList.remove('show'), 7500);
-}
-
-function closePromo() {
- clearTimeout(promoTimer);
- document.getElementById('promo').classList.remove('show');
-}
-
-function copyPromoCode() {
- const code = '#FARICH';
- if (navigator.clipboard && navigator.clipboard.writeText) {
-  navigator.clipboard.writeText(code).then(() => {
-   toast('Промокод #FARICH скопирован в буфер обмена!');
-  }).catch(() => toast('Промокод: #FARICH — активируй в игре!'));
- } else {
-  toast('Промокод: #FARICH — активируй в игре!');
- }
-}
-
-/* ГЛАВНАЯ ФУНКЦИЯ ОТКРЫТИЯ РАЗДЕЛОВ + ЖЁЛТАЯ ПОДСВЕТКА */
-function openPage(id, focusAdminPanel = false) {
- const target = document.getElementById(id);
- if (!target) {
-  toast('Раздел пока недоступен.');
-  return;
- }
- currentPageId = id;
-
- /* Переключаем экран раздела */
- document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
- target.classList.add('active');
-
- /* Делаем кнопку открытого раздела в меню ЖЁЛТОЙ */
- document.querySelectorAll('.nav-btn').forEach(b => {
-  b.classList.toggle('active', b.dataset.page === id);
- });
-
- /* Подсвечиваем жёлтым и соответствующую карточку на главной */
- document.querySelectorAll('.card[data-page]').forEach(c => {
-  c.classList.toggle('active-card', c.dataset.page === id);
- });
-
- if (id === 'admin-list-view') {
-  renderRosterAndPanel();
- }
-
- if (focusAdminPanel) {
-  setTimeout(() => {
-   const panelEl = document.getElementById('admin-control-area');
-   if (panelEl && panelEl.firstElementChild) {
-    panelEl.firstElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
-   } else {
-    toast('Войди по логину и паролю 123, чтобы открыть админ-панель.');
-   }
-  }, 80);
- } else {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
- }
-}
-
-function toast(message) {
- document.querySelector('.toast')?.remove();
- const el = document.createElement('div');
- el.className = 'toast';
- el.textContent = message;
- document.body.appendChild(el);
- setTimeout(() => el.remove(), 3500);
-}
-
-function showRule(title, description) {
- const modal = document.createElement('div');
- modal.className = 'auth-wrap';
- modal.style.zIndex = '1500';
- const card = document.createElement('div');
- card.className = 'auth-card';
- const h = document.createElement('h2');
- h.style.marginBottom = '14px';
- h.textContent = title;
- const p = document.createElement('p');
- p.className = 'desc';
- p.textContent = description;
- const b = document.createElement('button');
- b.className = 'btn gold';
- b.style.width = '100%';
- b.textContent = 'Понятно';
- b.type = 'button';
- b.onclick = () => modal.remove();
- modal.onclick = e => { if (e.target === modal) modal.remove(); };
- card.append(h, p, b);
- modal.appendChild(card);
- document.body.appendChild(modal);
-}
-
-function renderBadgesHTML(roles, colorsMap) {
- if (!Array.isArray(roles) || !roles.length) {
-  return '<span class="role-pill">Участник команды</span>';
- }
- return roles.map(roleName => {
-  const c = colorsMap[roleName] || { bg: '#15803d', fg: '#ffffff', tier: 1 };
-  const topClass = c.tier >= 4 ? ' top-tier' : '';
-  return `<span class="role-pill${topClass}" style="--role-bg:${escapeHTML(c.bg)};--role-fg:${escapeHTML(c.fg)}">${escapeHTML(roleName)}</span>`;
- }).join('');
-}
-
-function renderRosterAndPanel() {
- const cardsArea = document.getElementById('roster-cards-area');
- const panelArea = document.getElementById('admin-control-area');
- if (!cardsArea || !panelArea) return;
-
- const me = currentAccount();
- const roster = readRoster();
- const colorsMap = getRoleColors();
-
- cardsArea.innerHTML = roster.map(member => {
-  const avatar = safeImage(member.avatar);
-  const banner = safeImage(member.banner);
-  const hasHighRank = (member.roles || []).some(r => (colorsMap[r]?.tier || 0) >= 4);
-  const nickColor = hasHighRank ? '#ffd028' : '#ffffff';
-  const initial = escapeHTML((member.nick || 'L').slice(0, 1).toUpperCase());
-
-  return `<article class="admin-card">
-   <div class="admin-banner" style="${banner ? `background-image:url('${escapeHTML(banner)}')` : ''}"></div>
-   <div class="admin-profile">
-    <div class="admin-identity">
-     <div class="admin-avatar" data-open-member="${escapeHTML(member.id)}" role="button" tabindex="0" style="${avatar ? `background-image:url('${escapeHTML(avatar)}')` : ''}">${avatar ? '' : initial}</div>
-     <div>
-      <div class="admin-nick" style="color:${nickColor}" data-open-member="${escapeHTML(member.id)}" role="button" tabindex="0">${escapeHTML(member.nick)}<span class="verified" title="Состав LIME RUSSIA">✓</span></div>
-      <div style="color:var(--muted);font-size:12px;margin-top:5px">Команда LIME RUSSIA · Должностей: ${(member.roles || []).length}</div>
-     </div>
-    </div>
-    <div class="admin-badges">${renderBadgesHTML(member.roles, colorsMap)}</div>
-    <div class="admin-hint">Нажми на карточку, ник или аватар, чтобы открыть профиль</div>
-   </div>
-  </article>`;
- }).join('');
-
- if (!canManageRoster(me)) {
-  panelArea.innerHTML = '';
-  return;
- }
-
- const editingItem = editingRosterId ? roster.find(x => x.id === editingRosterId) : null;
- const selectedRolesSet = new Set(editingItem ? editingItem.roles : []);
- const activeColorRole = ROLES_CATALOG[0].name;
- const activeColorVal = colorsMap[activeColorRole]?.bg || '#15803d';
-
- panelArea.innerHTML = `
-  <div class="admin-panel-box">
-   <h3>⚙️ Панель управления списком администрации</h3>
-   <p class="desc" style="margin-bottom:14px">Добавляйте и редактируйте администраторов по никнейму, назначайте должности и меняйте цвет любой должности.</p>
-
-   <form id="roster-form">
-    <div class="panel-grid-2">
-     <label class="field" style="margin:0">
-      <span>${editingItem ? 'Редактирование никнейма' : 'Никнейм администратора'}</span>
-      <input id="roster-nick-input" type="text" required minlength="2" maxlength="32" placeholder="Например: Ivan_Ivanov" value="${escapeHTML(editingItem ? editingItem.nick : '')}">
-     </label>
-     <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
-      <button class="btn gold" type="submit">${editingItem ? 'Сохранить изменения' : 'Добавить в список'}</button>
-      ${editingItem ? '<button class="btn secondary" type="button" id="cancel-edit-roster">Отмена</button>' : ''}
-     </div>
-    </div>
-
-    <div class="field" style="margin-top:14px">
-     <span>Должности (можно выбрать несколько)</span>
-     <div class="role-picker-box">
-      ${ROLES_CATALOG.map(r => `
-       <label class="role-check">
-        <input type="checkbox" name="roster-role" value="${escapeHTML(r.name)}" ${selectedRolesSet.has(r.name) ? 'checked' : ''}>
-        <span>${escapeHTML(r.name)}</span>
-       </label>
-      `).join('')}
-     </div>
-    </div>
-   </form>
-
-   <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
-    <h3>🎨 Настройка цвета должности</h3>
-    <div class="panel-grid-2">
-     <label class="field" style="margin:0">
-      <span>Выберите должность</span>
-      <select id="role-color-select">
-       ${ROLES_CATALOG.map(r => `<option value="${escapeHTML(r.name)}">${escapeHTML(r.name)}</option>`).join('')}
-      </select>
-     </label>
-     <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
-      <label class="field" style="margin:0;flex:1;min-width:110px">
-       <span>Цвет плашки</span>
-       <input id="role-color-picker" type="color" value="${escapeHTML(activeColorVal)}" style="height:42px;padding:4px">
-      </label>
-      <button class="btn secondary" type="button" id="save-role-color-btn">Применить цвет</button>
-     </div>
-    </div>
-   </div>
-
-   <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
-    <h3>Текущие записи (${roster.length})</h3>
-    <div id="roster-entries-list">
-     ${roster.map(item => `
-      <div class="roster-entry">
-       <div>
-        <strong>${escapeHTML(item.nick)}</strong>
-        <div style="font-size:11px;color:var(--muted);margin-top:4px">${escapeHTML((item.roles || []).join(', ') || 'Без должности')}</div>
-       </div>
-       <div class="roster-actions">
-        <button class="btn secondary small" type="button" data-edit-roster="${escapeHTML(item.id)}">Изменить</button>
-        <button class="btn small" type="button" data-del-roster="${escapeHTML(item.id)}">Удалить</button>
-       </div>
-      </div>
-     `).join('')}
-    </div>
-   </div>
-  </div>
- `;
-
- const rosterForm = document.getElementById('roster-form');
- if (rosterForm) {
-  rosterForm.addEventListener('submit', e => {
-   e.preventDefault();
-   const nickVal = document.getElementById('roster-nick-input').value.trim();
-   if (nickVal.length < 2) {
-    toast('Укажите корректный никнейм.');
-    return;
-   }
-   const chosenRoles = Array.from(document.querySelectorAll('input[name="roster-role"]:checked')).map(cb => cb.value);
-   const list = readRoster();
-
-   if (editingRosterId) {
-    const idx = list.findIndex(x => x.id === editingRosterId);
-    if (idx !== -1) {
-     list[idx].nick = nickVal;
-     list[idx].roles = chosenRoles;
-    }
-    editingRosterId = null;
-   } else {
-    list.unshift({
-     id: 'adm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
-     nick: nickVal,
-     roles: chosenRoles,
-     avatar: '',
-     banner: ''
-    });
-   }
-
-   saveRoster(list);
-   toast('Список администрации сохранён.');
-   renderRosterAndPanel();
-  });
- }
-
- const colorSelect = document.getElementById('role-color-select');
- const colorPicker = document.getElementById('role-color-picker');
- const saveColorBtn = document.getElementById('save-role-color-btn');
- if (colorSelect && colorPicker && saveColorBtn) {
-  colorSelect.addEventListener('change', () => {
-   const currentColors = getRoleColors();
-   colorPicker.value = currentColors[colorSelect.value]?.bg || '#15803d';
-  });
-  saveColorBtn.addEventListener('click', () => {
-   const map = getRoleColors();
-   const rName = colorSelect.value;
-   map[rName] = { ...(map[rName] || { fg: '#ffffff', tier: 1 }), bg: colorPicker.value };
-   saveRoleColors(map);
-   toast(`Цвет должности «${rName}» обновлён.`);
-   renderRosterAndPanel();
-  });
- }
-}
-
-function openMemberModal(memberId) {
- const member = readRoster().find(x => x.id === memberId);
- if (!member) return;
- const banner = safeImage(member.banner);
- const avatarURL = safeImage(member.avatar);
- const colorsMap = getRoleColors();
-
- const modalBanner = document.getElementById('modal-banner');
- modalBanner.style.backgroundImage = banner ? `url("${banner}")` : '';
- const avatar = document.getElementById('modal-avatar');
- avatar.style.backgroundImage = avatarURL ? `url("${avatarURL}")` : '';
- avatar.textContent = avatarURL ? '' : (member.nick || 'L').slice(0, 1).toUpperCase();
-
- const actions = document.getElementById('modal-actions');
- actions.innerHTML = '';
- const info = document.createElement('div');
- info.style.cssText = 'width:100%;padding:6px 10px';
- const name = document.createElement('h2');
- name.style.fontSize = '22px';
- name.textContent = member.nick;
- const badges = document.createElement('div');
- badges.className = 'admin-badges';
- badges.innerHTML = renderBadgesHTML(member.roles, colorsMap);
- info.append(name, badges);
- actions.appendChild(info);
-
- document.getElementById('profile-modal').classList.add('open');
-}
-
-function closeProfile() {
- document.getElementById('profile-modal').classList.remove('open');
-}
-
-function getTelegramTemplates() {
- const user = currentAccount()?.nick || '';
- return {
-  'admin-application': `🛡️ ЗАЯВКА НА АДМИНИСТРАТОРА LIME RUSSIA 🛡️\n\n1. Ваш игровой ник: ${user}\n2. Ваше настоящее имя:\n3. Ваш реальный возраст (14+):\n4. Ваш часовой пояс от МСК:\n5. Ваш игровой уровень:\n6. Скриншот статистики персонажа (/mm -> 1):\n7. Ссылка на ваш профиль ВКонтакте:\n8. Ваш Tag в Discord:\n9. Наличие микрофона и готовность пройти обзвон (Да/Нет):\n10. Игровой опыт на RP проектах:\n11. Почему именно вы должны занять пост администратора?`,
-  'leader': `👑 ЗАЯВКА НА ЛИДЕРА ОРГАНИЗАЦИИ LIME RUSSIA 👑\n\n1. Ваш игровой ник: ${user}\n2. Ваше реальное имя и возраст:\n3. На какую организацию подаете заявку?:\n4. Ваш игровой уровень:\n5. Скриншот статистики (/mm -> 1):\n6. Ссылка на VK / Discord:\n7. Ваши идеи по развитию организации (минимум 3):\n8. Готовы ли вы пройти обзвон в Discord? (Да/Нет):\n9. Ваш суточный онлайн:`,
-  'unban': `🔓 ОБРАЩЕНИЕ НА РАЗБАН LIME RUSSIA 🔓\n\n1. Ваш игровой ник: ${user}\n2. Ник администратора, выдавшего бан:\n3. Сервер:\n4. Причина блокировки:\n5. Дата и время получения наказания:\n6. Скриншот окна блокировки при входе в игру:\n7. Подробное описание ситуации:`,
-  'bug': `🐞 СООБЩЕНИЕ ОБ ОШИБКЕ (БАГ-ТРЕКЕР) 🐞\n\n1. Ваш ник: ${user}\n2. Устройство (Android / iOS / PC):\n3. Где произошел баг:\n4. Подробное описание ошибки:\n5. Пошаговые действия для повторения бага:\n6. Доказательства:`,
-  'support': `🛠️ ТЕХНИЧЕСКАЯ ПОДДЕРЖКА LIME RUSSIA 🛠️\n\n1. Ваш игровой ник: ${user}\n2. Суть проблемы:\n3. Дата возникновения проблемы:\n4. Модель вашего устройства:\n5. Доказательства:`,
-  'special-admin': `📨 ОБРАЩЕНИЕ К СПЕЦ. АДМИНИСТРАТОРУ 📨\n\n1. Ваш игровой ник: ${user}\n2. Тема обращения:\n3. Суть вашей ситуации / предложения:\n4. Доказательства:`,
-  'leader-complaint': `⚖️ ЖАЛОБА НА ЛИДЕРА ⚖️\n\n1. Ваш ник: ${user}\n2. Ник лидера и его организация:\n3. Что именно нарушил лидер?:\n4. Доказательства нарушения:`,
-  'player-complaint': `📝 ЖАЛОБА НА ИГРОКА 📝\n\n1. Ваш ник: ${user}\n2. Ник нарушителя:\n3. Суть нарушения:\n4. Дата и время:\n5. Доказательства:`,
-  'admin-complaint': `🚨 ЖАЛОБА НА АДМИНИСТРАТОРА 🚨\n\n1. Ваш ник: ${user}\n2. Ник администратора:\n3. Причина жалобы:\n4. Доказательства:`
- };
-}
-
-function sendToTelegram(type) {
- const message = getTelegramTemplates()[type];
- if (!message) {
-  toast('Не удалось открыть форму.');
-  return;
- }
- const technical = ['support', 'bug', 'special-admin'].includes(type);
- const username = technical ? 'farich10' : 'urtung';
- const url = 'https://t.me/' + username;
- const shareURL = 'https://t.me/share/url?url=&text=' + encodeURIComponent(message);
-
- const openChat = () => {
-  const w = window.open(url, '_blank', 'noopener');
-  if (!w) location.href = url;
-  toast('Шаблон скопирован! Вставь его в чат Telegram и заполни данные.');
- };
-
- if (navigator.clipboard && navigator.clipboard.writeText) {
-  navigator.clipboard.writeText(message).then(openChat).catch(() => {
-   window.open(shareURL, '_blank', 'noopener');
-   toast('Выбери чат в Telegram, чтобы отправить подготовленный шаблон.');
-  });
- } else {
-  window.open(shareURL, '_blank', 'noopener');
-  toast('Выбери чат в Telegram, чтобы отправить подготовленный шаблон.');
- }
-}
-
-/* ГЛОБАЛЬНОЕ ДЕЛЕГИРОВАНИЕ КЛИКОВ — ГАРАНТИРУЕТ, ЧТО ВСЕ КНОПКИ И РАЗДЕЛЫ РАБОТАЮТ ВСЕГДА */
-document.addEventListener('click', e => {
- const pageBtn = e.target.closest('[data-page]');
- if (pageBtn) {
-  e.preventDefault();
-  openPage(pageBtn.dataset.page, false);
-  return;
- }
-
- const ruleBtn = e.target.closest('[data-rule]');
- if (ruleBtn) {
-  e.preventDefault();
-  const p = ruleBtn.dataset.rule.split('|');
-  showRule(p[0], p.slice(1).join('|'));
-  return;
- }
-
- const sendBtn = e.target.closest('[data-send]');
- if (sendBtn) {
-  e.preventDefault();
-  sendToTelegram(sendBtn.dataset.send);
-  return;
- }
-
- const openMemberBtn = e.target.closest('[data-open-member]');
- if (openMemberBtn) {
-  e.preventDefault();
-  openMemberModal(openMemberBtn.dataset.openMember);
-  return;
- }
-
- const editRosterBtn = e.target.closest('[data-edit-roster]');
- if (editRosterBtn) {
-  e.preventDefault();
-  editingRosterId = editRosterBtn.dataset.editRoster;
-  renderRosterAndPanel();
-  document.getElementById('roster-nick-input')?.focus();
-  return;
- }
-
- const delRosterBtn = e.target.closest('[data-del-roster]');
- if (delRosterBtn) {
-  e.preventDefault();
-  const id = delRosterBtn.dataset.delRoster;
-  const next = readRoster().filter(x => x.id !== id);
-  if (editingRosterId === id) editingRosterId = null;
-  saveRoster(next);
-  toast('Запись удалена.');
-  renderRosterAndPanel();
-  return;
- }
-
- if (e.target.id === 'cancel-edit-roster') {
-  e.preventDefault();
-  editingRosterId = null;
-  renderRosterAndPanel();
-  return;
- }
-});
-
-document.addEventListener('DOMContentLoaded', () => {
- const adminAcc = ensureAdmin123Account();
- readRoster();
-
- /* Если сессии ещё нет — сразу входим под 123, чтобы все разделы и админ-панель работали без блокировки */
- if (!currentAccount()) {
-  safeStore.set(KEYS.session, JSON.stringify({ id: adminAcc.id }));
- }
-
- hideAuth();
- updateSession();
- renderRosterAndPanel();
- openPage('home-view', false);
-
- document.getElementById('login-tab').addEventListener('click', () => setAuthMode('login'));
- document.getElementById('register-tab').addEventListener('click', () => setAuthMode('register'));
- document.getElementById('auth-form').addEventListener('submit', submitAuth);
- document.getElementById('switch-account-btn').addEventListener('click', showAuth);
- document.getElementById('logout-btn').addEventListener('click', logout);
- document.getElementById('footer-admin-panel-btn').addEventListener('click', () => openPage('admin-list-view', true));
- document.getElementById('close-profile').addEventListener('click', closeProfile);
- document.getElementById('profile-modal').addEventListener('click', e => {
-  if (e.target.id === 'profile-modal') closeProfile();
- });
- document.getElementById('promo-close').addEventListener('click', closePromo);
- document.getElementById('promo-copy-btn').addEventListener('click', copyPromoCode);
-
- document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-   closeProfile();
-   closePromo();
-   hideAuth();
-  }
- });
-
- setTimeout(showPromo, 600);
-});
-
-/* Фоновые зелёные и золотые частицы */
-(function() {
- const canvas = document.getElementById('snow-canvas');
- if (!canvas) return;
- const ctx = canvas.getContext('2d');
- let flakes = [];
-
- function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = window.innerWidth * dpr;
-  canvas.height = window.innerHeight * dpr;
-  canvas.style.width = window.innerWidth + 'px';
-  canvas.style.height = window.innerHeight + 'px';
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  const count = Math.min(70, Math.max(22, Math.floor(window.innerWidth / 22)));
-  flakes = Array.from({ length: count }, (_, idx) => ({
-   x: Math.random() * window.innerWidth,
-   y: Math.random() * window.innerHeight,
-   r: Math.random() * 2 + 0.8,
-   vy: Math.random() * 0.6 + 0.3,
-   sway: Math.random() * 1.4 + 0.4,
-   phase: Math.random() * Math.PI * 2,
-   a: Math.random() * 0.45 + 0.18,
-   gold: idx % 5 === 0
-  }));
- }
-
- function draw() {
-  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  for (const f of flakes) {
-   f.y += f.vy;
-   f.phase += 0.015;
-   f.x += Math.sin(f.phase) * f.sway * 0.25;
-   if (f.y > window.innerHeight + 8) {
-    f.y = -8;
-    f.x = Math.random() * window.innerWidth;
-   }
-   ctx.beginPath();
-   ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-   ctx.fillStyle = f.gold ? `rgba(255, 208, 40, ${f.a})` : `rgba(74, 222, 128, ${f.a})`;
-   ctx.fill();
-  }
-  requestAnimationFrame(draw);
- }
-
- resize();
- window.addEventListener('resize', resize);
- draw();
-})();
 </script>
+
 </body>
 </html>
