@@ -2,3311 +2,2254 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08080a">
-<meta name="description" content="KORE RUSSIA — игра, где всё по-настоящему. Твоя история начинается здесь.">
-<title>KORE RUSSIA — Твой мир. Твои решения.</title>
-
-<!-- FontAwesome & Google Fonts -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-
-<!-- Supabase JS Client -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030a06">
+<title>LIME RUSSIA — Green & Gold Edition 2027</title>
 
 <style>
-:root {
-  --bg-main: #08080a;
-  --bg-card: #121215;
-  --bg-card-hover: #18181c;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --accent-yellow: #f7b500;
-  --accent-yellow-hover: #ffca2c;
-  --accent-red: #d92626;
-  --accent-green: #22c55e;
-  --text-white: #ffffff;
-  --text-muted: #9ca3af;
-  --text-dim: #6b7280;
-  --font-display: 'Oswald', sans-serif;
-  --font-hand: 'Caveat', cursive;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-}
-
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  background-color: var(--bg-main);
-  background-size: 100% auto;
-  background-position: top center;
-  background-repeat: repeat-y;
-  color: var(--text-white);
-  font-family: var(--font-body);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-
-button, input, select {
-  font: inherit;
-  color: inherit;
-}
-
-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-::selection {
-  background: var(--accent-yellow);
-  color: #000000;
-}
-
-/* =========================
-   1. ЭКРАН ЗАГРУЗКИ (PRELOADER) С УЛУЧШЕННОЙ РАМКОЙ
-========================= */
-#preloader-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-  background-color: #000000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: opacity, visibility;
-}
-
-#preloader-screen.fade-out {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.preloader-logo-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  opacity: 0;
-  transform: scale(0.92);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-  will-change: opacity, transform;
-}
-
-.preloader-logo-container.visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.preloader-logo-container.hiding {
-  opacity: 0;
-  transform: scale(1.05);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.preloader-animated-frame {
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  background: linear-gradient(135deg, rgba(247, 181, 0, 0.8), rgba(217, 38, 38, 0.2), rgba(247, 181, 0, 0.9));
-  background-size: 300% 300%;
-  animation: borderGlowFrame 4s ease infinite;
-  z-index: 1;
-  filter: drop-shadow(0 0 15px rgba(247, 181, 0, 0.35));
-}
-
-.preloader-animated-frame::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  background: #0d0d12;
-  border-radius: 22px;
-  z-index: 2;
-}
-
-@keyframes borderGlowFrame {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.preloader-content-inner {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 20px;
-}
-
-#preloader-custom-img {
-  max-width: 140px;
-  max-height: 140px;
-  object-fit: contain;
-  display: none;
-}
-
-.preloader-emblem {
-  width: 54px;
-  height: 54px;
-  background: linear-gradient(135deg, #f7b500 0%, #b37e00 100%);
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-  color: #08080a;
-  font-style: italic;
-  box-shadow: 0 8px 24px rgba(247, 181, 0, 0.3);
-}
-
-.preloader-wordmark {
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.preloader-wordmark span {
-  color: var(--accent-yellow);
-}
-
-/* =========================
-   2. ОКНО ВЫБОРА ЗВУКА ПРИ ВХОДЕ
-========================= */
-.sound-choice-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.4s ease, visibility 0.4s ease;
-}
-
-.sound-choice-backdrop.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.sound-choice-card {
-  width: 100%;
-  max-width: 440px;
-  background: #121216;
-  border: 1px solid rgba(247, 181, 0, 0.35);
-  border-radius: 22px;
-  padding: 30px 24px;
-  text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-  transform: translateY(20px);
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.sound-choice-backdrop.active .sound-choice-card {
-  transform: translateY(0);
-}
-
-.sound-choice-icon {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 18px;
-  border-radius: 18px;
-  background: rgba(247, 181, 0, 0.15);
-  border: 1px solid rgba(247, 181, 0, 0.3);
-  display: grid;
-  place-items: center;
-  font-size: 26px;
-  color: var(--accent-yellow);
-}
-
-.sound-choice-title {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-style: italic;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-  color: #ffffff;
-}
-
-.sound-choice-text {
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 24px;
-}
-
-.sound-choice-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-/* ПЛАВАЮЩАЯ КНОПКА ЗВУКА */
-.floating-audio-widget {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 400;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px 10px 12px;
-  background: var(--floating-bg, rgba(18, 18, 22, 0.92));
-  border: 1px solid var(--floating-border, rgba(247, 181, 0, 0.35));
-  border-radius: 999px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transform: translateY(80px);
-  opacity: 0;
-  visibility: hidden;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease, visibility 0.4s ease;
-}
-
-.floating-audio-widget.visible {
-  transform: translateY(0);
-  opacity: 1;
-  visibility: visible;
-}
-
-.floating-audio-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--accent-yellow);
-  color: #08080a;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  transition: transform 0.2s, background 0.2s;
-  box-shadow: 0 4px 14px rgba(247, 181, 0, 0.4);
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.floating-audio-btn img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.floating-audio-btn:hover {
-  transform: scale(1.08);
-  background: var(--accent-yellow-hover);
-}
-
-.floating-audio-meta {
-  display: flex;
-  flex-direction: column;
-}
-
-.floating-audio-title {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #ffffff;
-  text-transform: uppercase;
-}
-
-.floating-audio-status {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-/* =========================
-   3. ВЕРХНЯЯ ПАНЕЛЬ (HEADER)
-========================= */
-.top-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8, 8, 10, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 12px 16px;
-}
-
-.header-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.brand-logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.brand-icon-box {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #f7b500, #a87600);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-style: italic;
-  font-size: 19px;
-  color: #08080a;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.brand-icon-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.status-pill {
-  background: var(--accent-green);
-  color: #08080a;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.online-counter {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 700;
-  font-style: italic;
-  color: #ffffff;
-  white-space: nowrap;
-}
-
-.online-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-green);
-  box-shadow: 0 0 8px var(--accent-green);
-}
-
-.online-counter i {
-  font-size: 12px;
-  color: #d1d5db;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.desktop-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-right: 6px;
-}
-
-.desktop-nav-links button {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-muted);
-  transition: color 0.2s;
-}
-
-.desktop-nav-links button:hover {
-  color: #ffffff;
-}
-
-.btn-play-header {
-  background: var(--accent-yellow);
-  color: #08080a;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  padding: 8px 18px;
-  border-radius: 999px;
-  transition: transform 0.2s, background 0.2s;
-  white-space: nowrap;
-}
-
-.btn-play-header:hover {
-  background: var(--accent-yellow-hover);
-  transform: translateY(-1px);
-}
-
-.burger-btn {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  border-radius: 8px;
-  transition: background 0.2s;
-}
-
-.burger-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.burger-btn span {
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: #ffffff;
-  border-radius: 2px;
-}
-
-/* =========================
-   4. МИНИМАЛИСТИЧНОЕ БУРГЕР-МЕНЮ
-========================= */
-.menu-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 250;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(6px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
-}
-
-.menu-overlay.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.side-menu {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 380px;
-  max-width: 100vw;
-  height: 100dvh;
-  z-index: 260;
-  background: #0b0b0d;
-  border-left: 1px solid var(--border-subtle);
-  transform: translateX(100%);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-}
-
-.side-menu.active {
-  transform: translateX(0);
-}
-
-.menu-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.menu-close-btn {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  color: #ffffff;
-  border-radius: 8px;
-}
-
-.menu-close-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.menu-body {
-  padding: 20px 18px 28px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.menu-brand-center {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.menu-brand-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 1px;
-}
-
-.menu-brand-title span {
-  color: var(--accent-yellow);
-}
-
-.menu-brand-sub {
-  margin-top: 6px;
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.4;
-}
-
-.menu-download-primary {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: linear-gradient(90deg, rgba(247, 181, 0, 0.16) 0%, rgba(247, 181, 0, 0.05) 100%);
-  border: 1px solid rgba(247, 181, 0, 0.25);
-  margin-bottom: 10px;
-  transition: border-color 0.2s, transform 0.2s;
-}
-
-.menu-download-primary:hover {
-  border-color: var(--accent-yellow);
-  transform: translateY(-1px);
-}
-
-.menu-dl-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #0ea5e9;
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
-.menu-dl-meta small {
-  display: block;
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--accent-yellow);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.menu-dl-meta strong {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-style: italic;
-  letter-spacing: 0.5px;
-}
-
-.menu-dl-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.menu-dl-mini {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
-  background: #141418;
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.5px;
-  transition: background 0.2s, border-color 0.2s;
-}
-
-.menu-dl-mini:hover {
-  background: #1c1c22;
-  border-color: var(--border-strong);
-}
-
-.menu-nav-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.menu-nav-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px;
-  border-radius: 13px;
-  background: #141418;
-  border: 1px solid var(--border-subtle);
-  transition: background 0.2s, border-color 0.2s;
-  text-align: left;
-  position: relative;
-}
-
-.menu-nav-item:hover {
-  background: #1b1b20;
-  border-color: var(--border-strong);
-}
-
-.menu-nav-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.menu-nav-icon {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #d1d5db;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-}
-
-.menu-nav-label {
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.menu-nav-arrow {
-  color: var(--text-dim);
-  font-size: 12px;
-}
-
-.menu-nav-item.accent-gold {
-  background: linear-gradient(90deg, rgba(247, 181, 0, 0.16) 0%, rgba(247, 181, 0, 0.06) 100%);
-  border-color: rgba(247, 181, 0, 0.28);
-}
-
-.menu-nav-item.accent-gold .menu-nav-icon {
-  background: rgba(247, 181, 0, 0.2);
-  color: var(--accent-yellow);
-}
-
-.menu-nav-item.accent-gold .menu-nav-label {
-  color: var(--accent-yellow);
-}
-
-/* ПЛАШКА «В РАЗРАБОТКЕ» ДЛЯ НОВОГО РАЗДЕЛА */
-.dev-badge-corner {
-  position: absolute;
-  top: 8px;
-  right: 12px;
-  background: rgba(217, 38, 38, 0.2);
-  border: 1px solid rgba(217, 38, 38, 0.4);
-  color: #ef4444;
-  font-family: var(--font-display);
-  font-size: 9px;
-  font-weight: 700;
-  font-style: italic;
-  padding: 2px 6px;
-  border-radius: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.menu-footer-secret {
-  margin-top: auto;
-  padding-top: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.admin-dot-trigger {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
-  cursor: pointer;
-  transition: background 0.25s, transform 0.25s;
-}
-
-.admin-dot-trigger:hover {
-  background: rgba(247, 181, 0, 0.65);
-  transform: scale(1.4);
-}
-
-/* =========================
-   5. ТИПОГРАФИКА И СЕКЦИИ САЙТА
-========================= */
-.main-wrapper {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 24px 16px 80px;
-}
-
-.section-block {
-  margin-bottom: 64px;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.section-block.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.section-header-center {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.handwritten-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-hand);
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-  position: relative;
-}
-
-.handwritten-tag.yellow { color: var(--accent-yellow); }
-.handwritten-tag.red { color: #ef4444; }
-.handwritten-tag.purple { color: #a855f7; }
-.handwritten-tag.cyan { color: #38bdf8; }
-
-.handwritten-underline {
-  display: block;
-  width: 160px;
-  height: 6px;
-  margin: -4px auto 10px;
-}
-
-.display-heading {
-  font-family: var(--font-display);
-  font-size: clamp(34px, 7vw, 56px);
-  font-weight: 700;
-  font-style: italic;
-  line-height: 1.02;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.section-lead {
-  max-width: 600px;
-  margin: 14px auto 0;
-  font-size: 14.5px;
-  color: #d1d5db;
-  line-height: 1.65;
-}
-
-/* HERO + СТАТИСТИКА + CTA */
-.hero-section {
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  padding: 44px 20px 32px;
-  background:
-    linear-gradient(180deg, rgba(8, 8, 10, 0.35) 0%, rgba(8, 8, 10, 0.96) 92%),
-    url('./images/photo1.jpg') center/cover no-repeat;
-  border: 1px solid var(--border-subtle);
-  margin-bottom: 56px;
-}
-
-.stat-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  max-width: 680px;
-  margin: 28px auto 24px;
-}
-
-.stat-banner-card {
-  border-radius: 14px;
-  overflow: hidden;
-  background: rgba(18, 18, 22, 0.9);
-  border: 1px solid var(--border-subtle);
-}
-
-.stat-banner-top {
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
-  font-style: italic;
-}
-
-.stat-banner-bottom {
-  padding: 8px 16px;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-}
-
-.stat-banner-card.amber .stat-banner-bottom {
-  background: rgba(180, 95, 6, 0.32);
-  color: #f59e0b;
-}
-
-.stat-banner-card.green .stat-banner-bottom {
-  background: rgba(22, 101, 52, 0.38);
-  color: #4ade80;
-}
-
-.cta-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  max-width: 440px;
-  margin: 0 auto;
-}
-
-.btn-primary-yellow {
-  width: 100%;
-  min-height: 54px;
-  padding: 14px 24px;
-  border-radius: 14px;
-  background: var(--accent-yellow);
-  color: #08080a;
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: background 0.2s, transform 0.2s;
-}
-
-.btn-primary-yellow:hover {
-  background: var(--accent-yellow-hover);
-  transform: translateY(-2px);
-}
-
-.btn-dark-outline {
-  width: 100%;
-  min-height: 54px;
-  padding: 14px 24px;
-  border-radius: 14px;
-  background: #121215;
-  border: 1px solid var(--border-strong);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: background 0.2s, border-color 0.2s;
-}
-
-.btn-dark-outline:hover {
-  background: #1b1b20;
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-/* СЛАЙДЕР РОЛЕЙ */
-.role-showcase {
-  position: relative;
-  border-radius: 24px;
-  background: linear-gradient(180deg, #141210 0%, #0a0a0c 100%);
-  border: 1px solid var(--border-subtle);
-  padding: 28px 20px 32px;
-  text-align: center;
-  overflow: hidden;
-}
-
-.role-visual-stage {
-  position: relative;
-  max-width: 440px;
-  height: 330px;
-  margin: 0 auto 14px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.role-visual-stage img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 18px;
-  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
-}
-
-.role-arrow-btn {
-  position: absolute;
-  bottom: 18px;
-  z-index: 5;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #ffffff;
-  color: #08080a;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s, background 0.2s;
-}
-
-.role-arrow-btn:hover {
-  transform: scale(1.08);
-  background: var(--accent-yellow);
-}
-
-.role-arrow-btn.prev { left: 10px; }
-.role-arrow-btn.next { right: 10px; }
-
-.role-icon-badge {
-  font-size: 28px;
-  color: #ffffff;
-  margin-bottom: 6px;
-}
-
-.role-name {
-  font-family: var(--font-display);
-  font-size: 40px;
-  font-weight: 700;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 16px;
-}
-
-.voice-player-bar {
-  max-width: 440px;
-  margin: 0 auto 16px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: #18181c;
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-}
-
-.voice-play-circle {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  flex-shrink: 0;
-}
-
-.voice-time {
-  font-size: 14px;
-  font-weight: 600;
-  color: #d1d5db;
-  font-variant-numeric: tabular-nums;
-}
-
-.voice-waves {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3px;
-  height: 20px;
-}
-
-.voice-waves span {
-  display: block;
-  width: 2.5px;
-  background: #6b7280;
-  border-radius: 2px;
-  transition: height 0.2s, background 0.2s;
-}
-
-.voice-player-bar.playing .voice-waves span {
-  background: var(--accent-yellow);
-  animation: waveAnim 0.6s infinite alternate ease-in-out;
-}
-
-@keyframes waveAnim {
-  from { transform: scaleY(0.45); }
-  to { transform: scaleY(1.25); }
-}
-
-.role-quote-box {
-  max-width: 480px;
-  margin: 0 auto 14px;
-  padding: 12px 18px;
-  border-radius: 10px;
-  background: rgba(247, 181, 0, 0.1);
-  border: 1px solid rgba(247, 181, 0, 0.2);
-  color: var(--accent-yellow);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.role-desc-text {
-  max-width: 480px;
-  margin: 0 auto;
-  font-size: 13.5px;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
-/* МИР В ДЕТАЛЯХ */
-.details-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.detail-card {
-  position: relative;
-  height: 320px;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: #121215;
-  cursor: pointer;
-  transition: transform 0.3s, border-color 0.3s;
-}
-
-.detail-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.25);
-}
-
-.detail-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.detail-card:hover img {
-  transform: scale(1.05);
-}
-
-.detail-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(8, 8, 10, 0.94) 100%);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-.detail-card-sub {
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-style: italic;
-  letter-spacing: 0.8px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.detail-card-title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 700;
-  font-style: italic;
-  text-transform: uppercase;
-  line-height: 1.1;
-  margin-top: 2px;
-  padding-right: 36px;
-}
-
-.detail-plus-btn {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #ffffff;
-  color: #08080a;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-/* ПРЯМО СЕЙЧАС В ИГРЕ */
-.live-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.live-stat-card {
-  position: relative;
-  padding: 20px;
-  border-radius: 18px;
-  background: #111114;
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 132px;
-}
-
-.live-stat-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.live-stat-tag {
-  font-family: var(--font-hand);
-  font-size: 21px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.rec-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 10px;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: 0.6px;
-}
-
-.rec-badge::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ef4444;
-  animation: pulseRec 1.2s infinite alternate;
-}
-
-@keyframes pulseRec {
-  from { opacity: 0.4; }
-  to { opacity: 1; }
-}
-
-.live-stat-num {
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 700;
-  font-style: italic;
-  line-height: 1.1;
-}
-
-.live-stat-desc {
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-style: italic;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-top: 4px;
-}
-
-.faction-bar-labels {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  font-style: italic;
-  margin-bottom: 8px;
-}
-
-.faction-bar-track {
-  height: 8px;
-  border-radius: 999px;
-  background: #2563eb;
-  overflow: hidden;
-  display: flex;
-}
-
-.faction-bar-crim {
-  width: 75%;
-  background: #ef4444;
-}
-
-/* ПРОМОКОД И НОВОСТИ */
-.promo-banner-card {
-  border-radius: 22px;
-  background: linear-gradient(135deg, #16161b 0%, #101013 100%);
-  border: 1px solid var(--border-subtle);
-  padding: 28px 22px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.promo-code-pill {
-  padding: 14px 28px;
-  border-radius: 14px;
-  background: var(--accent-yellow);
-  color: #08080a;
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 1px;
-  transition: transform 0.2s, background 0.2s;
-}
-
-.promo-code-pill:hover {
-  background: var(--accent-yellow-hover);
-  transform: scale(1.03);
-}
-
-.news-post-card {
-  border-radius: 22px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  overflow: hidden;
-}
-
-.news-post-head {
-  padding: 18px 22px;
-  border-bottom: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.news-avatar {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: #1c1c22;
-  border: 1px solid var(--border-strong);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-style: italic;
-  color: var(--accent-yellow);
-}
-
-.role-chip {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #e5e7eb;
-}
-
-.role-chip.gold {
-  background: rgba(247, 181, 0, 0.16);
-  color: var(--accent-yellow);
-}
-
-.news-post-body {
-  padding: 22px;
-  font-size: 14px;
-  color: #d1d5db;
-  line-height: 1.75;
-}
-
-.news-post-foot {
-  padding: 14px 22px;
-  border-top: 1px solid var(--border-subtle);
-  background: rgba(0, 0, 0, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12.5px;
-  color: var(--text-muted);
-}
-
-/* ПРИСОЕДИНЯЙСЯ К ИГРЕ */
-.join-showcase-card {
-  border-radius: 24px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  padding: 28px 20px 34px;
-  text-align: center;
-}
-
-.device-mockup-frame {
-  position: relative;
-  max-width: 520px;
-  height: 220px;
-  margin: 0 auto 22px;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 2px solid #27272a;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-}
-
-.device-mockup-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.device-mockup-caption {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(8, 8, 10, 0.85);
-  padding: 4px 14px;
-  border-radius: 8px;
-  font-family: var(--font-hand);
-  font-size: 22px;
-  color: var(--accent-yellow);
-  white-space: nowrap;
-}
-
-/* =========================
-   МАГАЗИН (KORE RUSSIA SHOP) С ИКОНКОЙ «НОВОЕ»
-========================= */
-.shop-overlay-page {
-  position: fixed;
-  inset: 0;
-  z-index: 500;
-  background-color: var(--bg-main);
-  background-size: 100% auto;
-  background-position: top center;
-  background-repeat: repeat-y;
-  overflow-y: auto;
-  display: none;
-  padding: 24px 16px 80px;
-}
-
-.shop-overlay-page.active {
-  display: block;
-}
-
-.shop-inner {
-  max-width: 1040px;
-  margin: 0 auto;
-}
-
-.shop-top-banner {
-  position: relative;
-  padding: 34px 22px;
-  border-radius: 22px;
-  background: #121216;
-  border: 1px solid var(--border-subtle);
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.shop-top-banner h1 {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 5vw, 44px);
-  font-style: italic;
-  text-transform: uppercase;
-}
-
-.shop-top-banner p {
-  max-width: 580px;
-  margin: 10px auto 0;
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-.shop-close-x {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-}
-
-.shop-close-x:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.shop-category-heading {
-  position: relative;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-style: italic;
-  text-transform: uppercase;
-  margin: 32px 0 16px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* Квадратная иконка «НОВОЕ» в верхней части раздела доната */
-.shop-new-section-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent-yellow);
-  color: #08080a;
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.8px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  text-transform: uppercase;
-  box-shadow: 0 2px 10px rgba(247, 181, 0, 0.4);
-}
-
-.shop-items-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px;
-}
-
-.shop-item-card {
-  position: relative;
-  background: #121216;
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-  transition: transform 0.22s, border-color 0.22s, background 0.22s;
-}
-
-.shop-item-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent-yellow);
-  background: #17171c;
-}
-
-.shop-discount-tag {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: var(--accent-red);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-style: italic;
-  padding: 2px 8px;
-  border-radius: 6px;
-}
-
-.shop-item-card img {
-  width: 100%;
-  height: 126px;
-  object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 12px;
-  background: #0a0a0c;
-}
-
-.shop-item-title {
-  font-size: 14.5px;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.shop-item-bottom {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.shop-item-price {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-style: italic;
-  color: var(--accent-yellow);
-}
-
-.shop-cart-pill {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-}
-
-.shop-item-card:hover .shop-cart-pill {
-  background: var(--accent-yellow);
-  color: #08080a;
-}
-
-/* =========================
-   МОДАЛЬНЫЕ ОКНА И АДМИН-ПАНЕЛЬ
-========================= */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  background: rgba(0, 0, 0, 0.82);
-  backdrop-filter: blur(10px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.22s, visibility 0.22s;
-}
-
-.modal-backdrop.active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.modal-card {
-  width: 100%;
-  max-width: 480px;
-  max-height: 88dvh;
-  overflow-y: auto;
-  background: #121216;
-  border: 1px solid var(--border-strong);
-  border-radius: 22px;
-  padding: 26px;
-}
-
-.modal-title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-style: italic;
-  text-transform: uppercase;
-  text-align: center;
-  margin-bottom: 16px;
-  color: #ffffff;
-}
-
-.field-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
-.field-input {
-  width: 100%;
-  min-height: 46px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
-  border-radius: 11px;
-  background: #0a0a0d;
-  border: 1px solid var(--border-strong);
-  color: #ffffff;
-  font-size: 14px;
-  outline: none;
-}
-
-.field-input:focus {
-  border-color: var(--accent-yellow);
-}
-
-.error-hint {
-  color: #ef4444;
-  font-size: 12px;
-  margin: -6px 0 10px;
-  display: none;
-}
-
-.error-hint.active {
-  display: block;
-}
-
-.admin-block {
-  padding: 14px;
-  border-radius: 14px;
-  background: #0b0b0e;
-  border: 1px solid var(--border-subtle);
-  margin-bottom: 14px;
-}
-
-.admin-block-title {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-style: italic;
-  text-transform: uppercase;
-  color: var(--accent-yellow);
-  margin-bottom: 10px;
-}
-
-.admin-mini-btn {
-  width: 100%;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--border-subtle);
-  font-size: 12.5px;
-  font-weight: 600;
-  margin-top: 6px;
-  transition: background 0.2s;
-}
-
-.admin-mini-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.site-footer {
-  border-top: 1px solid var(--border-subtle);
-  padding: 32px 16px 48px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-@media (max-width: 820px) {
-  .desktop-nav-links { display: none; }
-  .details-grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 580px) {
-  .stat-cards-grid,
-  .live-stats-grid {
-    grid-template-columns: 1fr;
-  }
-  .shop-items-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-  .shop-item-card img {
-    height: 98px;
-  }
+:root{
+ --lime:#22c55e;
+ --lime-bright:#4ade80;
+ --green:#15803d;
+ --green-dark:#062312;
+ --gold:#ffd028;
+ --gold-dark:#141000;
+ --red:#ff1744;
+ --bg:#020604;
+ --panel:#050d08f5;
+ --line:rgba(34,197,94,0.22);
+ --muted:#a7c4b2;
+ --white:#ffffff;
+}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html{
+ scroll-behavior:smooth;
+}
+
+body{
+ min-height:100vh;
+ color:var(--white);
+ font-family:Inter,Arial,Helvetica,sans-serif;
+ overflow-x:hidden;
+ background:radial-gradient(circle at top,#071c10 0%,#020604 65%);
+}
+
+button,input,textarea,select{
+ font:inherit;
+}
+
+button{
+ cursor:pointer;
+ color:inherit;
+}
+
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+ outline:2px solid var(--gold);
+ outline-offset:3px;
+}
+
+/* Слой снега / искр на фоне */
+#snow-canvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:0;
+}
+
+/* Основной контейнер приложения */
+.app{
+ position:relative;
+ z-index:1;
+ max-width:1450px;
+ margin:auto;
+ padding:18px;
+}
+
+.panel{
+ border:1px solid rgba(34,197,94,0.3);
+ border-radius:22px;
+ background:var(--panel);
+ box-shadow:0 24px 80px rgba(0,0,0,0.92),0 0 40px rgba(34,197,94,0.08);
+ overflow:hidden;
+}
+
+/* Шапка форума */
+.header{
+ position:relative;
+ text-align:center;
+ padding:26px 16px 22px;
+ border-bottom:1px solid var(--line);
+ background:linear-gradient(180deg,#07180e,#040a06);
+}
+
+.header:after{
+ content:"";
+ position:absolute;
+ bottom:0;
+ left:12%;
+ width:76%;
+ height:1px;
+ background:linear-gradient(90deg,transparent,rgba(34,197,94,0.75),transparent);
+}
+
+.logo{
+ width:58px;
+ height:58px;
+ margin:0 auto 12px;
+ display:grid;
+ place-items:center;
+ position:relative;
+ isolation:isolate;
+ border:1px solid rgba(34,197,94,0.5);
+ border-radius:16px;
+ background:linear-gradient(145deg,#0d2b19,#05110a);
+ box-shadow:0 6px 0 #020804,0 0 24px rgba(34,197,94,0.28);
+ animation:pulse 3.2s infinite;
+}
+
+.logo .sigil{
+ width:38px;
+ height:38px;
+}
+
+h1{
+ font-size:clamp(26px,5.5vw,42px);
+ font-weight:900;
+ letter-spacing:1px;
+ text-shadow:0 3px rgba(0,0,0,0.85);
+}
+
+h1 span,.accent{
+ color:var(--lime-bright);
+ text-shadow:0 0 18px rgba(34,197,94,0.35);
+}
+
+.subtitle{
+ margin-top:8px;
+ color:#b5d6c2;
+ font-size:11px;
+ letter-spacing:2.4px;
+ text-transform:uppercase;
+}
+
+.season{
+ display:inline-flex;
+ margin-top:12px;
+ padding:7px 15px;
+ border:1px solid rgba(34,197,94,0.4);
+ border-radius:30px;
+ background:#081c10;
+ color:#dcfce7;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1.4px;
+}
+
+/* Сетка навигации и контента */
+.layout{
+ display:grid;
+ grid-template-columns:265px minmax(0,1fr);
+ min-height:650px;
+}
+
+.sidebar{
+ padding:18px 13px;
+ border-right:1px solid var(--line);
+ background:#040b07;
+}
+
+.side-title{
+ padding:10px 12px 14px;
+ color:#73a888;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1.8px;
+ text-transform:uppercase;
+}
+
+.nav-list{
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+}
+
+.nav-btn{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ width:100%;
+ padding:12px 14px;
+ border:1px solid rgba(34,197,94,0.14);
+ border-radius:12px;
+ background:rgba(8,22,14,0.55);
+ text-align:left;
+ color:#dcfce7;
+ font-size:12px;
+ font-weight:700;
+ transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s;
+}
+
+.nav-btn .ico{
+ width:24px;
+ text-align:center;
+ font-size:17px;
+}
+
+.nav-btn:hover{
+ border-color:rgba(34,197,94,0.55);
+ background:#0b2617;
+ color:#ffffff;
+ transform:translateX(3px);
+}
+
+/* АКТИВНЫЙ ОТКРЫТЫЙ РАЗДЕЛ — ЯРКИЙ ЖЁЛТЫЙ ЦВЕТ */
+.nav-btn.active{
+ background:linear-gradient(135deg,#ffd028,#f59e0b) !important;
+ border-color:#ffe57f !important;
+ color:#141000 !important;
+ font-weight:900;
+ transform:translateX(4px);
+ box-shadow:0 6px 20px rgba(255,208,40,0.35);
+}
+
+.nav-btn.active .ico{
+ filter:drop-shadow(0 1px 1px rgba(0,0,0,0.25));
+}
+
+.side-bottom{
+ margin-top:18px;
+ padding:14px;
+ border:1px solid var(--line);
+ border-radius:14px;
+ background:#07160d;
+}
+
+.side-bottom p{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.75;
+}
+
+.main{
+ min-width:0;
+ padding:24px;
+ background:#030805;
+}
+
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ padding:13px 18px;
+ margin-bottom:22px;
+ border:1px solid rgba(34,197,94,0.28);
+ border-radius:14px;
+ background:#07170e;
+ font-size:12px;
+}
+
+.topbar-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+.btn{
+ padding:11px 17px;
+ border:1px solid rgba(34,197,94,0.5);
+ border-radius:12px;
+ background:linear-gradient(135deg,#16a34a,#15803d);
+ box-shadow:0 4px 0 #052e16,0 8px 20px rgba(0,0,0,0.65);
+ color:#ffffff;
+ font-size:12px;
+ font-weight:800;
+ transition:transform .16s,filter .16s,background .16s;
+}
+
+.btn:hover{
+ filter:brightness(1.15);
+ transform:translateY(-2px);
+}
+
+.btn.secondary{
+ background:#0a2114;
+ box-shadow:0 3px 0 #030e08;
+ border-color:rgba(34,197,94,0.3);
+ color:#dcfce7;
+}
+
+.btn.gold{
+ background:linear-gradient(135deg,#ffd028,#f59e0b);
+ border-color:#ffe57f;
+ color:#141000;
+ box-shadow:0 4px 0 #78350f,0 8px 20px rgba(255,208,40,0.25);
+}
+
+.btn.small{
+ padding:7px 12px;
+ font-size:11px;
+ border-radius:9px;
+}
+
+.view{
+ display:none;
+ animation:appear .28s ease-out;
+}
+
+.view.active{
+ display:block;
+}
+
+.title{
+ font-size:clamp(24px,4vw,32px);
+ font-weight:900;
+ margin-bottom:12px;
+}
+
+.desc{
+ font-size:13px;
+ line-height:1.75;
+ color:var(--muted);
+ margin-bottom:20px;
+}
+
+.section-subhead{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin:28px 0 14px;
+ padding-bottom:8px;
+ border-bottom:1px solid var(--line);
+ font-size:15px;
+ font-weight:800;
+ color:#dcfce7;
+}
+
+/* Сетка разделов на главной */
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;
+}
+
+.card{
+ position:relative;
+ min-width:0;
+ min-height:126px;
+ padding:18px;
+ border:1px solid rgba(34,197,94,0.24);
+ border-radius:16px;
+ background:linear-gradient(155deg,#0a2013,#050e08);
+ text-align:left;
+ overflow:hidden;
+ transition:transform .22s,border-color .22s,box-shadow .22s,background .22s;
+ box-shadow:0 8px 24px rgba(0,0,0,0.75);
+}
+
+.card:hover{
+ transform:translateY(-4px);
+ border-color:#ffd028;
+ box-shadow:0 14px 32px rgba(0,0,0,0.9),0 0 18px rgba(255,208,40,0.2);
+}
+
+/* Карточка выбранного раздела на главной тоже подсвечивается жёлтым */
+.card.active-card{
+ background:linear-gradient(145deg,#ffd028,#f59e0b) !important;
+ border-color:#fff099 !important;
+ box-shadow:0 10px 28px rgba(255,208,40,0.35);
+}
+
+.card.active-card .card-title{
+ color:#141000 !important;
+}
+
+.card.active-card .card-desc{
+ color:#292000 !important;
+}
+
+.card.active-card .card-icon{
+ background:rgba(20,16,0,0.14);
+}
+
+.card-icon{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ width:36px;
+ height:36px;
+ border-radius:10px;
+ background:#10331e;
+ font-size:19px;
+ margin-bottom:12px;
+}
+
+.card-title{
+ font-size:14px;
+ font-weight:800;
+ line-height:1.4;
+ color:#fff;
+}
+
+.card-desc{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.6;
+ margin-top:6px;
+}
+
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+
+.news-item{
+ padding:14px 16px;
+ border-radius:12px;
+ border:1px solid var(--line);
+ background:#07170e;
+ margin-bottom:10px;
+}
+
+.news-item:last-child{
+ margin-bottom:0;
+}
+
+.news-tag{
+ display:inline-block;
+ font-size:10px;
+ font-weight:800;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ padding:3px 8px;
+ border-radius:6px;
+ background:#14532d;
+ color:#dcfce7;
+ margin-bottom:6px;
+}
+
+.news-tag.alert{
+ background:#422006;
+ color:#ffd028;
+}
+
+.box{
+ padding:20px;
+ margin-bottom:15px;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:#06120b;
+ box-shadow:0 8px 26px rgba(0,0,0,0.65);
+}
+
+.box h3{
+ font-size:15px;
+ margin-bottom:10px;
+ color:#ffffff;
+}
+
+.box p,.box li{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.8;
+}
+
+.box ul,.box ol{
+ padding-left:20px;
+}
+
+.back{
+ margin-bottom:20px;
+}
+
+.rule{
+ width:100%;
+ text-align:left;
+ padding:15px 16px;
+ margin:8px 0;
+ border:1px solid var(--line);
+ border-radius:14px;
+ background:#07160d;
+ transition:.2s;
+}
+
+.rule:hover{
+ border-color:#ffd028;
+ background:#0c2416;
+ transform:translateX(3px);
+}
+
+.rule b{
+ display:block;
+ margin-bottom:5px;
+ color:#fff;
+}
+
+.rule span{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.65;
+}
+
+.field{
+ display:block;
+ margin:13px 0;
+}
+
+.field span{
+ display:block;
+ font-size:12px;
+ font-weight:700;
+ margin-bottom:7px;
+ color:#dcfce7;
+}
+
+.field input,.field select,.field textarea{
+ display:block;
+ width:100%;
+ padding:12px;
+ border:1px solid rgba(34,197,94,0.3);
+ border-radius:11px;
+ background:#030905;
+ color:#fff;
+ outline:none;
+ font-size:13px;
+}
+
+.field textarea{
+ min-height:92px;
+ resize:vertical;
+}
+
+.field input:focus,.field textarea:focus,.field select:focus{
+ border-color:#ffd028;
+}
+
+/* Авторизация */
+.auth-wrap{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ background:rgba(2,6,4,0.95);
+ overflow-y:auto;
+}
+
+.auth-wrap[hidden]{
+ display:none;
+}
+
+.auth-card{
+ width:min(450px,100%);
+ padding:26px;
+ border:1px solid rgba(34,197,94,0.4);
+ border-radius:24px;
+ background:linear-gradient(155deg,#091f13,#030805);
+ box-shadow:0 24px 80px rgba(0,0,0,0.95);
+}
+
+.tabs{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ padding:5px;
+ background:#030905;
+ border:1px solid var(--line);
+ border-radius:12px;
+ margin:16px 0;
+}
+
+.tab{
+ padding:11px;
+ border:0;
+ border-radius:9px;
+ background:transparent;
+ color:var(--muted);
+ font-weight:800;
+}
+
+.tab.active{
+ background:#ffd028;
+ color:#141000;
+}
+
+.error{
+ min-height:18px;
+ color:#ff8fa3;
+ font-size:12px;
+ line-height:1.5;
+ margin-top:8px;
+}
+
+.note{
+ font-size:11px;
+ line-height:1.65;
+ color:#8fb89f;
+ margin-top:12px;
+}
+
+/* Загрузочная анимация */
+#loader{
+ position:fixed;
+ inset:0;
+ z-index:900;
+ display:none;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:14px;
+ background:#020604;
+ text-align:center;
+ overflow:hidden;
+ opacity:0;
+ transition:opacity .35s ease;
+}
+
+#loader.show{
+ display:flex;
+ opacity:1;
+}
+
+#loader.fade-out{
+ opacity:0;
+}
+
+.connect-ring{
+ width:76px;
+ height:76px;
+ border-radius:50%;
+ border:3px solid rgba(34,197,94,0.2);
+ border-top-color:#22c55e;
+ border-right-color:#ffd028;
+ animation:ringSpin .85s linear infinite;
+}
+
+.connect-brand{
+ font-size:clamp(28px,6vw,42px);
+ font-weight:900;
+ letter-spacing:2px;
+ opacity:0;
+ transform:scale(.96);
+ transition:opacity .38s ease,transform .38s ease;
+}
+
+.connect-brand span{
+ color:#22c55e;
+}
+
+.connect-brand.visible{
+ opacity:1;
+ transform:scale(1);
+}
+
+.connect-brand.vanish{
+ opacity:0;
+ transform:scale(1.03);
+}
+
+/* Карточки администрации и плашки должностей */
+.admin-card{
+ overflow:hidden;
+ margin-bottom:20px;
+ border:1.5px solid rgba(34,197,94,0.45);
+ border-radius:20px;
+ background:linear-gradient(160deg,#091c11,#040b07);
+ box-shadow:0 16px 46px rgba(0,0,0,0.85);
+ transition:transform .22s,border-color .22s;
+}
+
+.admin-card:hover{
+ border-color:#ffd028;
+ transform:translateY(-3px);
+}
+
+.admin-banner{
+ height:116px;
+ background:linear-gradient(135deg,#0d331d,#06140c);
+ background-size:cover;
+ background-position:center;
+ border-bottom:1.5px solid rgba(34,197,94,0.35);
+ position:relative;
+}
+
+.admin-banner:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(180deg,rgba(0,0,0,0.12),rgba(4,11,7,0.95));
+}
+
+.admin-profile{
+ padding:0 20px 22px;
+}
+
+.admin-identity{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+ margin-top:-42px;
+ position:relative;
+ z-index:2;
+}
+
+.admin-avatar{
+ width:84px;
+ height:84px;
+ flex:0 0 84px;
+ border-radius:50%;
+ border:3px solid #22c55e;
+ background:#06140c;
+ background-size:cover;
+ background-position:center;
+ display:grid;
+ place-items:center;
+ font-size:30px;
+ font-weight:900;
+ cursor:pointer;
+ box-shadow:0 0 0 4px #040b07,0 0 18px rgba(34,197,94,0.3);
+}
+
+.admin-nick{
+ font-size:clamp(20px,3.6vw,28px);
+ font-weight:900;
+ overflow-wrap:anywhere;
+ cursor:pointer;
+}
+
+.verified{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ width:20px;
+ height:20px;
+ border-radius:50%;
+ background:#16a34a;
+ color:#fff;
+ font-size:12px;
+ margin-left:7px;
+ vertical-align:middle;
+}
+
+.admin-badges{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:16px;
+}
+
+.role-pill{
+ display:inline-flex;
+ align-items:center;
+ padding:6px 14px;
+ border-radius:999px;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:.2px;
+ border:1px solid rgba(255,255,255,0.18);
+ background:var(--role-bg,#15803d);
+ color:var(--role-fg,#ffffff);
+ box-shadow:0 4px 12px rgba(0,0,0,0.45);
+ transition:transform .15s ease;
+}
+
+.role-pill:hover{
+ transform:translateY(-1px);
+}
+
+.role-pill.top-tier{
+ box-shadow:0 0 16px rgba(255,208,40,0.3);
+}
+
+.admin-hint{
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:16px;
+}
+
+/* Панель управления списком администрации */
+.admin-panel-box{
+ border:1px solid rgba(34,197,94,0.35);
+ border-radius:18px;
+ background:#06140c;
+ padding:20px;
+ margin-top:18px;
+}
+
+.panel-grid-2{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+
+.role-picker-box{
+ max-height:240px;
+ overflow-y:auto;
+ padding:10px;
+ border-radius:12px;
+ border:1px solid var(--line);
+ background:#030905;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:6px;
+}
+
+.role-check{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ font-size:11px;
+ color:#dcfce7;
+ padding:4px 6px;
+ border-radius:6px;
+ cursor:pointer;
+}
+
+.role-check:hover{
+ background:#0b2617;
+}
+
+.roster-entry{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:12px;
+ flex-wrap:wrap;
+ padding:12px 14px;
+ border-radius:12px;
+ border:1px solid var(--line);
+ background:#081c11;
+ margin-top:10px;
+}
+
+.roster-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+/* Модалка профиля */
+.profile-modal{
+ position:fixed;
+ inset:0;
+ z-index:1600;
+ background:rgba(2,6,4,0.92);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+
+.profile-modal.open{
+ display:flex;
+}
+
+.profile-modal-card{
+ width:min(720px,100%);
+ max-height:90vh;
+ overflow:auto;
+ padding:16px;
+ background:#07170e;
+ border:1px solid rgba(34,197,94,0.45);
+ border-radius:22px;
+}
+
+.profile-modal-banner{
+ height:165px;
+ border-radius:14px;
+ background:linear-gradient(135deg,#0f3a21,#06150c);
+ background-size:cover;
+ background-position:center;
+}
+
+.profile-modal-avatar{
+ width:94px;
+ height:94px;
+ border-radius:50%;
+ border:3px solid #22c55e;
+ background:#040d08;
+ background-size:cover;
+ background-position:center;
+ margin:-42px 0 12px 20px;
+ position:relative;
+ display:grid;
+ place-items:center;
+ font-size:32px;
+ font-weight:900;
+}
+
+.profile-modal-actions{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ padding:10px;
+}
+
+/* Промокод FARICH */
+#promo{
+ position:fixed;
+ z-index:800;
+ right:-460px;
+ bottom:24px;
+ width:min(390px,92vw);
+ display:flex;
+ align-items:flex-end;
+ gap:12px;
+ pointer-events:none;
+ opacity:0;
+ transform:translate3d(40px,18px,0) scale(.92);
+ transition:right .7s cubic-bezier(.22,1.25,.36,1),transform .7s cubic-bezier(.22,1.25,.36,1),opacity .45s ease;
+}
+
+#promo.show{
+ right:16px;
+ opacity:1;
+ transform:translate3d(0,0,0) scale(1);
+}
+
+.winter-mascot{
+ font-size:clamp(54px,11vw,78px);
+ line-height:1;
+ filter:drop-shadow(0 0 16px rgba(34,197,94,0.5));
+ animation:mascotFloat 2.2s ease-in-out infinite;
+}
+
+.promo-sign{
+ position:relative;
+ flex:1;
+ max-width:255px;
+ margin-bottom:8px;
+ padding:15px 17px;
+ border:1.5px solid rgba(34,197,94,0.75);
+ border-radius:16px;
+ background:linear-gradient(150deg,#0c2617,#040d08);
+ box-shadow:0 7px 0 #020804,0 0 26px rgba(34,197,94,0.28);
+ pointer-events:auto;
+ overflow:hidden;
+}
+
+.promo-sign small{
+ display:block;
+ color:#4ade80;
+ font-size:9px;
+ letter-spacing:1.4px;
+ font-weight:800;
+}
+
+.promo-code-btn{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ margin-top:6px;
+ padding:4px 10px 4px 0;
+ border:none;
+ background:transparent;
+ color:#ffd028;
+ font-size:clamp(22px,5vw,28px);
+ font-weight:900;
+ letter-spacing:.5px;
+}
+
+.promo-copy-hint{
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:.6px;
+ text-transform:uppercase;
+ padding:3px 7px;
+ border-radius:6px;
+ background:rgba(34,197,94,0.2);
+ color:#86efac;
+}
+
+.promo-sign span.promo-sub{
+ display:block;
+ margin-top:4px;
+ color:var(--muted);
+ font-size:10px;
+}
+
+.promo-close{
+ position:absolute;
+ top:8px;
+ right:8px;
+ z-index:2;
+ width:24px;
+ height:24px;
+ border:1px solid rgba(255,255,255,0.25);
+ border-radius:50%;
+ background:#07170e;
+ color:#fff;
+ font-weight:900;
+}
+
+/* Футер */
+.footer{
+ text-align:center;
+ color:#7ea38c;
+ font-size:11px;
+ line-height:1.8;
+ padding:24px 12px;
+ background:transparent;
+}
+
+.footer-admin-wrap{
+ margin-top:10px;
+}
+
+.stealth-admin-btn{
+ background:transparent;
+ border:none;
+ color:rgba(134,239,172,0.35);
+ font-size:10px;
+ letter-spacing:.6px;
+ padding:3px 6px;
+ transition:color .2s;
+}
+
+.stealth-admin-btn:hover{
+ color:#ffd028;
+}
+
+.toast{
+ position:fixed;
+ z-index:2000;
+ bottom:20px;
+ left:50%;
+ transform:translateX(-50%);
+ padding:12px 18px;
+ border:1px solid #22c55e;
+ border-radius:12px;
+ background:#06170d;
+ color:#dcfce7;
+ box-shadow:0 10px 30px rgba(0,0,0,0.85);
+ font-size:12px;
+ max-width:90vw;
+ text-align:center;
+}
+
+@keyframes pulse{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-4px)}
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:none}
+}
+
+@keyframes ringSpin{
+ to{transform:rotate(360deg)}
+}
+
+@keyframes mascotFloat{
+ 0%,100%{transform:translateY(0) rotate(-4deg)}
+ 50%{transform:translateY(-8px) rotate(6deg)}
+}
+
+@media(max-width:980px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .info-grid,.panel-grid-2,.role-picker-box{grid-template-columns:1fr}
+}
+
+@media(max-width:850px){
+ .app{padding:9px}
+ .layout{grid-template-columns:1fr}
+ .sidebar{border-right:0;border-bottom:1px solid var(--line);padding:10px}
+ .side-title{padding:6px 8px 10px}
+ .nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .nav-btn{padding:10px;font-size:11px}
+ .side-bottom{display:none}
+ .main{padding:14px}
+}
+
+@media(max-width:480px){
+ .grid{grid-template-columns:1fr}
+ .card{min-height:110px}
+ .nav-btn{font-size:10px;gap:6px}
+ .nav-btn .ico{font-size:14px;width:18px}
+ .main{padding:11px}
+ .admin-profile{padding:0 13px 16px}
+ .admin-avatar{width:76px;height:76px;flex-basis:76px}
+ .admin-identity{margin-top:-36px}
 }
 </style>
 </head>
+
 <body>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-<!-- АУДИОПЛЕЕР ДЛЯ ФОНОВОЙ МУЗЫКИ -->
-<audio id="bg-music-player" src="./music/bg_track.mp4" loop preload="auto"></audio>
-
-<!-- 1. ЭКРАН ЗАГРУЗКИ (PRELOADER) С ИДЕАЛЬНОЙ РАМКОЙ -->
-<div id="preloader-screen">
-  <div class="preloader-logo-container" id="preloader-logo-wrap">
-    <div class="preloader-animated-frame"></div>
-    <div class="preloader-content-inner">
-      <img id="preloader-custom-img" src="" alt="KORE RUSSIA">
-      <div class="preloader-default-mark" id="preloader-default-mark">
-        <div class="preloader-emblem">K</div>
-        <div class="preloader-wordmark">KORE <span>RUSSIA</span></div>
-      </div>
-    </div>
+<!-- Экран авторизации -->
+<div class="auth-wrap" id="auth-screen" hidden>
+ <form class="auth-card" id="auth-form">
+  <div class="logo">
+   <svg class="sigil" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 7 84 27 84 68 50 91 16 68 16 27Z" fill="none" stroke="#4ade80" stroke-width="3"/>
+    <path d="M50 18 70 31 64 59 50 75 36 59 30 31Z" fill="#05140b" stroke="#ffd028" stroke-width="2.5"/>
+    <path d="M35 50H65M50 35V65" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+   </svg>
   </div>
+  <h1 style="text-align:center">LIME <span>RUSSIA</span></h1>
+  <div class="season" style="display:flex;width:max-content;margin:12px auto">🍀 GREEN EDITION · 2027 🍀</div>
+  <p class="desc" style="text-align:center;margin-top:12px">Войди в аккаунт или создай новый, чтобы открыть портал.</p>
+  <div class="tabs">
+   <button class="tab active" type="button" id="login-tab">Вход</button>
+   <button class="tab" type="button" id="register-tab">Регистрация</button>
+  </div>
+  <label class="field"><span>Логин / Игровой ник</span><input id="auth-nick" autocomplete="username" minlength="1" maxlength="24" required placeholder="Например: 123 или Player_Name"></label>
+  <label class="field"><span>Пароль</span><input id="auth-pass" type="password" autocomplete="current-password" minlength="1" maxlength="100" required placeholder="Введите пароль (например: 123)"></label>
+  <label class="field" id="confirm-wrap" hidden><span>Повтори пароль</span><input id="auth-confirm" type="password" autocomplete="new-password" minlength="1" maxlength="100"></label>
+  <button class="btn gold" style="width:100%" id="auth-submit" type="submit">ВОЙТИ В АККАУНТ</button>
+  <div class="error" id="auth-error" role="status"></div>
+  <p class="note">Быстрый доступ к админке: логин <b>123</b>, пароль <b>123</b>.</p>
+ </form>
 </div>
 
-<!-- 2. ОКНО ВЫБОРА ЗВУКА ПРИ ВХОДЕ НА САЙТ -->
-<div class="sound-choice-backdrop" id="sound-choice-modal">
-  <div class="sound-choice-card">
-    <div class="sound-choice-icon">
-      <i class="fas fa-volume-high"></i>
-    </div>
-    <h3 class="sound-choice-title">Атмосфера KORE RUSSIA</h3>
-    <p class="sound-choice-text">
-      «Хочешь сделать пребывание на KORE RUSSIA ещё атмосфернее? Включи звуковое сопровождение и наслаждайся проектом в полной мере!»
-    </p>
-    <div class="sound-choice-buttons">
-      <button type="button" class="btn-primary-yellow" onclick="handleSoundChoice(true)">ДА</button>
-      <button type="button" class="btn-dark-outline" onclick="handleSoundChoice(false)">НЕТ</button>
-    </div>
-  </div>
+<!-- Загрузочная анимация -->
+<div id="loader" aria-hidden="true">
+ <div class="connect-ring" id="connect-ring"></div>
+ <div class="connect-brand" id="connect-brand">LIME <span>RUSSIA</span></div>
 </div>
 
-<!-- ПЛАВАЮЩАЯ КНОПКА ЗВУКА -->
-<div class="floating-audio-widget" id="floating-audio-widget">
-  <button type="button" class="floating-audio-btn" id="floating-audio-btn" onclick="toggleBgAudio()" title="Включить / Выключить звук">
-    <i class="fas fa-volume-xmark" id="floating-audio-icon"></i>
+<!-- Промокод FARICH -->
+<div id="promo" aria-label="Промокод FARICH">
+ <div class="winter-mascot" aria-hidden="true">🍀</div>
+ <div class="promo-sign">
+  <button class="promo-close" id="promo-close" type="button" aria-label="Закрыть">×</button>
+  <small>БОНУС ПОРТАЛА LIME RUSSIA</small>
+  <button class="promo-code-btn" id="promo-copy-btn" type="button" title="Нажми, чтобы скопировать промокод">
+   <span>#FARICH</span>
+   <span class="promo-copy-hint">КОПИЯ</span>
   </button>
-  <div class="floating-audio-meta">
-    <span class="floating-audio-title" id="floating-audio-title-text">ФОНОВЫЙ ЗВУК</span>
-    <span class="floating-audio-status" id="floating-audio-status-text">Нажмите для включения</span>
-  </div>
+  <span class="promo-sub">Нажми на промокод или активируй в игре</span>
+ </div>
 </div>
 
-<!-- 3. ШАПКА САЙТА -->
-<header class="top-header">
-  <div class="header-inner">
-    <div class="header-left">
-      <div class="brand-logo" onclick="closeShopPage(); window.scrollTo({top:0, behavior:'smooth'})">
-        <div class="brand-icon-box" id="header-logo-box">K</div>
-      </div>
-      <div class="status-pill">СЕРВЕР ОНЛАЙН</div>
-      <div class="online-counter">
-        <span class="online-dot"></span>
-        <i class="fas fa-users"></i>
-        <span id="header-online-num">4</span>
-      </div>
-    </div>
+<!-- Модальное окно профиля -->
+<div class="profile-modal" id="profile-modal" aria-modal="true" role="dialog">
+ <div class="profile-modal-card">
+  <div class="profile-modal-banner" id="modal-banner"></div>
+  <div class="profile-modal-avatar" id="modal-avatar"></div>
+  <div class="profile-modal-actions" id="modal-actions"></div>
+  <div style="text-align:right;padding:8px"><button class="btn secondary" id="close-profile" type="button">Закрыть</button></div>
+ </div>
+</div>
 
-    <div class="header-right">
-      <nav class="desktop-nav-links">
-        <button type="button" onclick="scrollToSection('roles-sec')">Роли</button>
-        <button type="button" onclick="scrollToSection('world-sec')">Мир в деталях</button>
-        <button type="button" onclick="scrollToSection('live-sec')">Онлайн</button>
-        <button type="button" onclick="openModal('preregistration-modal')">Предрегистрация</button>
-        <button type="button" onclick="openShopPage()">Магазин</button>
-      </nav>
-      <a href="https://t.me/FarichovskiyHub/45" target="_blank" rel="noopener noreferrer" class="btn-play-header">ИГРАТЬ</a>
-      <button type="button" class="burger-btn" onclick="toggleSideMenu()" aria-label="Открыть меню">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </div>
+<main class="app panel">
+<header class="header">
+ <div class="logo">
+  <svg class="sigil" viewBox="0 0 100 100" aria-hidden="true">
+   <path d="M50 7 84 27 84 68 50 91 16 68 16 27Z" fill="none" stroke="#4ade80" stroke-width="3"/>
+   <path d="M50 18 70 31 64 59 50 75 36 59 30 31Z" fill="#05140b" stroke="#ffd028" stroke-width="2.5"/>
+   <path d="M35 50H65M50 35V65" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+ </div>
+ <h1>LIME <span>RUSSIA</span></h1>
+ <p class="subtitle">Официальный портал проекта</p>
+ <div class="season">🍀 LIME EDITION · 2027 🍀</div>
 </header>
 
-<!-- 4. МИНИМАЛИСТИЧНОЕ БУРГЕР-МЕНЮ (С НОВЫМ РАЗДЕЛОМ «АПГРЕЙДЕР») -->
-<div class="menu-overlay" id="menu-overlay" onclick="toggleSideMenu()"></div>
-<aside class="side-menu" id="side-menu">
-  <div class="menu-top-bar">
-    <div style="display:flex; align-items:center; gap:10px;">
-      <div class="brand-icon-box" id="menu-header-logo" style="width:32px; height:32px; font-size:16px;">K</div>
-      <div class="status-pill">СЕРВЕР ОНЛАЙН</div>
-      <div class="online-counter" style="font-size:13px;">
-        <span class="online-dot"></span>
-        <i class="fas fa-users"></i>
-        <span>4</span>
-      </div>
-    </div>
-    <button type="button" class="menu-close-btn" onclick="toggleSideMenu()" aria-label="Закрыть меню">
-      <i class="fas fa-times"></i>
-    </button>
-  </div>
-
-  <div class="menu-body">
-    <div class="menu-brand-center">
-      <div class="menu-brand-title">
-        <div class="brand-icon-box" id="menu-center-logo" style="width:34px; height:34px; font-size:18px;">K</div>
-        KORE <span>RUSSIA</span>
-      </div>
-      <p class="menu-brand-sub">Твоя история начинается здесь. Доступно на мобильных устройствах.</p>
-    </div>
-
-    <!-- Кнопка скачивания APK -->
-    <a href="https://t.me/FarichovskiyHub/45" target="_blank" rel="noopener noreferrer" class="menu-download-primary">
-      <div class="menu-dl-icon"><i class="fas fa-download"></i></div>
-      <div class="menu-dl-meta">
-        <small>ОФИЦИАЛЬНЫЙ ЛАУНЧЕР</small>
-        <strong>СКАЧАТЬ APK ИГРУ</strong>
-      </div>
-    </a>
-
-    <div class="menu-dl-row">
-      <a href="https://t.me/KoreCrmp" target="_blank" rel="noopener noreferrer" class="menu-dl-mini">
-        <i class="fab fa-telegram" style="color:#38bdf8;"></i> TELEGRAM
-      </a>
-      <a href="https://t.me/FarichovskiyHub/45" target="_blank" rel="noopener noreferrer" class="menu-dl-mini">
-        <i class="fas fa-gamepad"></i> ИГРАТЬ
-      </a>
-    </div>
-
-    <nav class="menu-nav-list">
-      <button type="button" class="menu-nav-item" onclick="menuGoSection('top')">
-        <span class="menu-nav-left">
-          <span class="menu-nav-icon"><i class="fas fa-home"></i></span>
-          <span class="menu-nav-label">ГЛАВНАЯ</span>
-        </span>
-        <i class="fas fa-arrow-right menu-nav-arrow"></i>
-      </button>
-
-      <button type="button" class="menu-nav-item" onclick="menuOpenModal('preregistration-modal')">
-        <span class="menu-nav-left">
-          <span class="menu-nav-icon"><i class="fas fa-gamepad"></i></span>
-          <span class="menu-nav-label">ПРЕДРЕГИСТРАЦИЯ</span>
-        </span>
-        <i class="fas fa-arrow-right menu-nav-arrow"></i>
-      </button>
-
-      <!-- ПУНКТ 5: НОВЫЙ РАЗДЕЛ «АПГРЕЙДЕР» -->
-      <button type="button" class="menu-nav-item" onclick="openDevNoticeModal('Апгрейдер')">
-        <span class="dev-badge-corner">В разработке</span>
-        <span class="menu-nav-left">
-          <span class="menu-nav-icon"><i class="fas fa-lock"></i></span>
-          <span class="menu-nav-label">АПГРЕЙДЕР</span>
-        </span>
-        <i class="fas fa-arrow-right menu-nav-arrow"></i>
-      </button>
-
-      <button type="button" class="menu-nav-item" onclick="menuOpenModal('wheel-modal')">
-        <span class="menu-nav-left">
-          <span class="menu-nav-icon"><i class="fas fa-gift"></i></span>
-          <span class="menu-nav-label">ЕЖЕДНЕВНЫЙ ПРИЗ</span>
-        </span>
-        <i class="fas fa-arrow-right menu-nav-arrow"></i>
-      </button>
-
-      <button type="button" class="menu-nav-item" onclick="menuGoSection('news-sec')">
-        <span class="menu-nav-left">
-          <span class="menu-nav-icon"><i class="fas fa-newspaper"></i></span>
-          <span class="menu-nav-label">СВЕЖАК С УЛИЦ</span>
-        </span>
-        <i class="fas fa-arrow-right menu-nav-arrow"></i>
-      </button>
-
-      <button type="button" class="menu-nav-item" onclick="menuOpenModal('info-modal')">
-        <span class="menu-nav-left">
-          <span class="menu-nav-icon"><i class="fas fa-info-circle"></i></span>
-          <span class="menu-nav-label">ИНФОРМАЦИЯ ПРОЕКТА</span>
-        </span>
-        <i class="fas fa-arrow-right menu-nav-arrow"></i>
-      </button>
-
-      <button type="button" class="menu-nav-item" onclick="menuOpenModal('blogger-modal')">
-        <span class="menu-nav-left">
-          <span class="menu-nav-icon"><i class="fas fa-video"></i></span>
-          <span class="menu-nav-label">СТАТЬ БЛОГЕРОМ</span>
-        </span>
-        <i class="fas fa-arrow-right menu-nav-arrow"></i>
-      </button>
-
-      <button type="button" class="menu-nav-item" onclick="menuOpenModal('manager-modal')">
-        <span class="menu-nav-left">
-          <span class="menu-nav-icon"><i class="fas fa-question-circle"></i></span>
-          <span class="menu-nav-label">ПОМОЩЬ И МЕНЕДЖЕР</span>
-        </span>
-        <i class="fas fa-arrow-right menu-nav-arrow"></i>
-      </button>
-
-      <button type="button" class="menu-nav-item accent-gold" onclick="toggleSideMenu(); openShopPage();">
-        <span class="menu-nav-left">
-          <span class="menu-nav-icon"><i class="fas fa-coins"></i></span>
-          <span class="menu-nav-label">МАГАЗИН / ПОПОЛНИТЬ СЧЁТ</span>
-        </span>
-        <i class="fas fa-arrow-right menu-nav-arrow"></i>
-      </button>
-    </nav>
-
-    <div class="menu-footer-secret">
-      <button type="button" class="admin-dot-trigger" onclick="toggleSideMenu(); openAdminAuth();" aria-label="Панель управления"></button>
-    </div>
-  </div>
+<div class="layout">
+<aside class="sidebar">
+ <div class="side-title">Навигация по форуму</div>
+ <nav class="nav-list" id="navigation">
+  <button type="button" class="nav-btn active" data-page="home-view"><span class="ico">⌂</span>Главная</button>
+  <button type="button" class="nav-btn" data-page="rules-view"><span class="ico">📜</span>Правила проекта</button>
+  <button type="button" class="nav-btn" data-page="admin-rules-view"><span class="ico">🛡️</span>Правила администрации</button>
+  <button type="button" class="nav-btn" data-page="rp-view"><span class="ico">🎮</span>RP-термины</button>
+  <button type="button" class="nav-btn" data-page="unban-view"><span class="ico">🔓</span>Разбан</button>
+  <button type="button" class="nav-btn" data-page="leader-view"><span class="ico">👑</span>Заявка на лидера</button>
+  <button type="button" class="nav-btn" data-page="leader-complaint-view"><span class="ico">⚖️</span>Жалоба на лидера</button>
+  <button type="button" class="nav-btn" data-page="support-view"><span class="ico">🛠️</span>Техподдержка</button>
+  <button type="button" class="nav-btn" data-page="bug-view"><span class="ico">🐞</span>Баг-трекер</button>
+  <button type="button" class="nav-btn" data-page="special-contact-view"><span class="ico">📨</span>Связь со спец. администратором</button>
+  <button type="button" class="nav-btn" data-page="goss-view"><span class="ico">🏛️</span>Госорганизации</button>
+  <button type="button" class="nav-btn" data-page="opg-view"><span class="ico">🌑</span>Криминальные организации</button>
+  <button type="button" class="nav-btn" data-page="admin-application-view"><span class="ico">🛡️</span>Заявка на администратора</button>
+  <button type="button" class="nav-btn" data-page="player-complaint-view"><span class="ico">📝</span>Жалоба на игрока</button>
+  <button type="button" class="nav-btn" data-page="admin-complaint-view"><span class="ico">🚨</span>Жалоба на администратора</button>
+  <button type="button" class="nav-btn" data-page="admin-list-view"><span class="ico">👥</span>Список администрации</button>
+  <button type="button" class="nav-btn" data-page="leaders-list-view"><span class="ico">🏆</span>Список лидеров</button>
+ </nav>
+ <div class="side-bottom"><p>🍀 <b>LIME RUSSIA</b><br>Открытый раздел подсвечивается жёлтым цветом.</p></div>
 </aside>
 
-<!-- 5. ОСНОВНОЙ КОНТЕНТ САЙТА -->
-<main class="main-wrapper" id="main-site-content">
+<div class="main">
+ <div class="topbar">
+  <span>🍀 Единый портал проекта · <b id="current-user">123</b></span>
+  <div class="topbar-actions">
+   <button class="btn secondary small" id="switch-account-btn" type="button">Сменить аккаунт</button>
+   <button class="btn secondary small" id="logout-btn" type="button">Выйти</button>
+  </div>
+ </div>
 
-  <section class="hero-section" id="hero-bg-box">
-    <div class="section-header-center">
-      <div class="handwritten-tag yellow">✌️ ИГРА, ГДЕ ВСЁ ПО-НАСТОЯЩЕМУ</div>
-      <svg class="handwritten-underline" viewBox="0 0 200 10" fill="none">
-        <path d="M4 7C55 2 145 2 196 7" stroke="#f7b500" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <h1 class="display-heading">ВЫБЕРИ<br>СВОЮ РОЛЬ</h1>
-      <p class="section-lead">
-        Виртуальный город, где у каждого своя роль. Торгуй, патрулируй, командуй — и строй жизнь вместе с другими игроками в KORE RUSSIA.
-      </p>
-    </div>
+ <!-- ГЛАВНАЯ -->
+ <section class="view active" id="home-view">
+  <h2 class="title">Добро пожаловать в <span class="accent">LIME RUSSIA</span></h2>
+  <p class="desc">Рады видеть тебя на проекте! Нажми на любой раздел ниже или в меню слева — активный раздел выделится жёлтым цветом.</p>
 
-    <div class="stat-cards-grid">
-      <div class="stat-banner-card amber">
-        <div class="stat-banner-top">
-          <i class="fas fa-users" style="font-size:18px;"></i>
-          <span>БОЛЕЕ 66 ТЫС</span>
-        </div>
-        <div class="stat-banner-bottom">УНИКАЛЬНЫХ ИГРОКОВ В СУТКИ</div>
-      </div>
+  <div class="grid" id="home-cards-grid">
+   <button type="button" class="card" data-page="rules-view"><span class="card-icon">📜</span><div class="card-title">Правила проекта</div><div class="card-desc">Изучи правила, чтобы уверенно чувствовать себя на проекте и помогать сохранять порядок.</div></button>
+   <button type="button" class="card" data-page="admin-rules-view"><span class="card-icon">🛡️</span><div class="card-title">Правила администрации</div><div class="card-desc">Основные нормы, обязанности и требования для участников состава администрации.</div></button>
+   <button type="button" class="card" data-page="rp-view"><span class="card-icon">🎮</span><div class="card-title">RP-термины</div><div class="card-desc">Разберись в основных понятиях Role Play и улучшай свои игровые ситуации.</div></button>
+   <button type="button" class="card" data-page="unban-view"><span class="card-icon">🔓</span><div class="card-title">Разбан</div><div class="card-desc">Если считаешь наказание ошибочным, подготовь обращение и объясни ситуацию.</div></button>
+   <button type="button" class="card" data-page="leader-view"><span class="card-icon">👑</span><div class="card-title">Заявка на лидера</div><div class="card-desc">Попробуй себя в руководстве, прояви ответственность и помоги своей организации развиваться.</div></button>
+   <button type="button" class="card" data-page="leader-complaint-view"><span class="card-icon">⚖️</span><div class="card-title">Жалоба на лидера</div><div class="card-desc">Помоги поддерживать честную игру. Опиши ситуацию и приложи доказательства.</div></button>
+   <button type="button" class="card" data-page="support-view"><span class="card-icon">🛠️</span><div class="card-title">Техподдержка</div><div class="card-desc">Столкнулся с технической проблемой? Расскажи нам, и мы постараемся разобраться.</div></button>
+   <button type="button" class="card" data-page="bug-view"><span class="card-icon">🐞</span><div class="card-title">Баг-трекер</div><div class="card-desc">Нашёл ошибку? Твоё сообщение поможет сделать проект стабильнее.</div></button>
+   <button type="button" class="card" data-page="special-contact-view"><span class="card-icon">📨</span><div class="card-title">Связь со спец. администратором</div><div class="card-desc">Важный вопрос, который требует внимания специальной администрации? Напиши напрямую.</div></button>
+   <button type="button" class="card" data-page="goss-view"><span class="card-icon">🏛️</span><div class="card-title">Госорганизации</div><div class="card-desc">Узнай о государственных структурах и возможностях развития в них.</div></button>
+   <button type="button" class="card" data-page="opg-view"><span class="card-icon">🌑</span><div class="card-title">Криминальные организации</div><div class="card-desc">Информация о криминальных структурах проекта.</div></button>
+   <button type="button" class="card" data-page="admin-application-view"><span class="card-icon">🛡️</span><div class="card-title">Заявка на администратора</div><div class="card-desc">Хочешь помогать игрокам? Начни путь в команде и получи ценный опыт.</div></button>
+   <button type="button" class="card" data-page="player-complaint-view"><span class="card-icon">📝</span><div class="card-title">Жалоба на игрока</div><div class="card-desc">Сообщи о нарушении с доказательствами, чтобы команда могла его проверить.</div></button>
+   <button type="button" class="card" data-page="admin-complaint-view"><span class="card-icon">🚨</span><div class="card-title">Жалоба на администратора</div><div class="card-desc">Опиши ситуацию спокойно и подробно — обращение будет рассмотрено.</div></button>
+   <button type="button" class="card" data-page="admin-list-view"><span class="card-icon">👥</span><div class="card-title">Список администрации</div><div class="card-desc">Познакомься с командой, которая помогает поддерживать проект.</div></button>
+   <button type="button" class="card" data-page="leaders-list-view"><span class="card-icon">🏆</span><div class="card-title">Список лидеров</div><div class="card-desc">Посмотри состав руководителей организаций.</div></button>
+  </div>
 
-      <div class="stat-banner-card green">
-        <div class="stat-banner-top">
-          <span class="online-dot"></span>
-          <i class="fas fa-users" style="font-size:18px;"></i>
-          <span id="hero-online-num">4</span>
-        </div>
-        <div class="stat-banner-bottom">ТЕКУЩИЙ ОНЛАЙН</div>
-      </div>
-    </div>
+  <div class="section-subhead"><span>📰 Новости проекта и важные объявления</span></div>
+  <div class="box">
+   <div class="news-item">
+    <span class="news-tag">Зелёное обновление</span>
+    <h3>Новый фирменный дизайн LIME RUSSIA (2027)</h3>
+    <p>Форум полностью переведён на зелёную схему оформления, все разделы работают мгновенно, а активная вкладка подсвечивается жёлтым.</p>
+   </div>
+   <div class="news-item">
+    <span class="news-tag alert">Бонус игрокам</span>
+    <h3>Актуальный промокод #FARICH</h3>
+    <p>Используй промокод <b>#FARICH</b> для получения стартовых бонусов на сервере.</p>
+   </div>
+  </div>
 
-    <div class="cta-stack">
-      <a href="https://t.me/FarichovskiyHub/45" target="_blank" rel="noopener noreferrer" class="btn-primary-yellow">
-        <i class="fas fa-download"></i> СКАЧАТЬ APK ИГРУ / ИГРАТЬ
-      </a>
-      <button type="button" class="btn-dark-outline" onclick="openModal('preregistration-modal')">
-        <i class="fas fa-user-check"></i> ПРОЙТИ ПРЕДРЕГИСТРАЦИЮ
-      </button>
-    </div>
-  </section>
+  <div class="section-subhead"><span>📌 Дополнительная информация</span></div>
+  <div class="info-grid">
+   <div class="box">
+    <h3>Навигация по обращениям</h3>
+    <p>Все формы заявок, жалоб и технических обращений открываются с готовым шаблоном для быстрой отправки.</p>
+   </div>
+   <div class="box">
+    <h3>Честная игра и порядок</h3>
+    <p>Прикрепляйте точные доказательства с датой и временем — это ускоряет проверку со стороны администрации.</p>
+   </div>
+  </div>
+ </section>
 
-  <!-- СЛАЙДЕР РОЛЕЙ -->
-  <section class="section-block" id="roles-sec">
-    <div class="role-showcase">
-      <div class="role-visual-stage">
-        <button type="button" class="role-arrow-btn prev" onclick="switchRole(-1)" aria-label="Предыдущая роль">
-          <i class="fas fa-arrow-left"></i>
-        </button>
-        <img id="role-character-img" src="./images/photo2.png" alt="Персонаж KORE RUSSIA">
-        <button type="button" class="role-arrow-btn next" onclick="switchRole(1)" aria-label="Следующая роль">
-          <i class="fas fa-arrow-right"></i>
-        </button>
-      </div>
+ <section class="view" id="rules-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">📜 Правила проекта</h2>
+  <p class="desc">Знание правил помогает избегать нарушений и делает игру комфортнее для всех. Нажми на правило, чтобы прочитать описание.</p>
+  <button type="button" class="rule" data-rule="DM — убийство без причины|Запрещено наносить урон или убивать игрока без веской RP-причины."><b>1.1 DM — убийство без причины</b><span>Запрещено нападать на игроков без веской RP-причины.</span></button>
+  <button type="button" class="rule" data-rule="DB — убийство транспортом|Запрещено намеренно давить игроков транспортом или использовать его как оружие без RP-основания."><b>1.2 DB — убийство транспортом</b><span>Запрещено намеренно давить игроков транспортом.</span></button>
+  <button type="button" class="rule" data-rule="MG — Metagaming|Запрещено использовать внеигровую информацию в игровом процессе."><b>1.3 MG — Metagaming</b><span>Не смешивайте IC и OOC информацию.</span></button>
+  <button type="button" class="rule" data-rule="TK — Team Kill|Запрещено нападать на участников своей организации без предусмотренной RP-причины."><b>1.4 TK — Team Kill</b><span>Запрещено атаковать своих без RP-причины.</span></button>
+  <button type="button" class="rule" data-rule="SK — Spawn Kill|Запрещено атаковать игроков в местах появления, если это запрещено правилами сервера."><b>1.5 SK — Spawn Kill</b><span>Не мешайте игрокам в местах появления.</span></button>
+  <button type="button" class="rule" data-rule="NonRP Drive|Запрещено управлять транспортом способом, который явно противоречит реалистичному поведению в RP-ситуации."><b>1.6 NonRP Drive</b><span>Запрещено нереалистичное вождение.</span></button>
+  <div class="box"><h3>Общие правила</h3><ol><li>Соблюдайте правила игрового проекта и указания администрации.</li><li>Не используйте сторонние программы, эксплойты и уязвимости.</li><li>Не пытайтесь получить чужой аккаунт или обойти блокировку.</li><li>При обнаружении ошибки сообщите о ней в технический раздел.</li></ol></div>
+ </section>
 
-      <div class="role-icon-badge" id="role-icon"><i class="fas fa-gun"></i></div>
-      <div class="role-name" id="role-title">БАНДИТ</div>
+ <section class="view" id="admin-rules-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">🛡️ Правила администрации</h2>
+  <p class="desc">Обязательные требования и регламент поведения для всех членов административного состава LIME RUSSIA.</p>
+  <div class="box">
+   <h3>Основные обязанности</h3>
+   <ul>
+    <li>Администратор обязан быть вежливым и адекватным в общении с игроками и коллегами.</li>
+    <li>Своевременно реагировать на репорты и помогать игрокам в решении игровых проблем.</li>
+    <li>Соблюдать субординацию, ежедневную норму онлайна и норму ответов.</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>Запреты для администрации</h3>
+   <ul>
+    <li>Запрещено использовать административные привилегии в личных целях или ради выгоды.</li>
+    <li>Запрещено разглашать конфиденциальную информацию проекта и коллег.</li>
+    <li>Запрещено вмешиваться в RP-процесс без веских оснований и репорта.</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>Проверки и логи</h3>
+   <p>Все подозрительные действия, выдачи наказаний и переводы имущества строго контролируются техническими специалистами по логам.</p>
+  </div>
+ </section>
 
-      <div class="voice-player-bar" id="voice-player-bar" onclick="toggleVoiceSample()">
-        <button type="button" class="voice-play-circle" id="voice-play-icon">
-          <i class="fas fa-play"></i>
-        </button>
-        <span class="voice-time" id="voice-duration">00:24</span>
-        <div class="voice-waves" id="voice-waves"></div>
-      </div>
+ <section class="view" id="rp-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">🎮 RP-термины</h2>
+  <div class="box"><h3>Role Play (RP)</h3><p>Игра по ролям: действия персонажа должны соответствовать игровой ситуации.</p></div>
+  <div class="box"><h3>IC — In Character</h3><p>Информация и действия внутри игрового мира от лица персонажа.</p></div>
+  <div class="box"><h3>OOC — Out Of Character</h3><p>Общение вне роли персонажа.</p></div>
+  <div class="box"><h3>DM / DB / MG / PG</h3><p>DM — нападение без RP-причины; DB — использование транспорта для нанесения урона; MG — смешивание IC и OOC; PG — нереалистичное преувеличение возможностей персонажа.</p></div>
+ </section>
 
-      <div class="role-quote-box" id="role-quote">« Сила, страх и уважение — моя валюта »</div>
-      <p class="role-desc-text" id="role-desc">
-        Закон? Это для тех, кто не может договориться по-хорошему. Я предпочитаю брать своё здесь и сейчас, собирать свою банду и диктовать правила улиц.
-      </p>
-    </div>
-  </section>
+ <section class="view" id="unban-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">🔓 Разбан</h2>
+  <p class="desc">Если ты считаешь, что наказание выдано ошибочно, расскажи о ситуации и приложи доказательства. Пожалуйста, указывай точные данные.</p>
+  <div class="box"><h3>Обращение на разбан</h3><p>Подготовь ник, сервер, причину и дату наказания, а также доказательства, если они есть.</p><button type="button" class="btn gold" data-send="unban">Подать обращение в Telegram</button></div>
+ </section>
 
-  <!-- МИР В ДЕТАЛЯХ -->
-  <section class="section-block" id="world-sec">
-    <div class="section-header-center">
-      <div class="handwritten-tag red">👑 КРИМИНАЛЬНЫЙ РОЛЕВОЙ МИР</div>
-      <svg class="handwritten-underline" viewBox="0 0 200 10" fill="none">
-        <path d="M4 7C55 2 145 2 196 7" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <h2 class="display-heading">МИР В ДЕТАЛЯХ</h2>
-      <p class="section-lead">
-        Бесплатный многопользовательский симулятор жизни, в котором нет готовых сценариев: твоя история пишется поступками, случайными встречами и умением находить общий язык с самыми разными людьми.
-      </p>
-    </div>
+ <section class="view" id="leader-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">👑 Заявка на лидера</h2>
+  <p class="desc">Хочешь стать лидером? Это возможность проявить себя, научиться руководить составом и внести вклад в развитие организации. Ответственность, активность и уважение к игрокам станут твоими сильными сторонами.</p>
+  <div class="box"><h3>Готов попробовать себя?</h3><p>Подготовь информацию о своём игровом опыте, выбранной организации и причинах, по которым ты хочешь занять руководящую должность. Желаем удачи!</p><button type="button" class="btn gold" data-send="leader">Подать заявление в Telegram</button></div>
+ </section>
 
-    <div class="details-grid">
-      <article class="detail-card" onclick="openDetailCardModal(0)">
-        <img id="img-1" src="./images/photo1.jpg" alt="Открытый мир KORE RUSSIA">
-        <div class="detail-card-overlay">
-          <div class="detail-card-sub">ОГРОМНЫЙ ОТКРЫТЫЙ МИР</div>
-          <h3 class="detail-card-title">ВЫДАЮЩАЯСЯ ГРАФИКА</h3>
-        </div>
-        <div class="detail-plus-btn">+</div>
-      </article>
+ <section class="view" id="leader-complaint-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">⚖️ Жалоба на лидера</h2>
+  <p class="desc">Считаешь, что лидер нарушил правила? Помоги нам разобраться. Чёткое описание и достоверные доказательства ускорят рассмотрение обращения.</p>
+  <div class="box"><h3>Расскажи о ситуации</h3><p>Укажи свой ник, ник лидера, организацию, обстоятельства и приложи доказательства.</p><button type="button" class="btn gold" data-send="leader-complaint">Подать жалобу в Telegram</button></div>
+ </section>
 
-      <article class="detail-card" onclick="openDetailCardModal(1)">
-        <img id="img-2" src="./images/photo2.png" alt="Фракции и автопарк">
-        <div class="detail-card-overlay">
-          <div class="detail-card-sub">СОБСТВЕННЫЙ ПУТЬ</div>
-          <h3 class="detail-card-title">ФРАКЦИИ И АВТОПАРК</h3>
-        </div>
-        <div class="detail-plus-btn">+</div>
-      </article>
+ <section class="view" id="support-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">🛠️ Техподдержка</h2>
+  <p class="desc">Возникли проблемы с сайтом или проектом? Не переживай — подробно опиши проблему, укажи устройство и приложи скриншоты, если они помогут.</p>
+  <div class="box"><h3>Мы готовы помочь</h3><p>Нажми кнопку, чтобы открыть Telegram и подготовить техническое обращение.</p><button type="button" class="btn gold" data-send="support">Обратиться в техподдержку</button></div>
+ </section>
 
-      <article class="detail-card" onclick="openDetailCardModal(2)">
-        <img id="img-3" src="./images/photo3.jpg" alt="Стартовые бонусы">
-        <div class="detail-card-overlay">
-          <div class="detail-card-sub">ПРЕИМУЩЕСТВО НА СТАРТЕ</div>
-          <h3 class="detail-card-title">БОНУС НОВИЧКАМ</h3>
-        </div>
-        <div class="detail-plus-btn">+</div>
-      </article>
-    </div>
-  </section>
+ <section class="view" id="bug-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">🐞 Баг-трекер</h2>
+  <p class="desc">Каждая найденная ошибка — возможность сделать LIME RUSSIA лучше. Спасибо, что помогаешь улучшать проект!</p>
+  <div class="box"><h3>Нашёл ошибку?</h3><p>Напиши, где она возникла, что ты делал перед этим и как её можно повторить. Если возможно, добавь скриншот или видео.</p><button type="button" class="btn gold" data-send="bug">Сообщить об ошибке в Telegram</button></div>
+ </section>
 
-  <!-- ПРОМОКОД -->
-  <section class="section-block">
-    <div class="promo-banner-card">
-      <div>
-        <div class="handwritten-tag yellow" style="font-size:20px;">🎁 СТАРТОВЫЙ ПАКЕТ</div>
-        <h3 class="display-heading" style="font-size:30px;">ЭКСКЛЮЗИВНЫЙ ПРОМОКОД</h3>
-        <p style="font-size:13.5px; color:var(--text-muted); margin-top:6px;">
-          Активируй в игре и получи <strong style="color:#ffffff;">+1 000 BC</strong> и <strong style="color:#ffffff;">+20 000 000$</strong> игровой валюты.
-        </p>
-      </div>
-      <div style="text-align:center;">
-        <button type="button" class="promo-code-pill" id="promo-btn" onclick="copyPromo()">#Фарка</button>
-        <div id="promo-hint" style="font-size:11.5px; color:var(--text-muted); margin-top:6px;">Нажми, чтобы скопировать</div>
-      </div>
-    </div>
-  </section>
+ <section class="view" id="special-contact-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">📨 Связь со специальным администратором</h2>
+  <p class="desc">Есть важный вопрос по развитию проекта, работе администрации или ситуации, требующей дополнительного внимания? Напиши специальному администратору. Постарайся изложить всё спокойно, понятно и по существу.</p>
+  <div class="box"><h3>Прямая связь</h3><p>Нажми кнопку ниже, чтобы открыть Telegram-профиль для обращения.</p><button type="button" class="btn gold" data-send="special-admin">Связаться со спец. администратором</button></div>
+ </section>
 
-  <!-- ПРЯМО СЕЙЧАС В ИГРЕ -->
-  <section class="section-block" id="live-sec">
-    <div class="section-header-center">
-      <div class="handwritten-tag purple">💎 ПОГРУЖЕНИЕ В МИР</div>
-      <svg class="handwritten-underline" viewBox="0 0 200 10" fill="none">
-        <path d="M4 7C55 2 145 2 196 7" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <h2 class="display-heading">ПРЯМО СЕЙЧАС В ИГРЕ</h2>
-      <p style="font-family:var(--font-display); font-size:12px; font-style:italic; color:var(--text-muted); margin-top:8px;">
-        ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ ИНФОРМАЦИИ <span style="color:var(--accent-green);">ТОЛЬКО ЧТО</span>
-      </p>
-    </div>
+ <section class="view" id="goss-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">🏛️ Госорганизации</h2>
+  <div class="box"><h3>Государственные структуры</h3><ul><li>Правительство</li><li>Министерство внутренних дел (УМВД)</li><li>ГИБДД</li><li>Федеральная служба безопасности</li><li>Федеральная служба исполнения наказаний</li><li>Министерство здравоохранения</li></ul><p style="margin-top:10px">Информация о руководителях и условиях вступления появится после утверждения состава.</p></div>
+ </section>
 
-    <div class="live-stats-grid">
-      <div class="live-stat-card">
-        <div class="live-stat-top">
-          <span class="live-stat-tag" style="color:#4ade80;">ДВИЖУХА</span>
-          <span class="rec-badge">REC</span>
-        </div>
-        <div>
-          <div class="live-stat-num">4</div>
-          <div class="live-stat-desc">ИГРОКОВ В МИРЕ ИГРЫ</div>
-        </div>
-      </div>
+ <section class="view" id="opg-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">🌑 Криминальные организации</h2>
+  <div class="box"><h3>Список ОПГ</h3><p>Состав криминальных организаций будет опубликован после утверждения руководителей. Следи за обновлениями портала.</p></div>
+ </section>
 
-      <div class="live-stat-card">
-        <div class="live-stat-top">
-          <span class="live-stat-tag" style="color:#f43f5e;">ЖАРКИЙ АЗАРТ</span>
-        </div>
-        <div>
-          <div class="live-stat-num">1</div>
-          <div class="live-stat-desc">ИГРОКОВ В АЗАРТНЫХ ИГРАХ</div>
-        </div>
-      </div>
+ <section class="view" id="admin-application-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">🛡️ Заявка на администратора</h2>
+  <p class="desc">Привет! Захотел на админку? Поздравляем с решением сделать следующий шаг. Здесь ты сможешь получить большой игровой опыт, научиться помогать игрокам и в дальнейшем развиваться до более высоких руководящих должностей.</p>
+  <div class="box"><h3>Мы ждём именно тебя!</h3><p>Если ты готов учиться, соблюдать правила и помогать сообществу — подготовь заявку. Расскажи о себе, своём опыте и мотивации. Удачи на отборе!</p><button type="button" class="btn gold" data-send="admin-application">Подать заявление в Telegram</button></div>
+ </section>
 
-      <div class="live-stat-card">
-        <div class="live-stat-top">
-          <span class="live-stat-tag" style="color:#60a5fa;">БОРЬБА ЗА ВЛИЯНИЕ</span>
-        </div>
-        <div>
-          <div class="live-stat-num">1 ЗАХВАТ</div>
-          <div class="live-stat-desc">KORE SQUAD — ЛИДЕР ВЛИЯНИЯ</div>
-        </div>
-      </div>
+ <section class="view" id="player-complaint-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">📝 Жалоба на игрока</h2>
+  <p class="desc">Столкнулся с нарушением? Помоги сохранить честную игру. Укажи ник игрока, время и обстоятельства, а также приложи доказательства.</p>
+  <div class="box"><h3>Сообщить о нарушении</h3><p>Пожалуйста, описывай ситуацию корректно и не отправляй личные данные, которые не нужны для рассмотрения.</p><button type="button" class="btn gold" data-send="player-complaint">Подать жалобу в Telegram</button></div>
+ </section>
 
-      <div class="live-stat-card">
-        <div class="live-stat-top">
-          <span class="live-stat-tag" style="color:#fb923c;">ГОРОД, КОТОРЫЙ НЕ СПИТ</span>
-          <span class="rec-badge">REC</span>
-        </div>
-        <div>
-          <div class="faction-bar-labels">
-            <span>КРИМИНАЛ (3)</span>
-            <span>ГОСУДАРСТВО (1)</span>
-          </div>
-          <div class="faction-bar-track">
-            <div class="faction-bar-crim" style="width:75%;"></div>
-          </div>
-          <div class="live-stat-desc" style="margin-top:8px;">ПРОТИВОСТОЯНИЕ ИГРОКОВ В РАЗНЫХ ФРАКЦИЯХ</div>
-        </div>
-      </div>
-    </div>
-  </section>
+ <section class="view" id="admin-complaint-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">🚨 Жалоба на администратора</h2>
+  <p class="desc">Если у тебя возникли вопросы по действиям администратора, изложи ситуацию подробно. Объективное описание и доказательства помогут разобраться в обращении.</p>
+  <div class="box"><h3>Обращение будет рассмотрено</h3><p>Укажи свой ник, ник администратора, дату, время и суть ситуации.</p><button type="button" class="btn gold" data-send="admin-complaint">Подать жалобу в Telegram</button></div>
+ </section>
 
-  <!-- ОФИЦИАЛЬНЫЙ ПОСТ -->
-  <section class="section-block" id="news-sec">
-    <div class="section-header-center">
-      <div class="handwritten-tag cyan">📡 СВЕЖАК С УЛИЦ</div>
-      <h2 class="display-heading" style="font-size:34px;">ОФИЦИАЛЬНОЕ ОБЪЯВЛЕНИЕ</h2>
-    </div>
+ <!-- СПИСОК АДМИНИСТРАЦИИ + ПАНЕЛЬ УПРАВЛЕНИЯ -->
+ <section class="view" id="admin-list-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">👥 Список администрации</h2>
+  <p class="desc">Действующий состав команды LIME RUSSIA и назначенные должности. Включает профиль <b>Test_Test</b> со всеми должностями для проверки цветовой сетки.</p>
+  <div id="roster-cards-area"></div>
+  <div id="admin-control-area"></div>
+ </section>
 
-    <div class="news-post-card">
-      <div class="news-post-head">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <div class="news-avatar">KR</div>
-          <div>
-            <div style="font-weight:700; font-size:15px;">KORE RUSSIA | INFO <i class="fas fa-check-circle" style="color:var(--accent-yellow); font-size:12px;"></i></div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:5px;">
-              <span class="role-chip gold">Команда проекта</span>
-              <span class="role-chip">Команда форума</span>
-              <span class="role-chip">Разработчик сайта</span>
-            </div>
-          </div>
-        </div>
-        <span style="font-size:12px; color:var(--text-dim);">#1</span>
-      </div>
-
-      <div class="news-post-body">
-        <p style="margin-bottom:10px; color:#ffffff; font-weight:600;">Приветствую всех участников сообщества KORE RUSSIA!</p>
-        <p style="margin-bottom:12px;">Мы разрабатываем собственный CRMP Mobile-проект, в котором каждый сможет построить карьеру, добиться успеха, найти новых друзей и стать частью большого игрового мира.</p>
-        <div style="background:rgba(247,181,0,0.08); border-left:3px solid var(--accent-yellow); padding:12px 14px; border-radius:8px; margin:14px 0;">
-          <strong style="color:#ffffff;">🎁 БОНУС ПРИ СТАРТЕ:</strong><br>
-          💰 100.000.000$ &nbsp;|&nbsp; 💎 2.500 BC
-        </div>
-        <p>Официальный Telegram-канал: <a href="https://t.me/KoreCrmp" target="_blank" style="color:var(--accent-yellow); font-weight:600;">https://t.me/KoreCrmp</a></p>
-      </div>
-
-      <div class="news-post-foot">
-        <span>👍 ❤️ 🔥 Stepan_Ruiz, Farich_Farichov и 455 других</span>
-        <button type="button" onclick="this.style.color='#f7b500'" style="font-weight:600;"><i class="far fa-thumbs-up"></i> Нравится</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ПРИСОЕДИНЯЙСЯ К ИГРЕ -->
-  <section class="section-block">
-    <div class="join-showcase-card">
-      <div class="device-mockup-frame">
-        <img id="img-join-banner" src="./images/photo1.jpg" alt="KORE RUSSIA на смартфоне">
-        <div class="device-mockup-caption">📱 ЖДЁМ ТЕБЯ!</div>
-      </div>
-
-      <h2 class="display-heading">ПРИСОЕДИНЯЙСЯ<br>К ИГРЕ!</h2>
-      <p class="section-lead" style="margin-bottom:24px;">
-        Не привязывайся к месту. Начал дома — продолжил в дороге. Один аккаунт работает на всех устройствах без потери прогресса.
-      </p>
-
-      <div class="cta-stack">
-        <a href="https://t.me/FarichovskiyHub/45" target="_blank" rel="noopener noreferrer" class="btn-primary-yellow">
-          <i class="fas fa-download"></i> СКАЧАТЬ ЛАУНЧЕР APK (ИГРАТЬ)
-        </a>
-        <a href="https://t.me/KoreCrmp" target="_blank" rel="noopener noreferrer" class="btn-dark-outline">
-          <i class="fab fa-telegram-plane"></i> НАШ TELEGRAM-КАНАЛ
-        </a>
-        <a href="https://t.me/urtung" target="_blank" rel="noopener noreferrer" class="btn-dark-outline">
-          <i class="fas fa-headset"></i> ТЕХНИЧЕСКАЯ ПОДДЕРЖКА
-        </a>
-      </div>
-    </div>
-  </section>
-
+ <section class="view" id="leaders-list-view">
+  <button type="button" class="btn secondary back" data-page="home-view">← На главную</button>
+  <h2 class="title">🏆 Список лидеров</h2>
+  <div class="box"><h3>Лидеры организаций</h3><p>Список будет опубликован после утверждения руководителей организаций. Следи за обновлениями портала.</p></div>
+ </section>
+</div>
+</div>
 </main>
 
-<!-- =========================================
-   СТРАНИЦА МАГАЗИНА (KORE RUSSIA SHOP) С ИКОНКОЙ «НОВОЕ»
-========================================= -->
-<div id="shop-page" class="shop-overlay-page">
-  <div class="shop-inner">
-    <div class="shop-top-banner">
-      <button type="button" class="shop-close-x" onclick="closeShopPage()" aria-label="Закрыть магазин">
-        <i class="fas fa-times"></i>
-      </button>
-      <div class="handwritten-tag yellow" style="font-size:20px;">🛒 ОФИЦИАЛЬНЫЙ ДОНАТ-МАГАЗИН</div>
-      <h1>KORE RUSSIA SHOP</h1>
-      <p>Приобретай донат-валюту, эксклюзивные автомобили, уникальные скины и игровую валюту с быстрой выдачей на аккаунт.</p>
-    </div>
-
-    <!-- ПУНКТ 4: РАЗДЕЛ ДОНАТА С КВАДРАТНОЙ ИКОНКОЙ «НОВОЕ» -->
-    <h2 class="shop-category-heading">
-      💸 Донат валюта (BC) 
-      <span class="shop-new-section-badge">НОВОЕ</span>
-    </h2>
-    <div class="shop-items-grid" id="cat-donate"></div>
-
-    <h2 class="shop-category-heading">💎 Эксклюзивный транспорт</h2>
-    <div class="shop-items-grid" id="cat-cars"></div>
-
-    <h2 class="shop-category-heading">🎀 Персональные скины</h2>
-    <div class="shop-items-grid" id="cat-skins"></div>
-
-    <h2 class="shop-category-heading">💰 Игровая валюта (Вирты)</h2>
-    <div class="shop-items-grid" id="cat-virts"></div>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer class="site-footer">
-  <div style="font-family:var(--font-display); font-size:20px; font-style:italic; color:#ffffff; letter-spacing:1px; margin-bottom:6px;">
-    KORE <span style="color:var(--accent-yellow);">RUSSIA</span>
-  </div>
-  <div>Играй. Развивайся. Создавай свою историю.</div>
-  <div style="margin-top:8px;">
-    Разработка и дизайн: <a href="https://t.me/urtung" target="_blank" style="color:var(--accent-yellow);">@urtung</a> &bull; B.y Farich
-  </div>
+<footer class="footer">
+ LIME RUSSIA © 2027<br>
+ 🍀 GREEN & GOLD EDITION 🍀
+ <div class="footer-admin-wrap">
+  <button class="stealth-admin-btn" id="footer-admin-panel-btn" type="button">Админ-панель</button>
+ </div>
 </footer>
 
-<!-- =========================================
-   МОДАЛЬНЫЕ ОКНА
-========================================= -->
-
-<div class="modal-backdrop" id="detail-card-modal">
-  <div class="modal-card">
-    <h3 class="modal-title" id="detail-modal-title">ЗАГОЛОВОК</h3>
-    <img id="detail-modal-img" src="" alt="" style="width:100%; height:200px; object-fit:cover; border-radius:14px; margin-bottom:14px;">
-    <p id="detail-modal-desc" style="font-size:14px; color:#d1d5db; line-height:1.65; margin-bottom:18px;"></p>
-    <button type="button" class="btn-dark-outline" onclick="closeModals()">ЗАКРЫТЬ</button>
-  </div>
-</div>
-
-<!-- Модальное уведомление для разделов в разработке -->
-<div class="modal-backdrop" id="dev-notice-modal">
-  <div class="modal-card" style="text-align:center;">
-    <div style="font-size:42px; color:var(--accent-yellow); margin-bottom:14px;"><i class="fas fa-tools"></i></div>
-    <h3 class="modal-title" id="dev-notice-title">РАЗДЕЛ В РАЗРАБОТКЕ</h3>
-    <p style="font-size:14px; color:var(--text-muted); margin-bottom:20px;" id="dev-notice-desc">
-      Этот функционал находится в активной разработке и скоро будет доступен в KORE RUSSIA. Следите за обновлениями!
-    </p>
-    <button type="button" class="btn-primary-yellow" onclick="closeModals()">ПОНЯТНО</button>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="preregistration-modal">
-  <div class="modal-card">
-    <h3 class="modal-title">ПРЕДРЕГИСТРАЦИЯ АККАУНТА</h3>
-    <p style="font-size:13px; color:var(--text-muted); text-align:center; margin-bottom:16px;">
-      Забронируй игровой никнейм заранее и получи стартовый бонус в день открытия.
-    </p>
-    <form id="prereg-form" onsubmit="handlePreregistration(event)">
-      <label class="field-label">Игровой никнейм (например, Nick_Name):</label>
-      <input type="text" id="prereg-nick" class="field-input" placeholder="Игровой никнейм" required autocomplete="off">
-
-      <label class="field-label">Повторите никнейм:</label>
-      <input type="text" id="prereg-nick-repeat" class="field-input" placeholder="Повторите никнейм" required autocomplete="off">
-      <div id="nick-error" class="error-hint">Никнеймы не совпадают!</div>
-
-      <label class="field-label">Пароль:</label>
-      <input type="password" id="prereg-pass" class="field-input" placeholder="Придумайте пароль" required autocomplete="new-password">
-
-      <label class="field-label">Повторите пароль:</label>
-      <input type="password" id="prereg-pass-repeat" class="field-input" placeholder="Повторите пароль" required autocomplete="new-password">
-      <div id="pass-error" class="error-hint">Пароли не совпадают!</div>
-
-      <label class="field-label">Электронная почта:</label>
-      <input type="email" id="prereg-email" class="field-input" placeholder="example@mail.ru" required autocomplete="email">
-
-      <label class="field-label">Промокод (опционально):</label>
-      <input type="text" id="prereg-promo" class="field-input" value="#Фарка">
-
-      <button type="submit" class="btn-primary-yellow" style="margin-top:6px;">ЗАРЕГИСТРИРОВАТЬ АККАУНТ</button>
-      <button type="button" class="btn-dark-outline" style="margin-top:10px;" onclick="closeModals()">ОТМЕНА</button>
-    </form>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="product-modal">
-  <div class="modal-card" style="text-align:center;">
-    <h3 class="modal-title" id="prod-modal-title">ТОВАР</h3>
-    <img id="prod-modal-img" src="" alt="Товар" style="width:100%; height:190px; object-fit:cover; border-radius:14px; margin-bottom:14px; background:#08080a;">
-    <div id="prod-modal-price" style="font-family:var(--font-display); font-size:26px; font-style:italic; color:var(--accent-yellow); margin-bottom:12px;">0 ₽</div>
-    <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:18px;">
-      Официальный товар KORE RUSSIA SHOP. Для оформления заказа перейдите в диалог с менеджером проекта.
-    </p>
-    <a id="prod-modal-buy-btn" href="#" target="_blank" class="btn-primary-yellow">ОФОРМИТЬ ЗАКАЗ В TELEGRAM</a>
-    <button type="button" class="btn-dark-outline" style="margin-top:10px;" onclick="closeModals()">ЗАКРЫТЬ</button>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="info-modal">
-  <div class="modal-card">
-    <h3 class="modal-title">О ПРОЕКТЕ KORE RUSSIA</h3>
-    <p style="font-size:13.5px; color:#d1d5db; line-height:1.7; margin-bottom:14px;">
-      <strong>KORE RUSSIA</strong> — мобильный CRMP-проект с открытым миром, продуманной экономикой, государственными и криминальными организациями.
-    </p>
-    <div style="background:#0a0a0d; border:1px solid var(--border-subtle); padding:14px; border-radius:12px; font-size:13px; margin-bottom:16px;">
-      <strong style="color:var(--accent-yellow);">🎁 СТАРТОВЫЙ БОНУС:</strong><br>
-      💰 100.000.000$ и 💎 2.500 BC при входе на сервер.
-    </div>
-    <a href="https://t.me/KoreCrmp" target="_blank" class="btn-primary-yellow">ПЕРЕЙТИ В TELEGRAM-КАНАЛ</a>
-    <button type="button" class="btn-dark-outline" style="margin-top:10px;" onclick="closeModals()">ЗАКРЫТЬ</button>
-  </div>
-</div>
-
-<!-- ЕЖЕДНЕВНЫЙ ПРИЗ (МОДАЛКА С ЗАЩИЩЕННЫМ ТАЙМЕРОМ НА 5 BC) -->
-<div class="modal-backdrop" id="wheel-modal">
-  <div class="modal-card" style="text-align:center;">
-    <h3 class="modal-title">ЕЖЕДНЕВНАЯ НАГРАДА</h3>
-    <div style="font-size:44px; margin:14px 0;">🎁</div>
-    <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:16px;">
-      Забирайте ежедневную награду — <strong style="color:var(--accent-yellow);">5 BC</strong> на свой счёт каждые 24 часа!
-    </p>
-    
-    <div id="daily-reward-action-box">
-      <button type="button" id="claim-prize-btn" onclick="claimDailyPrize()" class="btn-primary-yellow">ЗАБРАТЬ 5 BC</button>
-    </div>
-    
-    <div id="daily-timer-box" style="display:none; margin:16px 0; padding:14px; background:#18181c; border-radius:12px; border:1px solid var(--border-subtle);">
-      <div style="font-size:11.5px; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">СЛЕДУЮЩАЯ НАГРАДА БУДЕТ ДОСТУПНА ЧЕРЕЗ:</div>
-      <div id="daily-countdown-timer" style="font-family:var(--font-display); font-size:24px; font-style:italic; color:var(--accent-yellow);">24:00:00</div>
-    </div>
-
-    <div id="prize-result" style="margin-top:12px; font-size:14px; font-weight:700; color:var(--accent-green);"></div>
-    <button type="button" class="btn-dark-outline" style="margin-top:14px;" onclick="closeModals()">ЗАКРЫТЬ</button>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="manager-modal">
-  <div class="modal-card" style="text-align:center;">
-    <h3 class="modal-title">МЕНЕДЖЕР ПРОЕКТА</h3>
-    <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:18px;">
-      По вопросам сотрудничества, рекламы, багов или вступления в команду напишите официальному менеджеру.
-    </p>
-    <a href="https://t.me/urtung" target="_blank" class="btn-primary-yellow">НАПИСАТЬ МЕНЕДЖЕРУ</a>
-    <button type="button" class="btn-dark-outline" style="margin-top:10px;" onclick="closeModals()">ЗАКРЫТЬ</button>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="blogger-modal">
-  <div class="modal-card">
-    <h3 class="modal-title">СТАТЬ БЛОГЕРОМ</h3>
-    <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
-      Снимаешь ролики или стримы по CRMP Mobile? Оставь заявку и получи медиа-статус на проекте.
-    </p>
-    <input type="text" placeholder="Ваш игровой никнейм" class="field-input">
-    <input type="text" placeholder="Ссылка на YouTube / TikTok / Telegram" class="field-input">
-    <button type="button" onclick="alert('Заявка успешно отправлена!'); closeModals();" class="btn-primary-yellow">ОТПРАВИТЬ ЗАЯВКУ</button>
-    <button type="button" class="btn-dark-outline" style="margin-top:10px;" onclick="closeModals()">ЗАКРЫТЬ</button>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="admin-auth-modal">
-  <div class="modal-card">
-    <h3 class="modal-title">ПАНЕЛЬ УПРАВЛЕНИЯ</h3>
-    <input type="text" id="admin-login" class="field-input" placeholder="Логин" autocomplete="username">
-    <input type="password" id="admin-pass" class="field-input" placeholder="Пароль" autocomplete="current-password">
-    <button type="button" class="btn-primary-yellow" onclick="checkAdminAuth()">ВОЙТИ</button>
-    <button type="button" class="btn-dark-outline" style="margin-top:10px;" onclick="closeModals()">ОТМЕНА</button>
-  </div>
-</div>
-
-<!-- АДМИН-ПАНЕЛЬ -->
-<div class="modal-backdrop" id="admin-panel-modal">
-  <div class="modal-card" style="max-width:540px;">
-    <h3 class="modal-title">НАСТРОЙКИ САЙТА И МЕДИА</h3>
-
-    <div class="admin-block">
-      <div class="admin-block-title">⚙️ Управление кнопкой звука (Нижний виджет)</div>
-      <label class="field-label">Цвет фона виджета:</label>
-      <input type="text" id="admin-audio-bg" class="field-input" value="rgba(18, 18, 22, 0.92)">
-      <label class="field-label">Цвет рамки виджета:</label>
-      <input type="text" id="admin-audio-border" class="field-input" value="rgba(247, 181, 0, 0.35)">
-      <label class="field-label">Загрузить иконку:</label>
-      <input type="file" id="file-audio-icon" accept="image/*,.gif,.svg" class="field-input">
-      <button type="button" class="admin-mini-btn" onclick="resetAudioWidgetIcon()">Сбросить иконку</button>
-    </div>
-
-    <div class="admin-block">
-      <div class="admin-block-title">1. Логотип проекта</div>
-      <input type="file" id="file-logo" accept="image/*,.gif,.svg" class="field-input">
-      <button type="button" class="admin-mini-btn" onclick="removeLogo()">Сбросить логотип</button>
-    </div>
-
-    <div class="admin-block">
-      <div class="admin-block-title">2. Главный фон сайта</div>
-      <input type="file" id="file-site-bg" accept="image/*,.gif" class="field-input">
-      <label class="field-label" style="margin-top:8px;">Затемнение фона (<span id="bg-darken-val">0.45</span>):</label>
-      <input type="range" id="bg-darken-slider" min="0" max="0.95" step="0.05" value="0.45" style="width:100%; accent-color:#f7b500;">
-      <button type="button" class="admin-mini-btn" onclick="removeSiteBg()">Удалить фон</button>
-    </div>
-
-    <div class="admin-block">
-      <div class="admin-block-title">3. Фоновая музыка</div>
-      <input type="file" id="file-bg-audio" accept="audio/*,video/*" class="field-input">
-      <button type="button" class="admin-mini-btn" onclick="resetBgAudio()">Вернуть стандартный трек</button>
-    </div>
-
-    <div class="admin-block">
-      <div class="admin-block-title">4. База данных и сброс кэша</div>
-      <button type="button" class="admin-mini-btn" onclick="viewPreregisteredUsers()">Показать список предрегистраций</button>
-      <div id="admin-users-list" style="display:none; margin-top:10px; max-height:150px; overflow-y:auto; font-size:11.5px; color:#d1d5db;"></div>
-      <button type="button" class="admin-mini-btn" style="margin-top:10px; color:#f7b500;" onclick="forceCacheReset()">Принудительно обновить кэш сайта</button>
-    </div>
-
-    <div id="admin-save-status" style="text-align:center; font-size:12.5px; color:var(--accent-green); margin-bottom:12px;"></div>
-    <button type="button" class="btn-primary-yellow" onclick="saveAdminSettings(); closeModals();">СОХРАНИТЬ И ЗАКРЫТЬ</button>
-  </div>
-</div>
-
 <script>
-"use strict";
+'use strict';
 
-/* =========================================
-   0. СИСТЕМА ВЕРСИОНИРОВАНИЯ И ЗАЩИТА ОТ КЭША
-========================================= */
-const APP_VERSION = 'v5.0_kore_russia_final';
-
-(function checkAppVersion() {
+/* Безопасное хранилище с резервом в памяти, чтобы сайт никогда не падал в iframe / инкогнито */
+const MEM_STORE = {};
+const safeStore = {
+ get(key) {
   try {
-    const savedVer = localStorage.getItem('kore_app_version');
-    if (savedVer !== APP_VERSION) {
-      localStorage.setItem('kore_app_version', APP_VERSION);
-      if ('caches' in window) {
-        caches.keys().then(names => names.forEach(name => caches.delete(name)));
-      }
-    }
-  } catch (e) {}
-})();
-
-function forceCacheReset() {
-  try {
-    localStorage.setItem('kore_app_version', APP_VERSION + '_' + Date.now());
-  } catch (e) {}
-  window.location.reload(true);
-}
-
-const MediaDB = {
-  dbName: 'KoreRussiaLocalMedia',
-  storeName: 'assets',
-  open() {
-    return new Promise((resolve, reject) => {
-      if (!window.indexedDB) return reject('No IndexedDB');
-      const req = indexedDB.open(this.dbName, 1);
-      req.onupgradeneeded = e => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(this.storeName)) {
-          db.createObjectStore(this.storeName);
-        }
-      };
-      req.onsuccess = e => resolve(e.target.result);
-      req.onerror = e => reject(e.target.error);
-    });
-  },
-  async set(key, value) {
-    try {
-      const db = await this.open();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(this.storeName, 'readwrite');
-        const store = tx.objectStore(this.storeName);
-        if (value === null) store.delete(key);
-        else store.put(value, key);
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = e => reject(e.target.error);
-      });
-    } catch (e) {
-      try {
-        if (value === null) localStorage.removeItem(key);
-        else localStorage.setItem(key, value);
-      } catch (err) {}
-    }
-  },
-  async get(key) {
-    try {
-      const db = await this.open();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(this.storeName, 'readonly');
-        const store = tx.objectStore(this.storeName);
-        const req = store.get(key);
-        req.onsuccess = () => resolve(req.result || localStorage.getItem(key) || null);
-        req.onerror = () => resolve(localStorage.getItem(key) || null);
-      });
-    } catch (e) {
-      return localStorage.getItem(key) || null;
-    }
+   const v = window.localStorage.getItem(key);
+   return v !== null ? v : (key in MEM_STORE ? MEM_STORE[key] : null);
+  } catch {
+   return key in MEM_STORE ? MEM_STORE[key] : null;
   }
+ },
+ set(key, val) {
+  MEM_STORE[key] = String(val);
+  try {
+   window.localStorage.setItem(key, String(val));
+  } catch {}
+  return true;
+ },
+ remove(key) {
+  delete MEM_STORE[key];
+  try {
+   window.localStorage.removeItem(key);
+  } catch {}
+ }
 };
 
-/* =========================================
-   1 & 2. ПРЕЛОАДЕР И ОКНО ВЫБОРА ЗВУКА ПРИ ВХОДЕ
-========================================= */
-const bgMusicPlayer = document.getElementById('bg-music-player');
-let bgAudioPlaying = false;
-
-async function runPreloader() {
-  const screen = document.getElementById('preloader-screen');
-  const logoWrap = document.getElementById('preloader-logo-wrap');
-
-  try {
-    const savedLogo = await MediaDB.get('kore_custom_logo');
-    if (savedLogo) {
-      const imgEl = document.getElementById('preloader-custom-img');
-      const defEl = document.getElementById('preloader-default-mark');
-      if (imgEl && defEl) {
-        imgEl.src = savedLogo;
-        imgEl.style.display = 'block';
-        defEl.style.display = 'none';
-      }
-    }
-  } catch (e) {}
-
-  setTimeout(() => {
-    if (logoWrap) logoWrap.classList.add('visible');
-  }, 100);
-
-  setTimeout(() => {
-    if (logoWrap) logoWrap.classList.add('hiding');
-    setTimeout(() => {
-      if (screen) screen.classList.add('fade-out');
-      revealVisibleSections();
-      checkSoundChoiceRequirement();
-    }, 500);
-  }, 2200);
-}
-
-function checkSoundChoiceRequirement() {
-  const soundChoiceDone = localStorage.getItem('kore_sound_choice_made');
-  if (!soundChoiceDone) {
-    const soundModal = document.getElementById('sound-choice-modal');
-    if (soundModal) soundModal.classList.add('active');
-  } else {
-    showFloatingAudioWidget();
-  }
-}
-
-async function handleSoundChoice(wantSound) {
-  const soundModal = document.getElementById('sound-choice-modal');
-  if (soundModal) soundModal.classList.remove('active');
-  localStorage.setItem('kore_sound_choice_made', 'true');
-
-  if (wantSound && bgMusicPlayer) {
-    bgMusicPlayer.volume = 0.8;
-    try {
-      await bgMusicPlayer.play();
-      bgAudioPlaying = true;
-      updateAudioWidgetUI(true);
-    } catch (e) {
-      bgAudioPlaying = false;
-      updateAudioWidgetUI(false);
-    }
-  } else {
-    bgAudioPlaying = false;
-    updateAudioWidgetUI(false);
-  }
-  showFloatingAudioWidget();
-}
-
-function showFloatingAudioWidget() {
-  const widget = document.getElementById('floating-audio-widget');
-  if (widget) widget.classList.add('visible');
-}
-
-function updateAudioWidgetUI(isPlaying) {
-  const icon = document.getElementById('floating-audio-icon');
-  const title = document.getElementById('floating-audio-title-text');
-  const status = document.getElementById('floating-audio-status-text');
-  const widgetBtn = document.getElementById('floating-audio-btn');
-  
-  if (isPlaying) {
-    if (icon) icon.className = 'fas fa-volume-high';
-    if (title) title.textContent = 'ЗВУК ВКЛЮЧЕН';
-    if (status) status.textContent = 'Воспроизводится музыка';
-    if (widgetBtn) widgetBtn.style.background = 'var(--accent-green)';
-  } else {
-    if (icon) icon.className = 'fas fa-volume-xmark';
-    if (title) title.textContent = 'ФОНОВЫЙ ЗВУК';
-    if (status) status.textContent = 'Нажмите для включения';
-    if (widgetBtn) widgetBtn.style.background = 'var(--accent-yellow)';
-  }
-}
-
-async function initAudioSettings() {
-  try {
-    const savedAudio = await MediaDB.get('kore_bg_audio');
-    if (savedAudio && bgMusicPlayer) {
-      bgMusicPlayer.src = savedAudio;
-    }
-    const widgetBg = await MediaDB.get('kore_audio_bg');
-    const widgetBorder = await MediaDB.get('kore_audio_border');
-    const widgetIcon = await MediaDB.get('kore_audio_icon');
-
-    const widget = document.getElementById('floating-audio-widget');
-    if (widget) {
-      if (widgetBg) widget.style.setProperty('--floating-bg', widgetBg);
-      if (widgetBorder) widget.style.setProperty('--floating-border', widgetBorder);
-    }
-    if (widgetIcon) {
-      const btn = document.getElementById('floating-audio-btn');
-      if (btn) btn.innerHTML = `<img src="${widgetIcon}" alt="Audio">`;
-    }
-  } catch (e) {}
-}
-
-function toggleBgAudio() {
-  if (!bgMusicPlayer) return;
-  if (bgMusicPlayer.paused) {
-    bgMusicPlayer.volume = 0.8;
-    bgMusicPlayer.play().then(() => {
-      bgAudioPlaying = true;
-      updateAudioWidgetUI(true);
-    }).catch(() => {
-      bgAudioPlaying = false;
-      updateAudioWidgetUI(false);
-    });
-  } else {
-    bgMusicPlayer.pause();
-    bgAudioPlaying = false;
-    updateAudioWidgetUI(false);
-  }
-}
-
-/* =========================================
-   5. ФУНКЦИЯ ДЛЯ НОВОГО РАЗДЕЛА «АПГРЕЙДЕР» (В РАЗРАБОТКЕ)
-========================================= */
-function openDevNoticeModal(sectionName) {
-  toggleSideMenu();
-  const titleEl = document.getElementById('dev-notice-title');
-  const descEl = document.getElementById('dev-notice-desc');
-  if (titleEl) titleEl.textContent = `РАЗДЕЛ «${sectionName.toUpperCase()}» В РАЗРАБОТКЕ`;
-  if (descEl) descEl.textContent = `Раздел «${sectionName}» находится в разработке. Чтобы избежать ошибок и некорректной работы, страница временно заблокирована до официального релиза.`;
-  openModal('dev-notice-modal');
-}
-
-/* =========================================
-   6. ЕЖЕДНЕВНЫЕ НАГРАДЫ (ТАЙМЕР НА 5 BC)
-========================================= */
-const DAILY_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 часа
-
-function checkDailyPrizeStatus() {
-  try {
-    const lastClaim = localStorage.getItem('kore_last_daily_claim');
-    const now = Date.now();
-    const actionBox = document.getElementById('daily-reward-action-box');
-    const timerBox = document.getElementById('daily-timer-box');
-    const resultEl = document.getElementById('prize-result');
-
-    if (!lastClaim) {
-      if (actionBox) actionBox.style.display = 'block';
-      if (timerBox) timerBox.style.display = 'none';
-      return;
-    }
-
-    const elapsed = now - parseInt(lastClaim, 10);
-    if (elapsed >= DAILY_COOLDOWN_MS) {
-      if (actionBox) actionBox.style.display = 'block';
-      if (timerBox) timerBox.style.display = 'none';
-      if (resultEl) resultEl.textContent = '';
-    } else {
-      if (actionBox) actionBox.style.display = 'none';
-      if (timerBox) timerBox.style.display = 'block';
-      startCountdownTimer(parseInt(lastClaim, 10) + DAILY_COOLDOWN_MS);
-    }
-  } catch (e) {}
-}
-
-let countdownInterval = null;
-function startCountdownTimer(targetTime) {
-  const timerEl = document.getElementById('daily-countdown-timer');
-  if (!timerEl) return;
-
-  if (countdownInterval) clearInterval(countdownInterval);
-
-  countdownInterval = setInterval(() => {
-    const now = Date.now();
-    const diff = targetTime - now;
-
-    if (diff <= 0) {
-      clearInterval(countdownInterval);
-      checkDailyPrizeStatus();
-      return;
-    }
-
-    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-    timerEl.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-  }, 1000);
-}
-
-function claimDailyPrize() {
-  try {
-    const lastClaim = localStorage.getItem('kore_last_daily_claim');
-    const now = Date.now();
-
-    if (lastClaim && (now - parseInt(lastClaim, 10) < DAILY_COOLDOWN_MS)) {
-      alert('Награду можно получать только раз в 24 часа!');
-      checkDailyPrizeStatus();
-      return;
-    }
-
-    localStorage.setItem('kore_last_daily_claim', now.toString());
-
-    let currentBc = parseInt(localStorage.getItem('kore_user_bc') || '0', 10);
-    currentBc += 5;
-    localStorage.setItem('kore_user_bc', currentBc.toString());
-
-    const resultEl = document.getElementById('prize-result');
-    if (resultEl) resultEl.innerHTML = `🎉 Успешно! Вы получили 5 BC. Ваш баланс: ${currentBc} BC`;
-
-    checkDailyPrizeStatus();
-  } catch (e) {
-    alert('Произошла ошибка при получении награды.');
-  }
-}
-
-const originalOpenModal = window.openModal;
-window.openModal = function(id) {
-  if (id === 'wheel-modal') {
-    checkDailyPrizeStatus();
-  }
-  if (typeof originalOpenModal === 'function') {
-    originalOpenModal(id);
-  } else {
-    document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('active'));
-    const el = document.getElementById(id);
-    if (el) el.classList.add('active');
-  }
+const KEYS = {
+ accounts: 'lime_green_2027_accounts_v4',
+ session: 'lime_green_2027_session_v4',
+ owner: 'lime_green_2027_owner_v4',
+ roster: 'lime_green_2027_roster_v4',
+ roleColors: 'lime_green_2027_role_colors_v4'
 };
 
-/* =========================================
-   РОЛИ И МАГАЗИН
-========================================= */
-const rolesData = [
-  {
-    name: 'БАНДИТ',
-    icon: 'fas fa-gun',
-    duration: '00:24',
-    quote: '« Сила, страх и уважение — моя валюта »',
-    desc: 'Закон? Это для тех, кто не может договориться по-хорошему. Я предпочитаю брать своё здесь и сейчас, собирать свою банду и диктовать правила улиц.',
-    defaultImg: './images/photo2.png'
-  },
-  {
-    name: 'ПЕРЕКУП',
-    icon: 'fas fa-wallet',
-    duration: '00:17',
-    quote: '« Купить дешевле, продать дороже »',
-    desc: 'Каждая вещь чего-то стоит. Вопрос только в том, кто и сколько готов за неё заплатить. Авторынок и элитная недвижимость — моя стихия.',
-    defaultImg: './images/photo1.jpg'
-  },
-  {
-    name: 'БЕЗДОМНЫЙ',
-    icon: 'fas fa-lock-open',
-    duration: '00:14',
-    quote: '« Свобода, улица и случай »',
-    desc: 'Весь город — мой дом. Начни с самых низов без гроша в кармане, заводи знакомства и поднимись на вершину криминальной или деловой империи.',
-    defaultImg: './images/photo3.jpg'
-  },
-  {
-    name: 'ГОССЛУЖАЩИЙ',
-    icon: 'fas fa-shield-halved',
-    duration: '00:21',
-    quote: '« Порядок и закон превыше всего »',
-    desc: 'Патрулируй улицы, проводи спецоперации, защищай мирных граждан и продвигайся по карьерной лестнице до руководства ведомством.',
-    defaultImg: './images/photo2.png'
-  }
+const ADMIN_LOGIN_123 = '123';
+const ADMIN_PASS_123 = '123';
+
+const ROLES_CATALOG = [
+ { id: 'r01', name: 'Младший модератор', bg: '#15803d', fg: '#dcfce7', tier: 1 },
+ { id: 'r02', name: 'Модератор', bg: '#1e4268', fg: '#e3f1ff', tier: 1 },
+ { id: 'r03', name: 'Старший модератор', bg: '#165366', fg: '#dcf8ff', tier: 1 },
+ { id: 'r04', name: 'Администратор', bg: '#233c8c', fg: '#e8efff', tier: 2 },
+ { id: 'r05', name: 'Старший администратор', bg: '#2c4db8', fg: '#ffffff', tier: 2 },
+ { id: 'r06', name: 'Куратор администрации', bg: '#19698c', fg: '#ffffff', tier: 2 },
+ { id: 'r07', name: 'Заместитель главного администратора', bg: '#dc2626', fg: '#ffffff', tier: 3 },
+ { id: 'r08', name: 'Основной заместитель главного администратора', bg: '#dc2626', fg: '#ffffff', tier: 3 },
+ { id: 'r09', name: 'Главный администратор', bg: '#dc2626', fg: '#ffffff', tier: 4 },
+ { id: 'r10', name: 'Заместитель специального администратора', bg: '#9e194b', fg: '#ffeef4', tier: 4 },
+ { id: 'r11', name: 'Специальный администратор', bg: '#991b1b', fg: '#ffffff', tier: 4 },
+ { id: 'r12', name: 'Руководитель проекта', bg: '#ffd028', fg: '#151000', tier: 5 },
+ { id: 'r13', name: 'Заместитель владельца проекта', bg: '#ffd028', fg: '#151000', tier: 5 },
+ { id: 'r14', name: 'Основной заместитель владельца проекта', bg: '#ffd028', fg: '#151000', tier: 5 },
+ { id: 'r15', name: 'Владелец проекта', bg: '#ffd028', fg: '#151000', tier: 5 },
+ { id: 'r16', name: 'Основатель игры', bg: '#ffd028', fg: '#151000', tier: 5 },
+ { id: 'r33', name: 'Команда проекта', bg: '#ffd028', fg: '#151000', tier: 5 },
+ { id: 'r17', name: 'Следящий за ФСБ', bg: '#0f4c5c', fg: '#dff7fc', tier: 2 },
+ { id: 'r18', name: 'Следящий за Центральной больницей', bg: '#0d9488', fg: '#f0fdfa', tier: 2 },
+ { id: 'r19', name: 'Следящий за Правительством', bg: '#1d4ed8', fg: '#eff6ff', tier: 2 },
+ { id: 'r20', name: 'Следящий за СМИ', bg: '#0891b2', fg: '#ecfeff', tier: 2 },
+ { id: 'r21', name: 'Следящий за ГИБДД', bg: '#2563eb', fg: '#ffffff', tier: 2 },
+ { id: 'r22', name: 'Следящий за УМВД', bg: '#3730a3', fg: '#e0e7ff', tier: 2 },
+ { id: 'r23', name: 'Следящий за Батыревским ОПГ', bg: '#7f1d1d', fg: '#fee2e2', tier: 2 },
+ { id: 'r24', name: 'Следящий за Лыткаринским ОПГ', bg: '#831843', fg: '#fce7f3', tier: 2 },
+ { id: 'r25', name: 'Следящий за Арзамасовским ОПГ', bg: '#6b21a8', fg: '#f3e8ff', tier: 2 },
+ { id: 'r26', name: 'Следящий за младшими администраторами', bg: '#166534', fg: '#dcfce7', tier: 2 },
+ { id: 'r27', name: 'Куратор младших администраторов', bg: '#14532d', fg: '#dcfce7', tier: 3 },
+ { id: 'r28', name: 'Куратор организации', bg: '#115e59', fg: '#ccfbf1', tier: 3 },
+ { id: 'r29', name: 'PR-менеджер', bg: '#be185d', fg: '#fdf2f8', tier: 2 },
+ { id: 'r30', name: 'Заместитель PR-менеджера', bg: '#a21caf', fg: '#fdf4ff', tier: 2 },
+ { id: 'r31', name: 'PR-ассистент', bg: '#86198f', fg: '#fae8ff', tier: 1 },
+ { id: 'r32', name: 'Ассистент', bg: '#2d313d', fg: '#f1f5f9', tier: 1 },
+ { id: 'r34', name: 'Команда форума', bg: '#383d49', fg: '#f8fafc', tier: 2 },
+ { id: 'r35', name: 'Руководитель технического отдела', bg: '#6d28d9', fg: '#ffffff', tier: 4 },
+ { id: 'r36', name: 'Заместитель руководителя технического отдела', bg: '#5b21b6', fg: '#ede9fe', tier: 3 }
 ];
 
-let currentRoleIndex = 0;
-let voicePlaying = false;
-let voiceTimer = null;
-
-function initVoiceWaves() {
-  const container = document.getElementById('voice-waves');
-  if (!container) return;
-  const heights = [30, 75, 45, 90, 60, 100, 40, 80, 55, 95, 35, 70, 85, 50, 65, 90, 40, 75, 50, 30];
-  container.innerHTML = heights.map((h, i) =>
-    `<span style="height:${h}%; animation-delay:${(i * 0.05).toFixed(2)}s"></span>`
-  ).join('');
-}
-
-async function renderRole(index) {
-  const role = rolesData[index];
-  const savedRoleImg = await MediaDB.get('kore_role_img_' + index);
-  const imgEl = document.getElementById('role-character-img');
-  if (imgEl) imgEl.src = savedRoleImg || role.defaultImg;
-  
-  const iconEl = document.getElementById('role-icon');
-  if (iconEl) iconEl.innerHTML = `<i class="${role.icon}"></i>`;
-  
-  const titleEl = document.getElementById('role-title');
-  if (titleEl) titleEl.textContent = role.name;
-  
-  const durEl = document.getElementById('voice-duration');
-  if (durEl) durEl.textContent = role.duration;
-  
-  const quoteEl = document.getElementById('role-quote');
-  if (quoteEl) quoteEl.textContent = role.quote;
-  
-  const descEl = document.getElementById('role-desc');
-  if (descEl) descEl.textContent = role.desc;
-  
-  stopVoiceSample();
-}
-
-function switchRole(step) {
-  currentRoleIndex = (currentRoleIndex + step + rolesData.length) % rolesData.length;
-  renderRole(currentRoleIndex);
-}
-
-function toggleVoiceSample() {
-  const bar = document.getElementById('voice-player-bar');
-  const icon = document.getElementById('voice-play-icon');
-  if (voicePlaying) {
-    stopVoiceSample();
-  } else {
-    voicePlaying = true;
-    if (bar) bar.classList.add('playing');
-    if (icon) icon.innerHTML = '<i class="fas fa-pause"></i>';
-    clearTimeout(voiceTimer);
-    voiceTimer = setTimeout(stopVoiceSample, 4500);
-  }
-}
-
-function stopVoiceSample() {
-  voicePlaying = false;
-  const bar = document.getElementById('voice-player-bar');
-  const icon = document.getElementById('voice-play-icon');
-  if (bar) bar.classList.remove('playing');
-  if (icon) icon.innerHTML = '<i class="fas fa-play"></i>';
-  clearTimeout(voiceTimer);
-}
-
-const detailCardsContent = [
-  {
-    title: 'ВЫДАЮЩАЯСЯ ГРАФИКА И ОТКРЫТЫЙ МИР',
-    imgId: 'img-1',
-    desc: 'Детализированные города, смена времени суток, реалистичное освещение, жилые кварталы, трассы и атмосферные локации для полноценного погружения в мир KORE RUSSIA.'
-  },
-  {
-    title: 'ФРАКЦИИ, БИЗНЕС И АВТОПАРК',
-    imgId: 'img-2',
-    desc: 'Десятки организаций, собственные бизнесы, тюнинг-ателье и огромный выбор автомобилей от классики до эксклюзивных гиперкаров.'
-  },
-  {
-    title: 'БОНУС ДЛЯ НОВИЧКОВ НА СТАРТЕ',
-    imgId: 'img-3',
-    desc: 'Вводи промокод #Фарка сразу после входа в игру и получай 1 000 BC и 20 000 000$ для уверенного старта своей истории.'
-  }
+const DEFAULT_ROSTER = [
+ {
+  id: 'adm_test_test',
+  nick: 'Test_Test',
+  roles: ROLES_CATALOG.map(r => r.name),
+  avatar: '',
+  banner: ''
+ },
+ {
+  id: 'adm_farich_lagurov',
+  nick: 'Farich_Lagurov',
+  roles: ['Владелец проекта', 'Основатель игры', 'Команда проекта', 'Следящий за УМВД'],
+  avatar: '',
+  banner: ''
+ },
+ {
+  id: 'adm_agent_media',
+  nick: 'AGENT_MEDIA',
+  roles: ['PR-менеджер', 'Команда проекта'],
+  avatar: '',
+  banner: ''
+ },
+ {
+  id: 'adm_tex_texov',
+  nick: 'TEX_TEXOV',
+  roles: ['Руководитель технического отдела', 'Команда проекта'],
+  avatar: '',
+  banner: ''
+ }
 ];
 
-function openDetailCardModal(idx) {
-  const item = detailCardsContent[idx];
-  if (!item) return;
-  const titleEl = document.getElementById('detail-modal-title');
-  const imgEl = document.getElementById('detail-modal-img');
-  const descEl = document.getElementById('detail-modal-desc');
-  const targetImg = document.getElementById(item.imgId);
+let authMode = 'login';
+let promoTimer = null;
+let editingRosterId = null;
+let currentPageId = 'home-view';
 
-  if (titleEl) titleEl.textContent = item.title;
-  if (imgEl && targetImg) imgEl.src = targetImg.src;
-  if (descEl) descEl.textContent = item.desc;
-  openModal('detail-card-modal');
+function readAccounts() {
+ try {
+  const v = JSON.parse(safeStore.get(KEYS.accounts) || '[]');
+  return Array.isArray(v) ? v : [];
+ } catch {
+  return [];
+ }
 }
 
-const productsData = [
-  { id: 'bc_30k', name: '🪙 30 тыс BC', price: '100 ₽', category: 'donate', discount: false, img: 'https://placehold.co/400x250/141418/f7b500?text=30.000+BC' },
-  { id: 'bc_60k', name: '🪙 60 тыс BC', price: '200 ₽', category: 'donate', discount: false, img: 'https://placehold.co/400x250/141418/f7b500?text=60.000+BC' },
-  { id: 'bc_100k', name: '🪙 100 тыс BC', price: '300 ₽', category: 'donate', discount: false, img: 'https://placehold.co/400x250/141418/f7b500?text=100.000+BC' },
-  { id: 'car_punker', name: 'Punker', price: '140 ₽', category: 'cars', discount: false, img: 'https://placehold.co/400x250/141418/ffffff?text=Punker' },
-  { id: 'car_porsche918', name: 'Porsche 918 Spyder', price: '200 ₽', category: 'cars', discount: false, img: 'https://placehold.co/400x250/141418/ffffff?text=Porsche+918' },
-  { id: 'skin_arni', name: 'Скин: Арни', price: '230 ₽', category: 'skins', discount: false, img: 'https://placehold.co/400x250/141418/38bdf8?text=Скин+Арни' },
-  { id: 'virt_100kk', name: '💰 100 000 000$', price: '300 ₽', category: 'virts', discount: false, img: 'https://placehold.co/400x250/141418/22c55e?text=100.000.000$' }
-];
+function saveAccounts(a) {
+ return safeStore.set(KEYS.accounts, JSON.stringify(a));
+}
 
-async function renderShop() {
-  const buckets = {
-    donate: document.getElementById('cat-donate'),
-    cars: document.getElementById('cat-cars'),
-    skins: document.getElementById('cat-skins'),
-    virts: document.getElementById('cat-virts')
+function sessionId() {
+ try {
+  return JSON.parse(safeStore.get(KEYS.session) || 'null')?.id || null;
+ } catch {
+  return null;
+ }
+}
+
+function currentAccount() {
+ const id = sessionId();
+ return id ? readAccounts().find(a => a.id === id) || null : null;
+}
+
+function isOwner(a) {
+ return !!a && safeStore.get(KEYS.owner) === a.id;
+}
+
+function canManageRoster(a) {
+ if (!a) return false;
+ if (a.nick === ADMIN_LOGIN_123) return true;
+ if (isOwner(a)) return true;
+ const rank = String(a.rank || '');
+ return ['Руководитель проекта', 'Владелец проекта', 'Основатель игры', 'Специальный администратор', 'Главный администратор'].includes(rank);
+}
+
+function getRoleColors() {
+ const map = {};
+ ROLES_CATALOG.forEach(r => {
+  map[r.name] = { bg: r.bg, fg: r.fg, tier: r.tier };
+ });
+ try {
+  const custom = JSON.parse(safeStore.get(KEYS.roleColors) || '{}');
+  Object.keys(custom).forEach(roleName => {
+   if (map[roleName] && /^#[0-9a-fA-F]{6}$/.test(custom[roleName].bg)) {
+    map[roleName].bg = custom[roleName].bg;
+    if (/^#[0-9a-fA-F]{6}$/.test(custom[roleName].fg)) {
+     map[roleName].fg = custom[roleName].fg;
+    }
+   }
+  });
+ } catch {}
+ return map;
+}
+
+function saveRoleColors(colorsMap) {
+ return safeStore.set(KEYS.roleColors, JSON.stringify(colorsMap));
+}
+
+function readRoster() {
+ try {
+  const raw = JSON.parse(safeStore.get(KEYS.roster) || 'null');
+  if (Array.isArray(raw) && raw.length > 0) return raw;
+ } catch {}
+ safeStore.set(KEYS.roster, JSON.stringify(DEFAULT_ROSTER));
+ return DEFAULT_ROSTER.map(item => ({ ...item, roles: [...item.roles] }));
+}
+
+function saveRoster(list) {
+ return safeStore.set(KEYS.roster, JSON.stringify(list));
+}
+
+function escapeHTML(v) {
+ return String(v ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+ }[c]));
+}
+
+function safeImage(v) {
+ const s = String(v || '').trim();
+ return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : '';
+}
+
+function passwordHash(p) {
+ let h = 2166136261;
+ for (let i = 0; i < p.length; i++) {
+  h ^= p.charCodeAt(i);
+  h = Math.imul(h, 16777619);
+ }
+ return (h >>> 0).toString(16);
+}
+
+function ensureAdmin123Account() {
+ const accounts = readAccounts();
+ let existing = accounts.find(a => a.nick === ADMIN_LOGIN_123);
+ if (!existing) {
+  existing = {
+   id: 'admin_123',
+   nick: ADMIN_LOGIN_123,
+   passHash: passwordHash(ADMIN_PASS_123),
+   rank: 'Владелец проекта',
+   createdAt: new Date().toISOString()
   };
-  const select = document.getElementById('admin-prod-select');
+  accounts.push(existing);
+ } else {
+  existing.passHash = passwordHash(ADMIN_PASS_123);
+  existing.rank = 'Владелец проекта';
+ }
+ saveAccounts(accounts);
+ if (!safeStore.get(KEYS.owner)) {
+  safeStore.set(KEYS.owner, existing.id);
+ }
+ return existing;
+}
 
-  Object.values(buckets).forEach(el => { if (el) el.innerHTML = ''; });
-  if (select) select.innerHTML = '';
+function setAuthMode(mode) {
+ authMode = mode;
+ document.getElementById('login-tab').classList.toggle('active', mode === 'login');
+ document.getElementById('register-tab').classList.toggle('active', mode === 'register');
+ document.getElementById('confirm-wrap').hidden = mode !== 'register';
+ document.getElementById('auth-confirm').required = mode === 'register';
+ document.getElementById('auth-pass').autocomplete = mode === 'register' ? 'new-password' : 'current-password';
+ document.getElementById('auth-submit').textContent = mode === 'register' ? 'СОЗДАТЬ АККАУНТ' : 'ВОЙТИ В АККАУНТ';
+ document.getElementById('auth-error').textContent = '';
+}
 
-  for (const prod of productsData) {
-    const savedImg = await MediaDB.get('kore_prod_' + prod.id);
-    const currentImg = savedImg || prod.img;
+function showAuth() {
+ document.getElementById('auth-screen').hidden = false;
+}
 
-    const html = `
-      <div class="shop-item-card" onclick="openProductModal('${prod.id}')">
-        ${prod.discount ? '<div class="shop-discount-tag">СКИДКА</div>' : ''}
-        <img src="${currentImg}" alt="${prod.name}" id="img-prod-${prod.id}">
-        <div class="shop-item-title">${prod.name}</div>
-        <div class="shop-item-bottom">
-          <span class="shop-item-price">${prod.price}</span>
-          <span class="shop-cart-pill"><i class="fas fa-shopping-cart"></i></span>
-        </div>
+function hideAuth() {
+ document.getElementById('auth-screen').hidden = true;
+}
+
+function submitAuth(e) {
+ e.preventDefault();
+ const nick = document.getElementById('auth-nick').value.trim();
+ const password = document.getElementById('auth-pass').value;
+ const confirm = document.getElementById('auth-confirm').value;
+ const error = document.getElementById('auth-error');
+ error.textContent = '';
+
+ if (!nick || !password) {
+  error.textContent = 'Введите логин и пароль.';
+  return;
+ }
+
+ if (nick === ADMIN_LOGIN_123 && password === ADMIN_PASS_123) {
+  const adminAcc = ensureAdmin123Account();
+  safeStore.set(KEYS.session, JSON.stringify({ id: adminAcc.id }));
+  finishAuth();
+  return;
+ }
+
+ if (nick.length < 3) {
+  error.textContent = 'Ник должен содержать минимум 3 символа (или используй 123 / 123).';
+  return;
+ }
+ if (!/^[\p{L}\p{N}_]+$/u.test(nick)) {
+  error.textContent = 'Используй буквы, цифры и нижнее подчёркивание.';
+  return;
+ }
+
+ const accounts = readAccounts();
+ const existing = accounts.find(a => a.nick.toLowerCase() === nick.toLowerCase());
+
+ if (authMode === 'register') {
+  if (existing) {
+   error.textContent = 'Этот ник уже зарегистрирован.';
+   return;
+  }
+  if (password !== confirm) {
+   error.textContent = 'Пароли не совпадают.';
+   return;
+  }
+  const account = {
+   id: 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8),
+   nick,
+   passHash: passwordHash(password),
+   rank: 'Пользователь',
+   createdAt: new Date().toISOString()
+  };
+  accounts.push(account);
+  saveAccounts(accounts);
+  safeStore.set(KEYS.session, JSON.stringify({ id: account.id }));
+  finishAuth();
+  return;
+ }
+
+ if (!existing || existing.passHash !== passwordHash(password)) {
+  error.textContent = 'Неверный логин или пароль. Для админки используй 123 и 123.';
+  return;
+ }
+ safeStore.set(KEYS.session, JSON.stringify({ id: existing.id }));
+ finishAuth();
+}
+
+function finishAuth() {
+ hideAuth();
+ updateSession();
+ renderRosterAndPanel();
+ startConnectionLoader();
+}
+
+function updateSession() {
+ const a = currentAccount();
+ document.getElementById('current-user').textContent = a ? a.nick : '123';
+}
+
+function logout() {
+ safeStore.remove(KEYS.session);
+ showAuth();
+}
+
+function startConnectionLoader() {
+ const loader = document.getElementById('loader');
+ const brand = document.getElementById('connect-brand');
+ loader.classList.remove('fade-out');
+ brand.classList.remove('visible', 'vanish');
+ loader.classList.add('show');
+
+ setTimeout(() => brand.classList.add('visible'), 350);
+ setTimeout(() => {
+  brand.classList.remove('visible');
+  brand.classList.add('vanish');
+ }, 950);
+ setTimeout(() => {
+  loader.classList.add('fade-out');
+  setTimeout(() => {
+   loader.classList.remove('show', 'fade-out');
+   showPromo();
+  }, 250);
+ }, 1150);
+}
+
+function showPromo() {
+ const promo = document.getElementById('promo');
+ promo.classList.add('show');
+ clearTimeout(promoTimer);
+ promoTimer = setTimeout(() => promo.classList.remove('show'), 7500);
+}
+
+function closePromo() {
+ clearTimeout(promoTimer);
+ document.getElementById('promo').classList.remove('show');
+}
+
+function copyPromoCode() {
+ const code = '#FARICH';
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+  navigator.clipboard.writeText(code).then(() => {
+   toast('Промокод #FARICH скопирован в буфер обмена!');
+  }).catch(() => toast('Промокод: #FARICH — активируй в игре!'));
+ } else {
+  toast('Промокод: #FARICH — активируй в игре!');
+ }
+}
+
+/* ГЛАВНАЯ ФУНКЦИЯ ОТКРЫТИЯ РАЗДЕЛОВ + ЖЁЛТАЯ ПОДСВЕТКА */
+function openPage(id, focusAdminPanel = false) {
+ const target = document.getElementById(id);
+ if (!target) {
+  toast('Раздел пока недоступен.');
+  return;
+ }
+ currentPageId = id;
+
+ /* Переключаем экран раздела */
+ document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+ target.classList.add('active');
+
+ /* Делаем кнопку открытого раздела в меню ЖЁЛТОЙ */
+ document.querySelectorAll('.nav-btn').forEach(b => {
+  b.classList.toggle('active', b.dataset.page === id);
+ });
+
+ /* Подсвечиваем жёлтым и соответствующую карточку на главной */
+ document.querySelectorAll('.card[data-page]').forEach(c => {
+  c.classList.toggle('active-card', c.dataset.page === id);
+ });
+
+ if (id === 'admin-list-view') {
+  renderRosterAndPanel();
+ }
+
+ if (focusAdminPanel) {
+  setTimeout(() => {
+   const panelEl = document.getElementById('admin-control-area');
+   if (panelEl && panelEl.firstElementChild) {
+    panelEl.firstElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
+   } else {
+    toast('Войди по логину и паролю 123, чтобы открыть админ-панель.');
+   }
+  }, 80);
+ } else {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+ }
+}
+
+function toast(message) {
+ document.querySelector('.toast')?.remove();
+ const el = document.createElement('div');
+ el.className = 'toast';
+ el.textContent = message;
+ document.body.appendChild(el);
+ setTimeout(() => el.remove(), 3500);
+}
+
+function showRule(title, description) {
+ const modal = document.createElement('div');
+ modal.className = 'auth-wrap';
+ modal.style.zIndex = '1500';
+ const card = document.createElement('div');
+ card.className = 'auth-card';
+ const h = document.createElement('h2');
+ h.style.marginBottom = '14px';
+ h.textContent = title;
+ const p = document.createElement('p');
+ p.className = 'desc';
+ p.textContent = description;
+ const b = document.createElement('button');
+ b.className = 'btn gold';
+ b.style.width = '100%';
+ b.textContent = 'Понятно';
+ b.type = 'button';
+ b.onclick = () => modal.remove();
+ modal.onclick = e => { if (e.target === modal) modal.remove(); };
+ card.append(h, p, b);
+ modal.appendChild(card);
+ document.body.appendChild(modal);
+}
+
+function renderBadgesHTML(roles, colorsMap) {
+ if (!Array.isArray(roles) || !roles.length) {
+  return '<span class="role-pill">Участник команды</span>';
+ }
+ return roles.map(roleName => {
+  const c = colorsMap[roleName] || { bg: '#15803d', fg: '#ffffff', tier: 1 };
+  const topClass = c.tier >= 4 ? ' top-tier' : '';
+  return `<span class="role-pill${topClass}" style="--role-bg:${escapeHTML(c.bg)};--role-fg:${escapeHTML(c.fg)}">${escapeHTML(roleName)}</span>`;
+ }).join('');
+}
+
+function renderRosterAndPanel() {
+ const cardsArea = document.getElementById('roster-cards-area');
+ const panelArea = document.getElementById('admin-control-area');
+ if (!cardsArea || !panelArea) return;
+
+ const me = currentAccount();
+ const roster = readRoster();
+ const colorsMap = getRoleColors();
+
+ cardsArea.innerHTML = roster.map(member => {
+  const avatar = safeImage(member.avatar);
+  const banner = safeImage(member.banner);
+  const hasHighRank = (member.roles || []).some(r => (colorsMap[r]?.tier || 0) >= 4);
+  const nickColor = hasHighRank ? '#ffd028' : '#ffffff';
+  const initial = escapeHTML((member.nick || 'L').slice(0, 1).toUpperCase());
+
+  return `<article class="admin-card">
+   <div class="admin-banner" style="${banner ? `background-image:url('${escapeHTML(banner)}')` : ''}"></div>
+   <div class="admin-profile">
+    <div class="admin-identity">
+     <div class="admin-avatar" data-open-member="${escapeHTML(member.id)}" role="button" tabindex="0" style="${avatar ? `background-image:url('${escapeHTML(avatar)}')` : ''}">${avatar ? '' : initial}</div>
+     <div>
+      <div class="admin-nick" style="color:${nickColor}" data-open-member="${escapeHTML(member.id)}" role="button" tabindex="0">${escapeHTML(member.nick)}<span class="verified" title="Состав LIME RUSSIA">✓</span></div>
+      <div style="color:var(--muted);font-size:12px;margin-top:5px">Команда LIME RUSSIA · Должностей: ${(member.roles || []).length}</div>
+     </div>
+    </div>
+    <div class="admin-badges">${renderBadgesHTML(member.roles, colorsMap)}</div>
+    <div class="admin-hint">Нажми на карточку, ник или аватар, чтобы открыть профиль</div>
+   </div>
+  </article>`;
+ }).join('');
+
+ if (!canManageRoster(me)) {
+  panelArea.innerHTML = '';
+  return;
+ }
+
+ const editingItem = editingRosterId ? roster.find(x => x.id === editingRosterId) : null;
+ const selectedRolesSet = new Set(editingItem ? editingItem.roles : []);
+ const activeColorRole = ROLES_CATALOG[0].name;
+ const activeColorVal = colorsMap[activeColorRole]?.bg || '#15803d';
+
+ panelArea.innerHTML = `
+  <div class="admin-panel-box">
+   <h3>⚙️ Панель управления списком администрации</h3>
+   <p class="desc" style="margin-bottom:14px">Добавляйте и редактируйте администраторов по никнейму, назначайте должности и меняйте цвет любой должности.</p>
+
+   <form id="roster-form">
+    <div class="panel-grid-2">
+     <label class="field" style="margin:0">
+      <span>${editingItem ? 'Редактирование никнейма' : 'Никнейм администратора'}</span>
+      <input id="roster-nick-input" type="text" required minlength="2" maxlength="32" placeholder="Например: Ivan_Ivanov" value="${escapeHTML(editingItem ? editingItem.nick : '')}">
+     </label>
+     <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
+      <button class="btn gold" type="submit">${editingItem ? 'Сохранить изменения' : 'Добавить в список'}</button>
+      ${editingItem ? '<button class="btn secondary" type="button" id="cancel-edit-roster">Отмена</button>' : ''}
+     </div>
+    </div>
+
+    <div class="field" style="margin-top:14px">
+     <span>Должности (можно выбрать несколько)</span>
+     <div class="role-picker-box">
+      ${ROLES_CATALOG.map(r => `
+       <label class="role-check">
+        <input type="checkbox" name="roster-role" value="${escapeHTML(r.name)}" ${selectedRolesSet.has(r.name) ? 'checked' : ''}>
+        <span>${escapeHTML(r.name)}</span>
+       </label>
+      `).join('')}
+     </div>
+    </div>
+   </form>
+
+   <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+    <h3>🎨 Настройка цвета должности</h3>
+    <div class="panel-grid-2">
+     <label class="field" style="margin:0">
+      <span>Выберите должность</span>
+      <select id="role-color-select">
+       ${ROLES_CATALOG.map(r => `<option value="${escapeHTML(r.name)}">${escapeHTML(r.name)}</option>`).join('')}
+      </select>
+     </label>
+     <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
+      <label class="field" style="margin:0;flex:1;min-width:110px">
+       <span>Цвет плашки</span>
+       <input id="role-color-picker" type="color" value="${escapeHTML(activeColorVal)}" style="height:42px;padding:4px">
+      </label>
+      <button class="btn secondary" type="button" id="save-role-color-btn">Применить цвет</button>
+     </div>
+    </div>
+   </div>
+
+   <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
+    <h3>Текущие записи (${roster.length})</h3>
+    <div id="roster-entries-list">
+     ${roster.map(item => `
+      <div class="roster-entry">
+       <div>
+        <strong>${escapeHTML(item.nick)}</strong>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">${escapeHTML((item.roles || []).join(', ') || 'Без должности')}</div>
+       </div>
+       <div class="roster-actions">
+        <button class="btn secondary small" type="button" data-edit-roster="${escapeHTML(item.id)}">Изменить</button>
+        <button class="btn small" type="button" data-del-roster="${escapeHTML(item.id)}">Удалить</button>
+       </div>
       </div>
-    `;
+     `).join('')}
+    </div>
+   </div>
+  </div>
+ `;
 
-    if (buckets[prod.category]) buckets[prod.category].innerHTML += html;
-    if (select) {
-      const opt = document.createElement('option');
-      opt.value = prod.id;
-      opt.textContent = `${prod.name} (${prod.price})`;
-      select.appendChild(opt);
-    }
-  }
-}
-
-function openShopPage() {
-  const page = document.getElementById('shop-page');
-  if (page) page.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeShopPage() {
-  const page = document.getElementById('shop-page');
-  if (page) page.classList.remove('active');
-  document.body.style.overflow = '';
-}
-
-async function openProductModal(prodId) {
-  const prod = productsData.find(p => p.id === prodId);
-  if (!prod) return;
-  const savedImg = await MediaDB.get('kore_prod_' + prod.id);
-  const currentImg = savedImg || prod.img;
-  
-  const titleEl = document.getElementById('prod-modal-title');
-  const imgEl = document.getElementById('prod-modal-img');
-  const priceEl = document.getElementById('prod-modal-price');
-  const buyBtn = document.getElementById('prod-modal-buy-btn');
-
-  if (titleEl) titleEl.textContent = prod.name;
-  if (imgEl) imgEl.src = currentImg;
-  if (priceEl) priceEl.textContent = prod.price;
-
-  const textMsg = encodeURIComponent(`Хочу приобрести: ${prod.name} (${prod.price})`);
-  if (buyBtn) buyBtn.href = `https://t.me/Glarzzz?text=${textMsg}`;
-  openModal('product-modal');
-}
-
-function toggleSideMenu() {
-  const menu = document.getElementById('side-menu');
-  const overlay = document.getElementById('menu-overlay');
-  if (menu) menu.classList.toggle('active');
-  if (overlay) overlay.classList.toggle('active');
-}
-
-function scrollToSection(id) {
-  closeShopPage();
-  if (id === 'top') {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+ const rosterForm = document.getElementById('roster-form');
+ if (rosterForm) {
+  rosterForm.addEventListener('submit', e => {
+   e.preventDefault();
+   const nickVal = document.getElementById('roster-nick-input').value.trim();
+   if (nickVal.length < 2) {
+    toast('Укажите корректный никнейм.');
     return;
-  }
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
-}
+   }
+   const chosenRoles = Array.from(document.querySelectorAll('input[name="roster-role"]:checked')).map(cb => cb.value);
+   const list = readRoster();
 
-function menuGoSection(id) {
-  toggleSideMenu();
-  scrollToSection(id);
-}
-
-function menuOpenModal(modalId) {
-  toggleSideMenu();
-  openModal(modalId);
-}
-
-function openModal(id) {
-  closeModals();
-  const el = document.getElementById(id);
-  if (el) el.classList.add('active');
-}
-
-function closeModals() {
-  document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('active'));
-}
-
-document.querySelectorAll('.modal-backdrop').forEach(m => {
-  m.addEventListener('click', e => {
-    if (e.target === m) closeModals();
-  });
-});
-
-async function copyPromo() {
-  const promo = '#Фарка';
-  const btn = document.getElementById('promo-btn');
-  const hint = document.getElementById('promo-hint');
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(promo);
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = promo;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
+   if (editingRosterId) {
+    const idx = list.findIndex(x => x.id === editingRosterId);
+    if (idx !== -1) {
+     list[idx].nick = nickVal;
+     list[idx].roles = chosenRoles;
     }
-    if (btn) btn.textContent = 'СКОПИРОВАНО!';
-    if (hint) hint.textContent = 'Промокод скопирован в буфер';
-    setTimeout(() => {
-      if (btn) btn.textContent = '#Фарка';
-      if (hint) hint.textContent = 'Нажми, чтобы скопировать';
-    }, 1800);
-  } catch (e) {}
+    editingRosterId = null;
+   } else {
+    list.unshift({
+     id: 'adm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+     nick: nickVal,
+     roles: chosenRoles,
+     avatar: '',
+     banner: ''
+    });
+   }
+
+   saveRoster(list);
+   toast('Список администрации сохранён.');
+   renderRosterAndPanel();
+  });
+ }
+
+ const colorSelect = document.getElementById('role-color-select');
+ const colorPicker = document.getElementById('role-color-picker');
+ const saveColorBtn = document.getElementById('save-role-color-btn');
+ if (colorSelect && colorPicker && saveColorBtn) {
+  colorSelect.addEventListener('change', () => {
+   const currentColors = getRoleColors();
+   colorPicker.value = currentColors[colorSelect.value]?.bg || '#15803d';
+  });
+  saveColorBtn.addEventListener('click', () => {
+   const map = getRoleColors();
+   const rName = colorSelect.value;
+   map[rName] = { ...(map[rName] || { fg: '#ffffff', tier: 1 }), bg: colorPicker.value };
+   saveRoleColors(map);
+   toast(`Цвет должности «${rName}» обновлён.`);
+   renderRosterAndPanel();
+  });
+ }
 }
 
-async function handlePreregistration(event) {
-  event.preventDefault();
-  const nick = document.getElementById('prereg-nick').value.trim();
-  const nickRepeat = document.getElementById('prereg-nick-repeat').value.trim();
-  const pass = document.getElementById('prereg-pass').value;
-  const passRepeat = document.getElementById('prereg-pass-repeat').value;
-  const email = document.getElementById('prereg-email').value.trim();
-  const promo = document.getElementById('prereg-promo').value.trim();
+function openMemberModal(memberId) {
+ const member = readRoster().find(x => x.id === memberId);
+ if (!member) return;
+ const banner = safeImage(member.banner);
+ const avatarURL = safeImage(member.avatar);
+ const colorsMap = getRoleColors();
 
-  const nickErr = document.getElementById('nick-error');
-  const passErr = document.getElementById('pass-error');
-  let valid = true;
+ const modalBanner = document.getElementById('modal-banner');
+ modalBanner.style.backgroundImage = banner ? `url("${banner}")` : '';
+ const avatar = document.getElementById('modal-avatar');
+ avatar.style.backgroundImage = avatarURL ? `url("${avatarURL}")` : '';
+ avatar.textContent = avatarURL ? '' : (member.nick || 'L').slice(0, 1).toUpperCase();
 
-  if (nick !== nickRepeat) { if (nickErr) nickErr.classList.add('active'); valid = false; }
-  else if (nickErr) nickErr.classList.remove('active');
+ const actions = document.getElementById('modal-actions');
+ actions.innerHTML = '';
+ const info = document.createElement('div');
+ info.style.cssText = 'width:100%;padding:6px 10px';
+ const name = document.createElement('h2');
+ name.style.fontSize = '22px';
+ name.textContent = member.nick;
+ const badges = document.createElement('div');
+ badges.className = 'admin-badges';
+ badges.innerHTML = renderBadgesHTML(member.roles, colorsMap);
+ info.append(name, badges);
+ actions.appendChild(info);
 
-  if (pass !== passRepeat) { if (passErr) passErr.classList.add('active'); valid = false; }
-  else if (passErr) passErr.classList.remove('active');
-
-  if (!valid) return;
-
-  const userData = { nickname: nick, email, promo, date: new Date().toLocaleString('ru-RU') };
-
-  try {
-    const existing = JSON.parse(localStorage.getItem('kore_preregistered_users') || '[]');
-    if (existing.some(u => u.nickname.toLowerCase() === nick.toLowerCase())) {
-      alert('Этот игровой никнейм уже зарегистрирован!');
-      return;
-    }
-    existing.push(userData);
-    localStorage.setItem('kore_preregistered_users', JSON.stringify(existing));
-  } catch (e) {}
-
-  alert(`Поздравляем, ${nick}! Предрегистрация успешно завершена.`);
-  const form = document.getElementById('prereg-form');
-  if (form) form.reset();
-  closeModals();
+ document.getElementById('profile-modal').classList.add('open');
 }
 
-/* =========================================
-   АДМИН-ПАНЕЛЬ
-========================================= */
-function openAdminAuth() {
-  openModal('admin-auth-modal');
+function closeProfile() {
+ document.getElementById('profile-modal').classList.remove('open');
 }
 
-function checkAdminAuth() {
-  const login = document.getElementById('admin-login').value;
-  const pass = document.getElementById('admin-pass').value;
-  if (login === 'Admin' && pass === 'Aaa007!') {
-    closeModals();
-    openModal('admin-panel-modal');
-  } else {
-    alert('Неверный логин или пароль!');
+function getTelegramTemplates() {
+ const user = currentAccount()?.nick || '';
+ return {
+  'admin-application': `🛡️ ЗАЯВКА НА АДМИНИСТРАТОРА LIME RUSSIA 🛡️\n\n1. Ваш игровой ник: ${user}\n2. Ваше настоящее имя:\n3. Ваш реальный возраст (14+):\n4. Ваш часовой пояс от МСК:\n5. Ваш игровой уровень:\n6. Скриншот статистики персонажа (/mm -> 1):\n7. Ссылка на ваш профиль ВКонтакте:\n8. Ваш Tag в Discord:\n9. Наличие микрофона и готовность пройти обзвон (Да/Нет):\n10. Игровой опыт на RP проектах:\n11. Почему именно вы должны занять пост администратора?`,
+  'leader': `👑 ЗАЯВКА НА ЛИДЕРА ОРГАНИЗАЦИИ LIME RUSSIA 👑\n\n1. Ваш игровой ник: ${user}\n2. Ваше реальное имя и возраст:\n3. На какую организацию подаете заявку?:\n4. Ваш игровой уровень:\n5. Скриншот статистики (/mm -> 1):\n6. Ссылка на VK / Discord:\n7. Ваши идеи по развитию организации (минимум 3):\n8. Готовы ли вы пройти обзвон в Discord? (Да/Нет):\n9. Ваш суточный онлайн:`,
+  'unban': `🔓 ОБРАЩЕНИЕ НА РАЗБАН LIME RUSSIA 🔓\n\n1. Ваш игровой ник: ${user}\n2. Ник администратора, выдавшего бан:\n3. Сервер:\n4. Причина блокировки:\n5. Дата и время получения наказания:\n6. Скриншот окна блокировки при входе в игру:\n7. Подробное описание ситуации:`,
+  'bug': `🐞 СООБЩЕНИЕ ОБ ОШИБКЕ (БАГ-ТРЕКЕР) 🐞\n\n1. Ваш ник: ${user}\n2. Устройство (Android / iOS / PC):\n3. Где произошел баг:\n4. Подробное описание ошибки:\n5. Пошаговые действия для повторения бага:\n6. Доказательства:`,
+  'support': `🛠️ ТЕХНИЧЕСКАЯ ПОДДЕРЖКА LIME RUSSIA 🛠️\n\n1. Ваш игровой ник: ${user}\n2. Суть проблемы:\n3. Дата возникновения проблемы:\n4. Модель вашего устройства:\n5. Доказательства:`,
+  'special-admin': `📨 ОБРАЩЕНИЕ К СПЕЦ. АДМИНИСТРАТОРУ 📨\n\n1. Ваш игровой ник: ${user}\n2. Тема обращения:\n3. Суть вашей ситуации / предложения:\n4. Доказательства:`,
+  'leader-complaint': `⚖️ ЖАЛОБА НА ЛИДЕРА ⚖️\n\n1. Ваш ник: ${user}\n2. Ник лидера и его организация:\n3. Что именно нарушил лидер?:\n4. Доказательства нарушения:`,
+  'player-complaint': `📝 ЖАЛОБА НА ИГРОКА 📝\n\n1. Ваш ник: ${user}\n2. Ник нарушителя:\n3. Суть нарушения:\n4. Дата и время:\n5. Доказательства:`,
+  'admin-complaint': `🚨 ЖАЛОБА НА АДМИНИСТРАТОРА 🚨\n\n1. Ваш ник: ${user}\n2. Ник администратора:\n3. Причина жалобы:\n4. Доказательства:`
+ };
+}
+
+function sendToTelegram(type) {
+ const message = getTelegramTemplates()[type];
+ if (!message) {
+  toast('Не удалось открыть форму.');
+  return;
+ }
+ const technical = ['support', 'bug', 'special-admin'].includes(type);
+ const username = technical ? 'farich10' : 'urtung';
+ const url = 'https://t.me/' + username;
+ const shareURL = 'https://t.me/share/url?url=&text=' + encodeURIComponent(message);
+
+ const openChat = () => {
+  const w = window.open(url, '_blank', 'noopener');
+  if (!w) location.href = url;
+  toast('Шаблон скопирован! Вставь его в чат Telegram и заполни данные.');
+ };
+
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+  navigator.clipboard.writeText(message).then(openChat).catch(() => {
+   window.open(shareURL, '_blank', 'noopener');
+   toast('Выбери чат в Telegram, чтобы отправить подготовленный шаблон.');
+  });
+ } else {
+  window.open(shareURL, '_blank', 'noopener');
+  toast('Выбери чат в Telegram, чтобы отправить подготовленный шаблон.');
+ }
+}
+
+/* ГЛОБАЛЬНОЕ ДЕЛЕГИРОВАНИЕ КЛИКОВ — ГАРАНТИРУЕТ, ЧТО ВСЕ КНОПКИ И РАЗДЕЛЫ РАБОТАЮТ ВСЕГДА */
+document.addEventListener('click', e => {
+ const pageBtn = e.target.closest('[data-page]');
+ if (pageBtn) {
+  e.preventDefault();
+  openPage(pageBtn.dataset.page, false);
+  return;
+ }
+
+ const ruleBtn = e.target.closest('[data-rule]');
+ if (ruleBtn) {
+  e.preventDefault();
+  const p = ruleBtn.dataset.rule.split('|');
+  showRule(p[0], p.slice(1).join('|'));
+  return;
+ }
+
+ const sendBtn = e.target.closest('[data-send]');
+ if (sendBtn) {
+  e.preventDefault();
+  sendToTelegram(sendBtn.dataset.send);
+  return;
+ }
+
+ const openMemberBtn = e.target.closest('[data-open-member]');
+ if (openMemberBtn) {
+  e.preventDefault();
+  openMemberModal(openMemberBtn.dataset.openMember);
+  return;
+ }
+
+ const editRosterBtn = e.target.closest('[data-edit-roster]');
+ if (editRosterBtn) {
+  e.preventDefault();
+  editingRosterId = editRosterBtn.dataset.editRoster;
+  renderRosterAndPanel();
+  document.getElementById('roster-nick-input')?.focus();
+  return;
+ }
+
+ const delRosterBtn = e.target.closest('[data-del-roster]');
+ if (delRosterBtn) {
+  e.preventDefault();
+  const id = delRosterBtn.dataset.delRoster;
+  const next = readRoster().filter(x => x.id !== id);
+  if (editingRosterId === id) editingRosterId = null;
+  saveRoster(next);
+  toast('Запись удалена.');
+  renderRosterAndPanel();
+  return;
+ }
+
+ if (e.target.id === 'cancel-edit-roster') {
+  e.preventDefault();
+  editingRosterId = null;
+  renderRosterAndPanel();
+  return;
+ }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+ const adminAcc = ensureAdmin123Account();
+ readRoster();
+
+ /* Если сессии ещё нет — сразу входим под 123, чтобы все разделы и админ-панель работали без блокировки */
+ if (!currentAccount()) {
+  safeStore.set(KEYS.session, JSON.stringify({ id: adminAcc.id }));
+ }
+
+ hideAuth();
+ updateSession();
+ renderRosterAndPanel();
+ openPage('home-view', false);
+
+ document.getElementById('login-tab').addEventListener('click', () => setAuthMode('login'));
+ document.getElementById('register-tab').addEventListener('click', () => setAuthMode('register'));
+ document.getElementById('auth-form').addEventListener('submit', submitAuth);
+ document.getElementById('switch-account-btn').addEventListener('click', showAuth);
+ document.getElementById('logout-btn').addEventListener('click', logout);
+ document.getElementById('footer-admin-panel-btn').addEventListener('click', () => openPage('admin-list-view', true));
+ document.getElementById('close-profile').addEventListener('click', closeProfile);
+ document.getElementById('profile-modal').addEventListener('click', e => {
+  if (e.target.id === 'profile-modal') closeProfile();
+ });
+ document.getElementById('promo-close').addEventListener('click', closePromo);
+ document.getElementById('promo-copy-btn').addEventListener('click', copyPromoCode);
+
+ document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+   closeProfile();
+   closePromo();
+   hideAuth();
   }
-}
+ });
 
-function setAdminStatus(msg) {
-  const statusEl = document.getElementById('admin-save-status');
-  if (statusEl) statusEl.textContent = msg;
-}
+ setTimeout(showPromo, 600);
+});
 
-function readFileOriginalQuality(file, callback) {
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => callback(e.target.result);
-  reader.readAsDataURL(file);
-}
+/* Фоновые зелёные и золотые частицы */
+(function() {
+ const canvas = document.getElementById('snow-canvas');
+ if (!canvas) return;
+ const ctx = canvas.getContext('2d');
+ let flakes = [];
 
-function applyLogoEverywhere(logoUrl) {
-  const targets = ['header-logo-box', 'menu-header-logo', 'menu-center-logo'];
-  targets.forEach(id => {
-    const box = document.getElementById(id);
-    if (!box) return;
-    if (logoUrl) {
-      box.style.background = 'transparent';
-      box.innerHTML = `<img src="${logoUrl}" alt="Logo">`;
-    } else {
-      box.style.background = '';
-      box.innerHTML = 'K';
-    }
-  });
-}
+ function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  canvas.style.width = window.innerWidth + 'px';
+  canvas.style.height = window.innerHeight + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-function applySiteBackground(bgUrl, darken) {
-  if (bgUrl) {
-    document.body.style.backgroundImage = `linear-gradient(rgba(8, 8, 10, ${darken}), rgba(8, 8, 10, ${darken})), url('${bgUrl}')`;
-    document.body.style.backgroundSize = '100% auto';
-    document.body.style.backgroundPosition = 'top center';
-    document.body.style.backgroundRepeat = 'repeat-y';
-  } else {
-    document.body.style.backgroundImage = 'none';
+  const count = Math.min(70, Math.max(22, Math.floor(window.innerWidth / 22)));
+  flakes = Array.from({ length: count }, (_, idx) => ({
+   x: Math.random() * window.innerWidth,
+   y: Math.random() * window.innerHeight,
+   r: Math.random() * 2 + 0.8,
+   vy: Math.random() * 0.6 + 0.3,
+   sway: Math.random() * 1.4 + 0.4,
+   phase: Math.random() * Math.PI * 2,
+   a: Math.random() * 0.45 + 0.18,
+   gold: idx % 5 === 0
+  }));
+ }
+
+ function draw() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  for (const f of flakes) {
+   f.y += f.vy;
+   f.phase += 0.015;
+   f.x += Math.sin(f.phase) * f.sway * 0.25;
+   if (f.y > window.innerHeight + 8) {
+    f.y = -8;
+    f.x = Math.random() * window.innerWidth;
+   }
+   ctx.beginPath();
+   ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+   ctx.fillStyle = f.gold ? `rgba(255, 208, 40, ${f.a})` : `rgba(74, 222, 128, ${f.a})`;
+   ctx.fill();
   }
-}
+  requestAnimationFrame(draw);
+ }
 
-async function applyAllSavedMedia() {
-  try {
-    const savedLogo = await MediaDB.get('kore_custom_logo');
-    applyLogoEverywhere(savedLogo);
-
-    const savedBg = await MediaDB.get('kore_site_bg');
-    const darken = (await MediaDB.get('kore_bg_darken')) || '0.45';
-    const slider = document.getElementById('bg-darken-slider');
-    const darkenVal = document.getElementById('bg-darken-val');
-    if (slider) slider.value = darken;
-    if (darkenVal) darkenVal.textContent = darken;
-    applySiteBackground(savedBg, darken);
-
-    await initAudioSettings();
-    await renderRole(currentRoleIndex);
-    await renderShop();
-  } catch (e) {}
-}
-
-async function saveAdminSettings() {
-  const bgInput = document.getElementById('admin-audio-bg').value;
-  const borderInput = document.getElementById('admin-audio-border').value;
-  await MediaDB.set('kore_audio_bg', bgInput);
-  await MediaDB.set('kore_audio_border', borderInput);
-  
-  const widget = document.getElementById('floating-audio-widget');
-  if (widget) {
-    widget.style.setProperty('--floating-bg', bgInput);
-    widget.style.setProperty('--floating-border', borderInput);
-  }
-  setAdminStatus('Настройки успешно сохранены!');
-}
-
-document.getElementById('file-logo').addEventListener('change', e => {
-  readFileOriginalQuality(e.target.files[0], async dataUrl => {
-    await MediaDB.set('kore_custom_logo', dataUrl);
-    applyLogoEverywhere(dataUrl);
-    setAdminStatus('Логотип успешно обновлён!');
-  });
-});
-
-async function removeLogo() {
-  await MediaDB.set('kore_custom_logo', null);
-  applyLogoEverywhere(null);
-  setAdminStatus('Логотип сброшен.');
-}
-
-document.getElementById('file-audio-icon').addEventListener('change', e => {
-  readFileOriginalQuality(e.target.files[0], async dataUrl => {
-    await MediaDB.set('kore_audio_icon', dataUrl);
-    const btn = document.getElementById('floating-audio-btn');
-    if (btn) btn.innerHTML = `<img src="${dataUrl}" alt="Audio">`;
-    setAdminStatus('Иконка кнопки звука обновлена!');
-  });
-});
-
-async function resetAudioWidgetIcon() {
-  await MediaDB.set('kore_audio_icon', null);
-  const btn = document.getElementById('floating-audio-btn');
-  if (btn) btn.innerHTML = `<i class="fas fa-volume-xmark" id="floating-audio-icon"></i>`;
-  setAdminStatus('Иконка звука сброшена.');
-}
-
-document.getElementById('file-site-bg').addEventListener('change', e => {
-  readFileOriginalQuality(e.target.files[0], async dataUrl => {
-    const darken = document.getElementById('bg-darken-slider').value;
-    await MediaDB.set('kore_site_bg', dataUrl);
-    applySiteBackground(dataUrl, darken);
-    setAdminStatus('Главный фон обновлён!');
-  });
-});
-
-document.getElementById('bg-darken-slider').addEventListener('input', async e => {
-  const val = e.target.value;
-  const darkenVal = document.getElementById('bg-darken-val');
-  if (darkenVal) darkenVal.textContent = val;
-  await MediaDB.set('kore_bg_darken', val);
-  const savedBg = await MediaDB.get('kore_site_bg');
-  if (savedBg) applySiteBackground(savedBg, val);
-});
-
-async function removeSiteBg() {
-  await MediaDB.set('kore_site_bg', null);
-  applySiteBackground(null, 0.45);
-  setAdminStatus('Фон удалён.');
-}
-
-document.getElementById('file-bg-audio').addEventListener('change', e => {
-  readFileOriginalQuality(e.target.files[0], async dataUrl => {
-    await MediaDB.set('kore_bg_audio', dataUrl);
-    if (bgMusicPlayer) bgMusicPlayer.src = dataUrl;
-    setAdminStatus('Аудиофайл обновлён!');
-  });
-});
-
-async function resetBgAudio() {
-  await MediaDB.set('kore_bg_audio', null);
-  if (bgMusicPlayer) bgMusicPlayer.src = './music/bg_track.mp4';
-  setAdminStatus('Трек сброшен на стандартный.');
-}
-
-function viewPreregisteredUsers() {
-  const list = document.getElementById('admin-users-list');
-  if (!list) return;
-  list.style.display = list.style.display === 'none' ? 'block' : 'none';
-  if (list.style.display === 'block') {
-    const users = JSON.parse(localStorage.getItem('kore_preregistered_users') || '[]');
-    list.innerHTML = users.length
-      ? users.map((u, i) => `<div style="padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08);">#${i + 1} <strong>${u.nickname}</strong> — ${u.email} (${u.date})</div>`).join('')
-      : 'Зарегистрированных аккаунтов нет.';
-  }
-}
-
-function revealVisibleSections() {
-  const trigger = window.innerHeight * 0.95;
-  document.querySelectorAll('.section-block').forEach(sec => {
-    if (sec.getBoundingClientRect().top < trigger) {
-      sec.classList.add('visible');
-    }
-  });
-}
-
-window.addEventListener('scroll', revealVisibleSections, { passive: true });
-
-window.addEventListener('DOMContentLoaded', () => {
-  try {
-    initVoiceWaves();
-    applyAllSavedMedia();
-    runPreloader();
-  } catch (err) {
-    console.error('Initialization error caught safely:', err);
-  }
-});
+ resize();
+ window.addEventListener('resize', resize);
+ draw();
+})();
 </script>
 </body>
 </html>
