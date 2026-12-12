@@ -1,21 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090606">
-<title>XLESS BLOCK — Maintenance</title>
+<meta name="theme-color" content="#090303">
+<title>XLESS BLOCK — BAN</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --red:#ff2929;
-  --red-dark:#a90000;
-  --bg:#090707;
-  --panel:#130c0c;
+  --red:#ff2020;
+  --red2:#a50000;
+  --bg:#080303;
+  --panel:#160707;
 }
 
 * {
@@ -25,10 +24,10 @@
 }
 
 body {
-  background:var(--bg);
-  color:#fff;
-  font-family:Inter,sans-serif;
   min-height:100vh;
+  background:var(--bg);
+  color:white;
+  font-family:Inter,sans-serif;
   overflow-x:hidden;
 }
 
@@ -37,8 +36,8 @@ body::before {
   position:fixed;
   inset:0;
   background:
-    radial-gradient(ellipse at 50% 15%,#6b080825,transparent 55%),
-    radial-gradient(ellipse at 0% 100%,#ff000010,transparent 40%);
+    radial-gradient(ellipse at 50% 30%,#85000030,transparent 60%),
+    radial-gradient(ellipse at 0% 100%,#ff000012,transparent 45%);
   pointer-events:none;
 }
 
@@ -46,19 +45,19 @@ body::after {
   content:"";
   position:fixed;
   inset:0;
-  background-image:linear-gradient(#ffffff08 1px,transparent 1px),
-  linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-image:
+    linear-gradient(#ff202009 1px,transparent 1px),
+    linear-gradient(90deg,#ff202009 1px,transparent 1px);
   background-size:40px 40px;
   pointer-events:none;
-  opacity:.35;
 }
 
 .container {
-  width:min(100% - 28px,680px);
-  margin:auto;
-  padding:25px 0 100px;
   position:relative;
   z-index:1;
+  width:min(100% - 28px,620px);
+  margin:auto;
+  padding:25px 0 45px;
 }
 
 /* HEADER */
@@ -67,7 +66,7 @@ header {
   display:flex;
   align-items:center;
   justify-content:space-between;
-  animation:fadeUp .8s ease both;
+  animation:fadeUp .8s both;
 }
 
 .logo {
@@ -80,385 +79,260 @@ header {
   color:var(--red);
 }
 
-.header-status {
-  color:#ff6060;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1px;
+.online {
   display:flex;
   align-items:center;
   gap:7px;
+  font-size:10px;
+  color:#ff6262;
+  font-weight:900;
+  letter-spacing:1px;
 }
 
-.header-status i {
+.online i {
   width:7px;
   height:7px;
-  background:var(--red);
+  background:red;
   border-radius:50%;
   box-shadow:0 0 12px red;
-  animation:blink 1.4s infinite;
+  animation:blink 1.2s infinite;
 }
 
-/* HERO IMAGE */
+/* MAIN */
 
 .hero {
-  margin-top:34px;
+  margin-top:48px;
+  text-align:center;
   animation:fadeUp .9s .1s both;
 }
 
-.hero-image {
+/* BAN SYMBOL */
+
+.ban-symbol {
   position:relative;
-  height:225px;
-  overflow:hidden;
-  border-radius:19px;
-  background:#180909;
-  border:1px solid #ff29294a;
-  box-shadow:0 10px 40px #0008;
+  width:112px;
+  height:112px;
+  border:2px solid #ff3030;
+  border-radius:50%;
+  margin:0 auto 28px;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle,#410909,#130505);
+  box-shadow:
+    0 0 20px #ff000025,
+    0 0 60px #ff000020;
+  animation:softZoom 3s infinite;
 }
 
-.hero-image img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  opacity:.68;
-  filter:contrast(1.15) brightness(.75);
-}
-
-.hero-image::after {
+.ban-symbol::before,
+.ban-symbol::after {
   content:"";
   position:absolute;
-  inset:0;
-  background:linear-gradient(
-    0deg,
-    #080606 0%,
-    transparent 65%,
-    #10060655 100%
-  );
+  border:1px solid #ff303044;
+  border-radius:50%;
 }
 
-.scanner {
-  position:absolute;
-  top:0;
-  left:0;
-  height:2px;
-  width:100%;
-  background:#ff2424;
-  box-shadow:0 0 10px red,0 0 25px red,0 0 50px red;
-  z-index:3;
-  animation:scanner 3.5s linear infinite;
+.ban-symbol::before {
+  inset:-9px;
 }
 
-.image-content {
-  position:absolute;
-  z-index:4;
-  bottom:20px;
-  left:20px;
+.ban-symbol::after {
+  inset:-17px;
+  border-style:dashed;
+  animation:rotate 15s linear infinite;
 }
 
-.image-content strong {
-  display:block;
-  font-size:13px;
-  letter-spacing:3px;
+.ban-symbol span {
+  font-size:55px;
   font-weight:900;
+  color:#ff3030;
+  text-shadow:0 0 25px red;
 }
-
-.image-content small {
-  color:#ff7777;
-  font-size:9px;
-  letter-spacing:2px;
-  font-weight:800;
-  display:block;
-  margin-top:6px;
-}
-
-/* TITLES */
 
 .eyebrow {
-  color:var(--red);
+  color:#ff4545;
   font-size:10px;
-  text-align:center;
   font-weight:900;
   letter-spacing:4px;
-  margin-top:29px;
+  margin-bottom:15px;
   animation:glow 2s infinite alternate;
 }
 
 h1 {
-  font-size:clamp(34px,8vw,52px);
+  font-size:clamp(35px,9vw,55px);
+  line-height:1.05;
   font-weight:900;
-  text-align:center;
   letter-spacing:-2px;
-  line-height:1.1;
-  margin-top:13px;
+  text-shadow:0 0 30px #ff000033;
 }
 
 h1 span {
   color:var(--red);
-  text-shadow:0 0 25px #ff252550;
 }
 
 .description {
-  max-width:480px;
-  text-align:center;
-  color:#aaa;
+  max-width:430px;
+  margin:19px auto 0;
+  color:#999;
   font-size:12px;
-  font-weight:600;
   line-height:1.9;
-  margin:17px auto 0;
+  font-weight:600;
 }
 
-/* TIMER */
+/* BAN PHOTO */
 
-.timer-card {
-  position:relative;
-  margin-top:30px;
-  padding:24px 10px;
-  border:1px solid #ff29294a;
-  border-radius:19px;
-  background:linear-gradient(140deg,#240909,#100909 65%,#1c0808);
-  box-shadow:0 0 35px #ff151510;
+.photo {
+  margin-top:32px;
+  height:165px;
+  border-radius:18px;
   overflow:hidden;
-  animation:fadeUp 1s .2s both;
+  position:relative;
+  background:linear-gradient(120deg,#390606,#100303);
+  border:1px solid #ff25254a;
 }
 
-.timer-card::before {
+.photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.5;
+  filter:grayscale(70%) contrast(1.3);
+}
+
+.photo::after {
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(110deg,transparent, #ff292910,transparent);
-  transform:translateX(-100%);
-  animation:shine 5s infinite;
+  background:linear-gradient(0deg,#090303,transparent 80%);
 }
 
-.timer-title {
-  font-size:10px;
-  color:#aaa;
-  text-align:center;
+.scanner {
+  position:absolute;
+  left:0;
+  top:0;
+  height:2px;
+  width:100%;
+  z-index:3;
+  background:red;
+  box-shadow:0 0 10px red,0 0 30px red;
+  animation:scanner 3s linear infinite;
+}
+
+/* INFORMATION */
+
+.section-title {
+  margin:32px 0 14px;
+  font-size:13px;
   font-weight:900;
-  letter-spacing:2px;
-}
-
-.timer {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:9px;
-  margin-top:19px;
-}
-
-.time-unit {
-  min-width:57px;
-  text-align:center;
-}
-
-.time-number {
-  font-size:clamp(27px,7vw,39px);
-  font-weight:900;
-  font-variant-numeric:tabular-nums;
-  text-shadow:0 0 20px #ff252555;
-}
-
-.time-label {
-  color:#888;
-  font-size:9px;
-  font-weight:900;
-  margin-top:7px;
-}
-
-.separator {
-  color:var(--red);
-  font-size:24px;
-  font-weight:900;
-  padding-bottom:14px;
-}
-
-.deadline {
-  color:#ff6767;
-  text-align:center;
-  font-size:10px;
-  font-weight:900;
-  margin-top:20px;
   letter-spacing:1px;
 }
 
-/* SECTION */
-
-.section-title {
-  font-size:14px;
-  font-weight:900;
-  margin:35px 0 16px;
-  letter-spacing:.3px;
-}
-
-/* WORK CARDS */
-
-.work-list {
-  display:grid;
-  gap:12px;
-}
-
-.work {
-  position:relative;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:16px;
+.info-card {
+  padding:19px;
+  margin-bottom:12px;
+  background:linear-gradient(135deg,#200909,#100606);
+  border:1px solid #ff252536;
   border-radius:16px;
-  background:linear-gradient(130deg,#1a0b0b,#100909);
-  border:1px solid #ff292925;
-  transition:.3s;
+  position:relative;
   overflow:hidden;
+  transition:.3s;
+  animation:fadeUp .9s both;
 }
 
-.work:hover {
-  border-color:#ff4444;
+.info-card:hover {
+  border-color:#ff3434;
   transform:translateY(-2px);
-  box-shadow:0 8px 25px #ff000012;
+  box-shadow:0 8px 25px #ff000014;
 }
 
-.work-icon {
-  width:44px;
-  height:44px;
-  flex-shrink:0;
-  border-radius:13px;
-  background:#390c0c;
-  border:1px solid #ff29294a;
-  display:grid;
-  place-items:center;
-  font-size:21px;
-  color:#ff5555;
-}
-
-.work h3 {
-  font-size:12px;
+.info-label {
+  font-size:9px;
   font-weight:900;
-  margin-bottom:6px;
+  letter-spacing:2px;
+  color:#888;
+  margin-bottom:10px;
 }
 
-.work p {
+.info-value {
+  font-size:17px;
+  font-weight:900;
+  color:#fff;
+  word-break:break-word;
+}
+
+.info-value.red {
+  color:#ff4242;
+  text-shadow:0 0 15px #ff000044;
+}
+
+.admin-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.admin-badge {
+  color:#ff6262;
+  background:#ff202018;
+  padding:7px 11px;
+  border:1px solid #ff303044;
+  border-radius:8px;
   font-size:10px;
-  font-weight:600;
-  color:#999;
-  line-height:1.7;
+  font-weight:900;
 }
 
-/* NEW STATUS DECORATION */
+/* STATUS */
 
 .status-area {
-  margin-top:27px;
-  padding:22px 12px;
-  text-align:center;
   position:relative;
-  overflow:hidden;
-  border-radius:17px;
-  background:linear-gradient(140deg,#190909,#0d0808);
-  border:1px solid #ff292925;
+  text-align:center;
+  margin-top:22px;
+  padding:22px 10px;
+  background:#160707;
+  border-radius:16px;
+  border:1px solid #ff25252d;
 }
 
 .status-caption {
-  color:#888;
   font-size:9px;
   font-weight:900;
+  color:#888;
   letter-spacing:2px;
 }
 
 .status-display {
-  position:relative;
   display:inline-flex;
+  position:relative;
   justify-content:center;
   align-items:center;
-  margin-top:18px;
-  padding:13px 30px;
-  min-width:210px;
-  min-height:55px;
-  animation:softZoom 3s ease-in-out infinite;
+  margin-top:16px;
+  padding:12px 28px;
+  animation:softZoom 3s infinite;
 }
 
 .status-display::before,
 .status-display::after {
   content:"";
   position:absolute;
+  height:2px;
   left:0;
   right:0;
-  height:2px;
   background:repeating-linear-gradient(
-    90deg,
-    #ff2929 0px,
-    #ff2929 4px,
-    transparent 4px,
-    transparent 10px
+    90deg,#ff3030 0 4px,transparent 4px 10px
   );
-  box-shadow:0 0 9px #ff2525;
+  box-shadow:0 0 8px red;
 }
 
-.status-display::before {
-  top:0;
-}
-
-.status-display::after {
-  bottom:0;
-}
+.status-display::before {top:0}
+.status-display::after {bottom:0}
 
 .status-display span {
+  color:#ff3434;
   font-size:15px;
-  color:#ff4444;
   font-weight:900;
   letter-spacing:2px;
-  text-shadow:0 0 13px #ff252550;
-}
-
-.status-note {
-  color:#777;
-  font-size:10px;
-  font-weight:700;
-  margin-top:14px;
-}
-
-/* PROGRESS */
-
-.progress-card {
-  margin-top:16px;
-  padding:17px;
-  border-radius:15px;
-  background:#110909;
-  border:1px solid #ff292925;
-}
-
-.progress-head {
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  font-size:10px;
-  font-weight:900;
-}
-
-.progress-head span:last-child {
-  color:#ff5555;
-}
-
-.progress-track {
-  height:5px;
-  margin-top:13px;
-  border-radius:10px;
-  background:#351111;
-  overflow:hidden;
-}
-
-.progress-bar {
-  height:100%;
-  width:0%;
-  border-radius:10px;
-  background:linear-gradient(90deg,#a00000,#ff2222,#ff7777);
-  box-shadow:0 0 12px red;
-  transition:width 1s;
-}
-
-.progress-note {
-  color:#777;
-  font-size:10px;
-  font-weight:600;
-  margin-top:11px;
-  line-height:1.7;
+  text-shadow:0 0 15px #ff000066;
 }
 
 /* BUTTONS */
@@ -467,7 +341,7 @@ h1 span {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
-  margin-top:20px;
+  margin-top:23px;
 }
 
 button {
@@ -487,105 +361,77 @@ button:active {
 
 .primary {
   color:white;
-  background:linear-gradient(120deg,#ff3030,#990000);
-  box-shadow:0 5px 22px #ff151522;
+  background:linear-gradient(120deg,#ff3030,#950000);
+  box-shadow:0 5px 20px #ff000025;
 }
 
 .secondary {
   color:#eee;
-  background:#1a0b0b;
-  border:1px solid #ff29294a;
+  background:#1c0a0a;
+  border:1px solid #ff30304a;
 }
 
 /* FOOTER */
 
 footer {
   text-align:center;
-  margin-top:40px;
-  color:#666;
+  margin-top:38px;
+  color:#555;
   font-size:10px;
-  line-height:2.2;
   font-weight:700;
+  line-height:2.2;
 }
 
 footer strong {
-  color:#ff3333;
+  color:#ff3030;
   letter-spacing:3px;
-}
-
-/* MINI TIMER */
-
-.mini-timer {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:10;
-  padding:14px;
-  text-align:center;
-  background:#0b0707ed;
-  backdrop-filter:blur(15px);
-  border-top:1px solid #ff29293b;
-  color:#aaa;
-  font-size:11px;
-  font-weight:900;
-}
-
-.mini-timer b {
-  color:#ff4545;
-  font-variant-numeric:tabular-nums;
-  font-weight:900;
 }
 
 /* ANIMATIONS */
 
+@keyframes fadeUp {
+  from {
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
 @keyframes scanner {
-  0% {top:0%;opacity:0}
+  0% {top:0;opacity:0}
   10% {opacity:1}
   90% {opacity:1}
   100% {top:100%;opacity:0}
 }
 
-@keyframes fadeUp {
-  from {opacity:0;transform:translateY(22px)}
-  to {opacity:1;transform:translateY(0)}
-}
-
-@keyframes glow {
-  from {text-shadow:0 0 3px red}
-  to {text-shadow:0 0 17px red}
-}
-
-@keyframes shine {
-  0%,65% {transform:translateX(-100%)}
-  100% {transform:translateX(100%)}
-}
-
-@keyframes blink {
-  0%,100% {opacity:1}
-  50% {opacity:.35}
+@keyframes rotate {
+  to {transform:rotate(360deg)}
 }
 
 @keyframes softZoom {
   0%,100% {transform:scale(1)}
-  50% {transform:scale(1.035)}
+  50% {transform:scale(1.045)}
+}
+
+@keyframes blink {
+  0%,100% {opacity:1}
+  50% {opacity:.3}
+}
+
+@keyframes glow {
+  from {text-shadow:0 0 3px red}
+  to {text-shadow:0 0 18px red}
 }
 
 @media(max-width:420px) {
   .container {
     width:calc(100% - 24px);
   }
-
-  .hero-image {
-    height:185px;
-  }
-
-  .timer {
-    gap:3px;
-  }
-
-  .time-unit {
-    min-width:50px;
+  .hero {
+    margin-top:38px;
   }
 }
 
@@ -604,170 +450,94 @@ footer strong {
 
 <header>
   <div class="logo">XLESS <span>BLOCK</span></div>
-  <div class="header-status">
-    <i></i> ЗАКРЫТО!
+  <div class="online">
+    <i></i> СИСТЕМА БЛОКИРОВКИ
   </div>
 </header>
 
 <section class="hero">
 
-  <div class="hero-image">
-    <img
-      src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200"
-      alt="Серверная инфраструктура XLESS BLOCK"
-      onerror="this.style.display='none'"
-    >
-
-    <div class="scanner"></div>
-
-    <div class="image-content">
-      <strong>XLESS BLOCK</strong>
-      <small>SYSTEM MAINTENANCE</small>
-    </div>
+  <div class="ban-symbol">
+    <span>!</span>
   </div>
 
-  <div class="eyebrow">TEMPORARY MAINTENANCE</div>
+  <div class="eyebrow">ACCOUNT SECURITY SYSTEM</div>
 
   <h1>
-    МЫ СКОРО<br>
-    <span>ВЕРНЁМСЯ.</span>
+    ВЫ<br>
+    <span>ЗАБАНЕНЫ!</span>
   </h1>
 
   <p class="description">
-    Игра временно закрыта на техническое обслуживание.
-    Мы исправляем ошибки, улучшаем стабильность и
-    готовим новые возможности. Работаем над тем,
-    чтобы возвращение XLESS BLOCK стало ещё лучше!
+    Доступ к вашему аккаунту XLESS BLOCK ограничен
+    администрацией проекта. Ознакомьтесь с причиной
+    блокировки и информацией ниже.
   </p>
 
 </section>
 
-<section class="timer-card">
+<div class="photo">
 
-  <div class="timer-title">
-    ДО ОТКРЫТИЯ ИГРЫ ОСТАЛОСЬ
-  </div>
+  <img
+    src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?w=1200"
+    alt="Система безопасности"
+    onerror="this.style.display='none'"
+  >
 
-  <div class="timer">
+  <div class="scanner"></div>
 
-    <div class="time-unit">
-      <div class="time-number" id="days">00</div>
-      <div class="time-label">ДНЕЙ</div>
-    </div>
-
-    <div class="separator">:</div>
-
-    <div class="time-unit">
-      <div class="time-number" id="hours">00</div>
-      <div class="time-label">ЧАСОВ</div>
-    </div>
-
-    <div class="separator">:</div>
-
-    <div class="time-unit">
-      <div class="time-number" id="minutes">00</div>
-      <div class="time-label">МИНУТ</div>
-    </div>
-
-    <div class="separator">:</div>
-
-    <div class="time-unit">
-      <div class="time-number" id="seconds">00</div>
-      <div class="time-label">СЕКУНД</div>
-    </div>
-
-  </div>
-
-  <div class="deadline">
-    16 ДЕКАБРЯ · 19:00 МСК · СРЕДА
-  </div>
-
-</section>
+</div>
 
 <h2 class="section-title">
-  НА ЧЁМ МЫ СЕЙЧАС РАБОТАЕМ
+  ИНФОРМАЦИЯ О БЛОКИРОВКЕ
 </h2>
 
-<section class="work-list">
+<section class="info-card">
 
-  <article class="work">
-    <div class="work-icon">⚙</div>
-    <div>
-      <h3>XLESS UP — АПГРЕЙДЕР</h3>
-      <p>Обновление интерфейса, механик и системы улучшений.</p>
-    </div>
-  </article>
+  <div class="info-label">ПРИЧИНА БЛОКИРОВКИ</div>
 
-  <article class="work">
-    <div class="work-icon">✕</div>
-    <div>
-      <h3>ИСПРАВЛЕНИЕ БАГОВ</h3>
-      <p>Устраняем ошибки, сбои и технические неисправности.</p>
-    </div>
-  </article>
-
-  <article class="work">
-    <div class="work-icon">↗</div>
-    <div>
-      <h3>ОПТИМИЗАЦИЯ</h3>
-      <p>Улучшаем производительность и стабильность игры.</p>
-    </div>
-  </article>
-
-  <article class="work">
-    <div class="work-icon">★</div>
-    <div>
-      <h3>НОВЫЕ ВОЗМОЖНОСТИ</h3>
-      <p>Подготавливаем новые функции и улучшения.</p>
-    </div>
-  </article>
+  <div class="info-value red">
+    Xanna dads lox))
+  </div>
 
 </section>
 
-<!-- STATUS WITHOUT A SOLID FRAME -->
+<section class="info-card">
+
+  <div class="info-label">АДМИНИСТРАТОР</div>
+
+  <div class="admin-row">
+    <div class="info-value">
+      Klenov [5adm]
+    </div>
+
+    <div class="admin-badge">
+      ADMIN
+    </div>
+  </div>
+
+</section>
 
 <section class="status-area">
 
   <div class="status-caption">
-    ТЕКУЩИЙ СТАТУС ПРОЕКТА
+    ТЕКУЩИЙ СТАТУС АККАУНТА
   </div>
 
   <div class="status-display">
-    <span id="main-status">В ПРОЦЕССЕ</span>
+    <span>ЗАБЛОКИРОВАН</span>
   </div>
-
-  <div class="status-note" id="status-note">
-    ИДЁТ ТЕХНИЧЕСКОЕ ОБСЛУЖИВАНИЕ
-  </div>
-
-</section>
-
-<section class="progress-card">
-
-  <div class="progress-head">
-    <span>ТЕХНИЧЕСКИЕ РАБОТЫ</span>
-    <span id="progress-text">В ПРОЦЕССЕ</span>
-  </div>
-
-  <div class="progress-track">
-    <div class="progress-bar" id="progress"></div>
-  </div>
-
-  <p class="progress-note">
-    Мы продолжаем работу над XLESS BLOCK.
-    Спасибо за ваше терпение и поддержку!
-  </p>
 
 </section>
 
 <div class="buttons">
 
-  <button class="primary" onclick="checkStatus()">
-    ↻ ПРОВЕРИТЬ СТАТУС
+  <button class="primary" onclick="showDetails()">
+    ИНФОРМАЦИЯ
   </button>
 
-  <button class="secondary" onclick="location.reload()">
-    ОБНОВИТЬ СТРАНИЦУ
+  <button class="secondary" onclick="copyReason()">
+    СКОПИРОВАТЬ ПРИЧИНУ
   </button>
 
 </div>
@@ -775,126 +545,40 @@ footer strong {
 <footer>
   <strong>XLESS BLOCK</strong>
   <br>
-  МЫ ДЕЛАЕМ ИГРУ ЛУЧШЕ.
+  СИСТЕМА АДМИНИСТРИРОВАНИЯ
   <br>
-  © 2026 XLESS BLOCK. ALL RIGHTS RESERVED.
+  © 2026 XLESS BLOCK
 </footer>
 
 </main>
 
-<div class="mini-timer">
-  ДО ОТКРЫТИЯ:
-  <b id="mini-countdown">00д 00ч 00м 00с</b>
-</div>
-
 <script>
 
-// ==================================
-// XLESS BLOCK — REAL COUNTDOWN
-// ==================================
+const BAN_REASON = "Xanna dads lox))";
+const ADMIN_NAME = "Klenov [5adm]";
 
-// 16 декабря 2026, 19:00 МСК
-// Москва UTC+3 = 16:00 UTC
-
-const TARGET_DATE =
-  new Date("2026-12-16T16:00:00Z").getTime();
-
-const START_DATE =
-  new Date("2026-12-12T00:00:00+03:00").getTime();
-
-let finished = false;
-
-function pad(number) {
-  return String(number).padStart(2,"0");
-}
-
-function updateCountdown() {
-
-  const now = Date.now();
-  const difference = TARGET_DATE - now;
-
-  if(difference <= 0) {
-
-    document.getElementById("days").textContent = "00";
-    document.getElementById("hours").textContent = "00";
-    document.getElementById("minutes").textContent = "00";
-    document.getElementById("seconds").textContent = "00";
-
-    document.getElementById("mini-countdown").textContent =
-      "ИГРА ДОСТУПНА";
-
-    document.getElementById("main-status").textContent =
-      "ЗАКРЫТО!";
-
-    document.getElementById("status-note").textContent =
-      "СРОК ТЕХНИЧЕСКИХ РАБОТ ЗАВЕРШЁН";
-
-    document.getElementById("progress-text").textContent =
-      "ЗАВЕРШЕНО";
-
-    document.getElementById("progress").style.width = "100%";
-
-    if(!finished) {
-      finished = true;
-
-      document.querySelector("h1").innerHTML =
-        "МЫ <span>ВЕРНУЛИСЬ!</span>";
-
-      document.querySelector(".description").textContent =
-        "Время технического обслуживания завершено. Проверьте доступность игры.";
-
-      document.querySelector(".eyebrow").textContent =
-        "MAINTENANCE COMPLETED";
-
-      document.getElementById("main-status").textContent =
-        "В ПРОЦЕССЕ";
-    }
-
-    return;
-  }
-
-  const days = Math.floor(difference / 86400000);
-  const hours = Math.floor((difference % 86400000) / 3600000);
-  const minutes = Math.floor((difference % 3600000) / 60000);
-  const seconds = Math.floor((difference % 60000) / 1000);
-
-  document.getElementById("days").textContent = pad(days);
-  document.getElementById("hours").textContent = pad(hours);
-  document.getElementById("minutes").textContent = pad(minutes);
-  document.getElementById("seconds").textContent = pad(seconds);
-
-  document.getElementById("mini-countdown").textContent =
-    `${days}д ${pad(hours)}ч ${pad(minutes)}м ${pad(seconds)}с`;
-
-  const total = TARGET_DATE - START_DATE;
-  const elapsed = now - START_DATE;
-
-  const percent = Math.max(
-    0,
-    Math.min(99,elapsed / total * 100)
+function showDetails() {
+  alert(
+    "АККАУНТ ЗАБЛОКИРОВАН\n\n" +
+    "Причина: " + BAN_REASON + "\n" +
+    "Администратор: " + ADMIN_NAME
   );
-
-  document.getElementById("progress").style.width =
-    percent.toFixed(1) + "%";
 }
 
-function checkStatus() {
-
-  updateCountdown();
-
-  if(Date.now() >= TARGET_DATE) {
-
-    alert("Срок технических работ завершён! Проверьте доступность игры.");
-
-  } else {
-
-    alert("XLESS BLOCK ЗАКРЫТ! Технические работы ещё продолжаются.");
-
+async function copyReason() {
+  try {
+    await navigator.clipboard.writeText(BAN_REASON);
+    alert("Причина блокировки скопирована!");
+  } catch(error) {
+    const area = document.createElement("textarea");
+    area.value = BAN_REASON;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("Причина скопирована!");
   }
 }
-
-updateCountdown();
-setInterval(updateCountdown,1000);
 
 </script>
 
